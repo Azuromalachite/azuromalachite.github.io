@@ -57,6 +57,8 @@
 .blog-hero .eyebrow a{text-decoration:none}
 .blog-illustration{margin:0 0 56px}
 .blog-illustration__art{display:block;width:100%;height:auto;overflow:visible}
+/* Let the page paper show through the lighter stock of this illustration. */
+.blog-illustration__art[src$="/agent-garden-four-bands.png"]{mix-blend-mode:darken}
 .blog-illustration__art *{vector-effect:non-scaling-stroke}
 .ill-ink{stroke:var(--ink);stroke-width:1.2}.ill-heavy{stroke-width:1.6}
 .ill-muted{stroke:var(--muted);stroke-width:1}.ill-ghost{stroke:var(--muted);stroke-width:1;opacity:.45}
