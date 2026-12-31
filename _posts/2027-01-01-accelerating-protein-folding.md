@@ -7,7 +7,7 @@ hero_alt: "A vine grows from a seed along a trellis, forming protein ribbons and
 topics: ["Structural bioinformatics", "AI agents"]
 notes:
   - "I counted [pull requests from my GitHub account](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAzuromalachite+repo%3Asokrypton%2Fcolabfold-cpp+repo%3Asokrypton%2Fcolabfold-cuda+created%3A2026-12-24T00%3A00%3A00Z..2026-12-31T20%3A30%3A00Z) from 24 December 2026, 00:00 UTC through 31 December, 20:30 UTC. I used the merge and closure times to count their status at the cutoff. GitHub displays their current status."
-  - "At the time of writing, the RTX 5090 numbers in the chart came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Ours was a separate test of OpenBind-0 at seven input lengths."
+  - "At the time of writing, the RTX 5090 numbers in the chart came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Mine was a separate test of OpenBind-0 at seven input lengths."
   - "The eleven reports are on colabfold-cpp [551](https://github.com/sokrypton/colabfold-cpp/pull/551), [552](https://github.com/sokrypton/colabfold-cpp/pull/552), [553](https://github.com/sokrypton/colabfold-cpp/pull/553), [554](https://github.com/sokrypton/colabfold-cpp/pull/554), [555](https://github.com/sokrypton/colabfold-cpp/pull/555), [556](https://github.com/sokrypton/colabfold-cpp/pull/556), [557](https://github.com/sokrypton/colabfold-cpp/pull/557), [561](https://github.com/sokrypton/colabfold-cpp/pull/561), [562](https://github.com/sokrypton/colabfold-cpp/pull/562), [563](https://github.com/sokrypton/colabfold-cpp/pull/563) and [564](https://github.com/sokrypton/colabfold-cpp/pull/564). All eleven came from the same reviewer account."
 ---
 
@@ -63,11 +63,11 @@ Might as well put it to good use.
 
 I started small. One of the [main challenges](https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md) was to speed things up on an H100, a GPU you’d usually find in a data center. What I had was considerably closer to what you’d find in a very enthusiastic gamer’s PC.
 
-So I started by checking whether the speedups other people were reporting showed up on the lab’s 5090 as well. Then I got curious about what else I could speed up with my agents. Somewhere along the way my agents ended up hunting down bugs, writing tests and checking whether other people could reproduce the results (and vice versa).
+So I started by checking whether the speedups other people were reporting showed up on the lab’s 5090 as well. Then I got curious about what else I could speed up with my agents. Somewhere along the way they ended up hunting down bugs, writing tests and checking whether other people could reproduce the results (and vice versa).
 
 ## How do I know if any of this is actually useful?
 
-At some point I got curious about how much of that work had made it into the project.
+At some point I wondered how much of that work had made it into the project.
 
 So naturally I asked my agents to conduct an audit of themselves.
 
