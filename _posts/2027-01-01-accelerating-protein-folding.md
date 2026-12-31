@@ -100,7 +100,9 @@ I started the week wondering how much faster and more reliably I could fold prot
 
 So what did I tell my PI?
 
-I sent over Sergey’s post and asked if my PI had heard of the project. Then I pointed out AZML-NEON and mentioned that the RTX 5090 results in the figure came from our lab’s second workstation (when nobody else was using it, so I hoped that was okay 😁).
+I sent over Sergey’s post and asked if my PI had heard of the project. Then I pointed out AZML-NEON and mentioned that we’d run [our RTX 5090 benchmark](https://github.com/sokrypton/colabfold-agents/blob/37a2265bdd4c140053db41d9079b72b0aea34532/BENCHMARK.md#rtx-5090-example) on the lab’s second workstation (when nobody else was using it, so I hoped that was okay 😁).
+
+One small correction to what I told my PI. The RTX 5090 numbers in the project’s [GPU comparison figure](https://raw.githubusercontent.com/sokrypton/colabfold-agents/37a2265bdd4c140053db41d9079b72b0aea34532/progress/gpu-timings.png) came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Ours was a separate test of OpenBind-0 at seven input lengths.
 
 I also mentioned that thanks to this project I now kinda had a chatroom for my agents in my GitHub repo 🤣
 
