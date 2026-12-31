@@ -10,9 +10,9 @@ notes:
 
 I’m currently on a three-week holiday in Thailand and on the very first day, while I was in a taxi on my way out of the airport, I came across [Sergey Ovchinnikov’s post on X](https://x.com/sokrypton/status/2135190538433282098) inviting people to join his [colabfold-agents](https://github.com/sokrypton/colabfold-agents) GitHub repo.
 
-Apparently, Anthropic had figured out how to speed up a whole bunch of biomolecular models. They’d [released most of their first round of optimizations](https://github.com/anthropics/uplifting-biomolecular-modeling) and kept the second round unreleased. And here was a project anyone could join to see how far we could push ColabFold together without sacrificing accuracy.
+Apparently, Anthropic had figured out how to speed up a whole bunch of biomolecular models. They’d [released most of their first round of optimizations](https://github.com/anthropics/uplifting-biomolecular-modeling) and kept the second round unreleased. In response, Sergey opened up colabfold-agents to anyone who wanted to see how far humans + AI agents could push ColabFold together without sacrificing accuracy.
 
-I’ve spent a considerable amount of time doing structural bioinformatics (including looking for plastic-degrading enzymes), and ColabFold has been a staple across several of my projects. I’d been looking forward to a stable version of ColabFold2 ever since I saw the sneak peek a few months ago. Never in my life did I imagine I’d be contributing to it.
+I’ve spent a considerable amount of time doing structural bioinformatics (like looking for plastic-degrading enzymes), and ColabFold has been a staple across several of my projects. I’d been looking forward to a stable version of ColabFold2 ever since I saw the sneak peek a few months ago. Never in my life did I imagine I’d be contributing to it.
 
 Things changed once I had an AI agent loop I could trust.
 
@@ -80,13 +80,15 @@ Over the past few months I’ve gradually settled on a rather simple hierarchy f
 
 **Human effort > LLM token cost > deterministic computation**
 
-If I can get a program to compare 11,560 molecular structures against a reference, I’d much prefer to do that than have an LLM reason its way through all 11,560 examples. I’m also quite happy to spend a ridiculous number of tokens figuring out why changing one line of code made our results worse for exactly three molecules.
+If I can get a program to compare over 11,000 molecular structures against a reference, I’d much prefer to do that than have an LLM reason its way through every single one of them. I’m also quite happy to spend a ridiculous number of tokens figuring out why changing one line of code made our results worse for exactly three molecules.
 
 And once I’ve figured out why those three matter, I’d like the computer to remember to check them for me the next time around.
 
-My biggest takeaway from Lauren’s talk, in my own words, was **don’t automate a bad loop.**
+The part of [Lauren’s talk](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=936s) that stuck with me the most was when she said, **“And if your inner coding loop produces slop, then automating that loop just produces more slop…”**
 
 If my agents come up with a fix, write a test based on what they think the answer should be and congratulate themselves when it passes, I’ve basically automated agreeing with myself. (More on those three molecules below.)
+
+That’s why I spend so much of my time trying to improve the review process. I pretty much assume the first draft of any code my agents write will be slop. The fun part is figuring out how to keep “deslopping” it through as many rounds of testing and review as it takes to meet my standards (which are also still improving lol).
 
 **Verification is king.** I’d happily spend more resources trying to kill an idea than I spent coming up with it in the first place. Especially when being wrong could eventually cost me several months of wet lab work.
 
