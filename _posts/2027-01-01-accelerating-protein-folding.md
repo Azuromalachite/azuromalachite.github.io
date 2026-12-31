@@ -4,6 +4,7 @@ description: "A taxi ride in Thailand, 395 ColabFold pull requests and an almost
 eyebrow: "Research diary"
 hero_image: "/images/agent-garden-four-bands.png"
 hero_alt: "A vine grows from a seed along a trellis, forming protein ribbons and beta strands before flowering. A bee with four blue bands approaches the blue blossom."
+og_image: "agent-garden-four-bands-og.png"
 topics: ["Structural bioinformatics", "AI agents"]
 notes:
   - "I counted [pull requests from my GitHub account](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAzuromalachite+repo%3Asokrypton%2Fcolabfold-cpp+repo%3Asokrypton%2Fcolabfold-cuda+created%3A2026-12-24T00%3A00%3A00Z..2026-12-31T20%3A30%3A00Z) from 24 December 2026, 00:00 UTC through 31 December, 20:30 UTC. I used the merge and closure times to count their status at the cutoff. GitHub displays their current status."
