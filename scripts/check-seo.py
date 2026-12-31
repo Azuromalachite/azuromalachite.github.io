@@ -35,6 +35,7 @@ profiles={'https://scholar.google.com/citations?user=ejfOOWAAAAAJ&hl=en',
           'https://www.linkedin.com/in/thanakrit-wongsatit-59a540125/',
           'https://github.com/Azuromalachite','https://bsky.app/profile/austintw.bsky.social'}
 descriptions=[]
+og_images=set()
 for route in routes:
     path=SITE / route.lstrip('/') / 'index.html'
     parser=Head(); parser.feed(path.read_text(encoding='utf-8'))
@@ -43,7 +44,11 @@ for route in routes:
     descriptions.append(desc[0])
     assert [link['href'] for link in parser.links if link.get('rel')=='canonical']==[BASE+route], route
     assert not any('noindex' in m.get('content','') for m in parser.meta if m.get('name')=='robots'), route
-    assert any(m.get('property')=='og:image' and m.get('content')==BASE+'/images/social-preview.png' for m in parser.meta), route
+    og=[m['content'] for m in parser.meta if m.get('property')=='og:image']
+    assert len(og)==1 and og[0].startswith(BASE+'/images/') and og[0].endswith('.png'), (route,og)
+    if route=='/': assert og[0]==BASE+'/images/social-preview.png', og
+    if route=='/blog/2027-01-01-accelerating-protein-folding/': assert og[0]==BASE+'/images/agent-garden-four-bands-og.png', og
+    og_images.add(og[0].removeprefix(BASE+'/'))
     assert any(m.get('name')=='twitter:card' and m.get('content')=='summary_large_image' for m in parser.meta), route
     data=[json.loads(s) for s in parser.json]
     person=next(s for s in data if s.get('@type')=='Person')
@@ -66,6 +71,7 @@ assert BASE+'/sitemap.xml' in (SITE/'robots.txt').read_text()
 for path in ['404.html','sitemap/index.html']:
     parser=Head();parser.feed((SITE/path).read_text(encoding='utf-8'))
     assert any(m.get('name')=='robots' and 'noindex' in m.get('content','') for m in parser.meta), path
-image=(SITE/'images/social-preview.png').read_bytes()
-assert image[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',image[16:24])==(1200,630)
+for rel in sorted(og_images | {'images/social-preview.png'}):
+    image=(SITE/rel).read_bytes()
+    assert image[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',image[16:24])==(1200,630), rel
 print(f'SEO checks passed for {len(routes)} content pages, identity data, sharing metadata, and clean sitemap.')
