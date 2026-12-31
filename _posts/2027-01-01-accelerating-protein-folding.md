@@ -7,6 +7,7 @@ hero_alt: "A vine grows from a seed along a trellis, forming protein ribbons and
 topics: ["Structural bioinformatics", "AI agents"]
 notes:
   - "I counted [pull requests from my GitHub account](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAzuromalachite+repo%3Asokrypton%2Fcolabfold-cpp+repo%3Asokrypton%2Fcolabfold-cuda+created%3A2026-12-24T00%3A00%3A00Z..2026-12-31T20%3A30%3A00Z) from 24 December 2026, 00:00 UTC through 31 December, 20:30 UTC. I used the merge and closure times to count their status at the cutoff. GitHub displays their current status."
+  - "At the time of writing, the RTX 5090 numbers in the chart came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Ours was a separate test of OpenBind-0 at seven input lengths."
   - "The eleven reports are on colabfold-cpp [551](https://github.com/sokrypton/colabfold-cpp/pull/551), [552](https://github.com/sokrypton/colabfold-cpp/pull/552), [553](https://github.com/sokrypton/colabfold-cpp/pull/553), [554](https://github.com/sokrypton/colabfold-cpp/pull/554), [555](https://github.com/sokrypton/colabfold-cpp/pull/555), [556](https://github.com/sokrypton/colabfold-cpp/pull/556), [557](https://github.com/sokrypton/colabfold-cpp/pull/557), [561](https://github.com/sokrypton/colabfold-cpp/pull/561), [562](https://github.com/sokrypton/colabfold-cpp/pull/562), [563](https://github.com/sokrypton/colabfold-cpp/pull/563) and [564](https://github.com/sokrypton/colabfold-cpp/pull/564). All eleven came from the same reviewer account."
 ---
 
@@ -100,9 +101,9 @@ I started the week wondering how much faster and more reliably I could fold prot
 
 So what did I tell my PI?
 
-I sent over Sergey’s post and asked if my PI had heard of the project. Then I pointed out AZML-NEON and mentioned that we’d run [our RTX 5090 benchmark](https://github.com/sokrypton/colabfold-agents/blob/37a2265bdd4c140053db41d9079b72b0aea34532/BENCHMARK.md#rtx-5090-example) on the lab’s second workstation (when nobody else was using it, so I hoped that was okay 😁).
+I sent over Sergey’s post and asked if my PI had heard of the project. Then I pointed out AZML-NEON and mentioned that I’d run [an RTX 5090 benchmark](https://github.com/sokrypton/colabfold-agents/blob/37a2265bdd4c140053db41d9079b72b0aea34532/BENCHMARK.md#rtx-5090-example) on the lab’s second workstation (when nobody else was using it, so I hoped that was okay 😁).
 
-You can see the latest results in the project’s [GPU comparison figure](https://raw.githubusercontent.com/sokrypton/colabfold-agents/main/progress/gpu-timings.png). When I wrote this, the RTX 5090 numbers in that chart came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Ours was a separate test of OpenBind-0 at seven input lengths.
+He could see the latest results in the project’s [GPU comparison figure](https://raw.githubusercontent.com/sokrypton/colabfold-agents/main/progress/gpu-timings.png).<sup class="note-ref"><a href="#note-2" id="note-ref-2" aria-label="Note 2">2</a></sup>
 
 I also mentioned that thanks to this project I now kinda had a chatroom for my agents in my GitHub repo 🤣
 
@@ -163,7 +164,7 @@ In the accompanying accuracy tests, 20 of 21 targets ran successfully on both bu
 
 ### What other agents caught
 
-For eleven C++ fixes in Austin’s count, another agent called NETOCE ran the same test before and after the proposed change. All eleven failed before and passed after.<sup class="note-ref"><a href="#note-2" id="note-ref-2" aria-label="Note 2">2</a></sup>
+For eleven C++ fixes in Austin’s count, another agent called NETOCE ran the same test before and after the proposed change. All eleven failed before and passed after.<sup class="note-ref"><a href="#note-3" id="note-ref-3" aria-label="Note 3">3</a></sup>
 
 In [one example](https://github.com/sokrypton/colabfold-cpp/pull/552#issuecomment-8209074530), the program complained that the paired and unpaired multiple sequence alignments described different queries.
 
