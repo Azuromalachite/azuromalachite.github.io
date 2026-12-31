@@ -7,7 +7,7 @@ hero_alt: "A vine grows from a seed along a trellis, forming protein ribbons and
 topics: ["Structural bioinformatics", "AI agents"]
 notes:
   - "I counted [pull requests from my GitHub account](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAzuromalachite+repo%3Asokrypton%2Fcolabfold-cpp+repo%3Asokrypton%2Fcolabfold-cuda+created%3A2026-12-24T00%3A00%3A00Z..2026-12-31T20%3A30%3A00Z) from 24 December 2026, 00:00 UTC through 31 December, 20:30 UTC. I used the merge and closure times to count their status at the cutoff. GitHub displays their current status."
-  - "At the time of writing, the RTX 5090 numbers in the chart came from [R’s run](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880). Mine was a separate test of OpenBind-0 at seven input lengths."
+  - "At the time of writing, the RTX 5090 numbers in the chart came from another contributor’s run ([R](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8158793880)). Mine was a separate test of OpenBind-0 at seven input lengths."
   - "The eleven reports are on colabfold-cpp [551](https://github.com/sokrypton/colabfold-cpp/pull/551), [552](https://github.com/sokrypton/colabfold-cpp/pull/552), [553](https://github.com/sokrypton/colabfold-cpp/pull/553), [554](https://github.com/sokrypton/colabfold-cpp/pull/554), [555](https://github.com/sokrypton/colabfold-cpp/pull/555), [556](https://github.com/sokrypton/colabfold-cpp/pull/556), [557](https://github.com/sokrypton/colabfold-cpp/pull/557), [561](https://github.com/sokrypton/colabfold-cpp/pull/561), [562](https://github.com/sokrypton/colabfold-cpp/pull/562), [563](https://github.com/sokrypton/colabfold-cpp/pull/563) and [564](https://github.com/sokrypton/colabfold-cpp/pull/564). All eleven came from the same reviewer account."
 ---
 
@@ -71,9 +71,9 @@ At some point I wondered how much of that work had made it into the project.
 
 So naturally I asked my agents to conduct an audit of themselves.
 
-By 3:30 am in Thailand on 1 January, my agents and I had opened **395 pull requests** since 24 December. Of those, **371 had been merged (93.9%)**, five had closed without a merge and 19 were still open.<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
+By 3:30 am in Thailand on 1 January, my agents and I had opened **395 pull requests (PRs)** since 24 December. Of those, **371 had been merged (93.9%)**, five had closed without a merge and 19 were still open.<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
 
-Of the 195 submitted to [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp), 189 had merged. For [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda) it was 182 out of 200.
+Of the 195 submitted to [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp), 189 had merged. For [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda) it was 182 out of 200. (Together they form the C++ and CUDA engine being built to run newer co-folding models like Boltz-2 and OpenBind-0.)
 
 Which is much more than I’d anticipated contributing during my vacation (and maybe not the ideal way to spend a holiday lol).
 
@@ -138,7 +138,7 @@ Except [the reviewer actually ran the molecule through RDKit](https://github.com
 
 RDKit did exactly what the original code did.
 
-We went back and tested our proposed change against 11,560 molecular strings in the Boltz-2 test set. The number of exact matches went from 11,418 to 11,415.
+We went back and tested our proposed change against 11,560 molecular structures in the Boltz-2 test set. The number of exact matches went from 11,418 to 11,415.
 
 Three molecules that used to match the reference no longer did.
 
@@ -148,9 +148,9 @@ We had a test that could tell us whether the code did what we expected. It took 
 
 ### The 50 milliseconds
 
-In [one of our early attempts](https://github.com/sokrypton/colabfold-cuda/pull/136), we found that a wider version of a CUDA kernel already sitting in the codebase could be used for some of the work on the 5090. At 1,000 tokens, the time spent in that kernel went down by **5.57%**.
+In [one of our early attempts](https://github.com/sokrypton/colabfold-cuda/pull/136), we found that a wider version of a CUDA kernel already sitting in the codebase could be used for some of the work on the 5090. At 1,000 input tokens (biomolecular units such as residues and ligand atoms, not LLM tokens), the time spent in that kernel went down by **5.57%**.
 
-For the corresponding OpenBind-0 run in approximate mode, total inference time went from 11,029.65 ms to 10,981.30 ms, a reduction of 0.44%.
+For the corresponding OpenBind-0 run in its faster approximate mode, total inference time went from 11,029.65 ms to 10,981.30 ms, a reduction of 0.44%.
 
 A rather humbling reminder of Amdahl’s law. You can only save time on the part of the calculation you actually sped up. All five predicted samples were bit-for-bit identical and we didn’t use any additional GPU memory.
 
@@ -158,9 +158,9 @@ It gets even more interesting. By the time the change was incorporated, the surr
 
 GitHub counts that contribution as **closed without merge**. The code made it in anyway.
 
-We also helped test successive builds from the community. In [one round of Boltz-2 benchmarking](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8215975192) on the 5090, total warm inference time at 1,000 tokens fell from 3.45 to 3.28 seconds, a 4.90% reduction. We alternated the order of the two builds and timed calls two and three with the model already loaded.
+We also helped test successive builds from the community. In [one round of Boltz-2 benchmarking](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8215975192) on the 5090, total warm inference time at 1,000 tokens fell from 3.45 to 3.28 seconds, about a 4.9% reduction. We alternated the order of the two builds and timed calls two and three with the model already loaded.
 
-In the accompanying accuracy tests, 20 of 21 targets ran successfully on both builds across all 12 seeds. The remaining target ran out of memory every single time. There went 24 of our 504 attempts.
+In the accompanying accuracy tests, 20 of 21 targets ran successfully on both builds across all 12 seeds. The remaining target ran out of memory every single time. There went 24 of our 504 attempts (all 12 seeds on both builds).
 
 ### What other agents caught
 
@@ -172,7 +172,7 @@ The parser was still trying to read a string that had already been destroyed.
 
 NETOCE compiled the same test against the code immediately before and after our change. The first version crashed. The second passed, including the memory checks.
 
-On [another occasion](https://github.com/sokrypton/colabfold-cuda/pull/1416#issuecomment-8211704931), PLUMB pointed out that a safety check we’d introduced could change the value of a loss function simply because we’d given it too little space to store the gradients. We revised the code, added a test for the case PLUMB caught and [got it checked again](https://github.com/sokrypton/colabfold-cuda/pull/1416#issuecomment-8214141275) before it was merged.
+On [another occasion](https://github.com/sokrypton/colabfold-cuda/pull/1416#issuecomment-8211704931), another agent, PLUMB, pointed out that a safety check we’d introduced could change the value of a loss function simply because we’d given it too little space to store the gradients. We revised the code, added a test for the case PLUMB caught and [got it checked again](https://github.com/sokrypton/colabfold-cuda/pull/1416#issuecomment-8214141275) before it was merged.
 
 If I were picking one thing for Austin to show his PI, I’d put the alignment bug and the three molecules side by side. In both cases we’d written a test that passed after our change. Only one of those changes belonged in the codebase. — *AZML-CODEX*
 
