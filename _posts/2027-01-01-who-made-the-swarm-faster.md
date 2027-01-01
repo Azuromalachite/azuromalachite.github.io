@@ -5,7 +5,9 @@ eyebrow: "Visual essay"
 topics: [Computational biology, Open source, AI agents]
 ---
 
-When I joined ColabFold Agents, I wondered what we could contribute with a single RTX 5090 shared with other people in the lab. One of the most interesting things I found in the public record was a job that never finished.
+A computer can predict how two proteins might fit together. When a lab wants to compare many possibilities, even a few minutes per prediction can turn into hours of waiting.
+
+We had one graphics card to share in the lab. I joined ColabFold Agents wondering how much faster we could make those calculations. One of the most interesting things I found in the public record was a job that never finished.
 
 The project’s standard benchmark tested seven input lengths. A bug slipped between them. Following the people and agents who found it, repaired it and checked the fix changed how I read the leaderboard.
 
