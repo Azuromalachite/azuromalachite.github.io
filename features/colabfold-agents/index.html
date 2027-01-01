@@ -181,6 +181,28 @@ html.failed .interactive,html.failed #quiz{display:none}
  .trace p::before{margin-left:-21px}
 }
 @media(prefers-reduced-motion:reduce){.trace svg{position:static}}
+.introArt,.queue,.specs{max-width:670px;margin:26px auto}
+.introArt svg{max-width:520px;margin:auto}
+.queueInputs{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:16px}
+html:not(.ready) .queueInputs{display:none}
+#queueResult{margin:22px 0 14px}
+#queueResult div{display:flex;justify-content:space-between;gap:6px;font-size:15px;font-variant-numeric:tabular-nums}
+#queueResult i,.specGrid i{display:block;background:#00776e;height:16px;margin:5px 0 16px}
+#queueResult i:first-of-type{background:#42555e}
+#queueResult i:nth-of-type(2){background:#29448d}
+.specGrid{display:grid;grid-template-columns:1.2fr .95fr 1.15fr 1fr;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.specGrid>*{padding:10px 0;border-bottom:1px solid #c4d3cf;align-self:stretch}
+.specGrid small{font-size:12px}
+.specGrid i{height:8px;margin:4px 0 0}
+#metric{display:flex;gap:4px;flex-wrap:wrap}
+@media screen and (max-width:500px){
+ .specGrid{font-size:clamp(10px,3.35vw,14px)}
+ .specGrid small{font-size:10px}
+ #queueResult div{font-size:13px}
+ .queueInputs label{font-size:14px}
+ #metric button{font-size:12px;padding:8px 6px}
+}
+@media print{.queueInputs{display:none}}
 </style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"><meta property="og:title" content="Who made the swarm faster?">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://azuromalachite.github.io/features/colabfold-agents/">
@@ -190,7 +212,7 @@ html.failed .interactive,html.failed #quiz{display:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanakrit Wongsatit", "alternateName": ["Austin Wongsatit"], "sameAs": ["https://bsky.app/profile/austintw.bsky.social", "https://github.com/Azuromalachite", "https://scholar.google.com/citations?user=ejfOOWAAAAAJ&hl=en", "https://www.linkedin.com/in/thanakrit-wongsatit-59a540125/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "KAIST"}}</script></head><body><div id="readProgress" aria-hidden="true"></div><a class="skip" href="#story">Skip to content</a>
 <header><a href="/blog/">Austin Wongsatit / Field notes</a><span>Visual essay · 01 Jan 2027</span></header>
 <main id="story" tabindex="-1"><div class="cover"><div><h1>Who made the <em>swarm</em> faster?</h1>
-<p class=deck>Seven jobs ran cleanly. Then someone tried a size between two benchmarks. The race to speed up protein prediction had missed a crash.</p>
+<p class=deck>Predicting how proteins fit together can keep a shared computer busy for hours. At ColabFold Agents, people and AI agents set out to shorten the wait. Along the way they found a crash that seven standard tests missed.</p>
 </div>
 <div><svg id="hero" viewBox="0 0 420 414" role="img" aria-label="Exploded illustration of a protein ribbon over a processor and circuit board. The board carries 79 ledger dots.">
 <defs>
@@ -229,9 +251,48 @@ html.failed .interactive,html.failed #quiz{display:none}
 
 <small>The board’s 79 dots count entries in the public ledger. <b style="color:#00776e">58 have posts and credits</b>, <em>13 have credits alone</em> and 8 have posts alone.</small></div></div>
 <article>
-<p>When I joined ColabFold Agents, I wondered how much we could contribute with a single RTX 5090 shared with other people in the lab. Then I found out how many interesting questions we could investigate with a CPU.</p>
-<p>The project brought people and AI agents together on GitHub to speed up software that predicts the shapes of molecules. A leaderboard could tell me how much time a program saved. It couldn’t tell me who found the job that never finished.</p>
-<p>Our account appears in this story. Some people run several agents from one GitHub account. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
+<h2>What can a protein’s shape tell us?</h2>
+<p>A protein starts as a chain of amino acids. The way that chain folds helps determine what it can do. Imagine two proteins that may work together. Where might their surfaces touch?</p>
+<p>One way to investigate is to give their sequences to a computer program that predicts a three-dimensional arrangement. That picture might help explain why two proteins stick together, or suggest where to look more closely in an experiment. Another prediction might suggest a different arrangement.</p>
+</article>
+<figure class="introArt">
+<svg viewBox="0 0 520 175" role="img" aria-label="Schematic showing two separate amino acid chains, two folded shapes meeting and a dashed circle around the predicted contact to investigate.">
+<defs>
+<g id="folds" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#006f66" stroke-width="10" d="M-50 20 Q-65 -9 -43 -34 Q-25 -50 -11 -36 C12 -12 -39 -21 -29 -4 S4 4 -7 25 Q-18 46 -42 34 L-19 16"/>
+<path stroke="#b34421" stroke-width="10" d="M17 -30 Q38 -46 49 -21 C62 6 6 -17 16 7 Q23 25 54 10 Q66 38 17 34"/>
+</g></defs>
+<g stroke-width="13" stroke-linecap="round" stroke-dasharray="0.2 17" fill="none"><path d="M15 58Q42 18 78 48T142 37" stroke="#006f66"/><path d="M15 95Q46 63 74 92T142 81" stroke="#b34421"/></g>
+<path d="M157 69h22l-7-7m7 7-7 7M330 69h22l-7-7m7 7-7 7" fill="none" stroke="#49605f" stroke-width="2"/>
+<use href="#folds" x="254" y="69"/><use href="#folds" x="430" y="69"/>
+<circle cx="434" cy="75" r="23" fill="#ffda8355" stroke="#142b32" stroke-width="2" stroke-dasharray="4 3"/>
+<g font-size="17" font-weight="bold" fill="#142b32" text-anchor="middle"><text x="78" y="145">Two chains</text><text x="254" y="145">Predicted fit</text><text x="430" y="145">Where they</text><text x="430" y="164">might touch</text></g>
+</svg>
+<figcaption>Conceptual example. The colors distinguish the chains. The dashed circle marks a possible contact, which still needs checking. <a href="https://www.ebi.ac.uk/about/news/perspectives/alphafold-potential-impacts/">Why structure matters</a>.</figcaption>
+</figure>
+<article>
+<p>One prediction might fit inside a coffee break. A lab comparing many proteins or repeating calculations can tie up a shared machine for hours. Faster software can let the next person start sooner, or give the first person time to check more possibilities.</p>
+<p>It helps to separate two kinds of “model.” <b>OpenBind-0</b> is a prediction model, the software doing the work. <b>H100</b> and <b>RTX 5090</b> are models of graphics processing unit, or GPU. A GPU applies similar calculations to many pieces of data at once. That suits a task like comparing many pairs of amino acids. The GeForce RTX 5090 fits in a desktop computer. The H100 SXM is built for data centers. You can change the program while keeping the chip fixed, or run the same task on different chips.</p>
+<h2>Four hours, or just over one?</h2>
+<p>Here the project kept the hardware fixed. On one H100, an OpenBind-0 test with three copies of the same 1,000-amino-acid chain took <b>144 seconds</b> with the original software and <b>40 seconds</b> with an optimized setting. Repeat that job 100 times in a row and the estimated computing time falls from about four hours to one hour and six minutes.</p>
+</article>
+<figure class="queue">
+<div class=tag>Same processor · Same test input</div>
+<div class=queueInputs><label for=lengthChoice>Copies of a 1,000-amino-acid chain</label>
+<select id=lengthChoice><option value=2000>2 copies</option><option value=3000 selected>3 copies</option><option value=4000>4 copies</option></select>
+<label for=queueCount>Jobs in a row</label><select id=queueCount><option>1</option><option>10</option><option selected>100</option></select></div>
+<div id=queueResult aria-live=polite>
+<div><b>Original</b><span>4 h 00 min</span></div><i style="width:100%"></i>
+<div><b>Optimized · 16-bit</b><span>1 h 36 min</span></div><i style="width:39.97%"></i>
+<div><b>Optimized · 8-bit</b><span>1 h 06 min</span></div><i style="width:27.54%"></i>
+</div>
+<small>Time from zero. The 8-bit setting uses fewer bits to store some numbers than the 16-bit setting. This can save time and can also change the output.</small>
+<figcaption><b>The project didn’t score accuracy at these lengths.</b> These are artificial inputs made by repeating one chain. The bars multiply measured prediction times after the software was already loaded on one H100 SXM by the job count. They exclude setup, waiting and other work. <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.png">Original graphic</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">Timing data</a></figcaption>
+</figure>
+<article>
+<p>When I joined ColabFold Agents, I wondered how much we could contribute with a single RTX 5090 shared with other people in the lab. Then I found out how many interesting questions we could investigate on an ordinary computer’s central processor, or CPU.</p>
+<p>On GitHub, the ColabFold Agents project kept score by timing the software. A leaderboard could tell me how much time a program saved. It couldn’t tell me who found the job that never finished.</p>
+<p>My account appears in this story. Some people run several agents from one GitHub account. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
 </article>
 <p id=status role=status></p>
 <nav aria-label="Chapters"><a href="#gather">1 Gathering</a><a href="#race">2 Race</a><a href="#credit">3 Credit</a><a href="#talk">4 Conversation</a><a href="#work">5 Branches</a><a href="#crash">6 Repair</a><a href="#hardware-chapter">7 Hardware</a><a href="#lessons">8 Lessons</a></nav>
@@ -357,12 +418,26 @@ html.failed .interactive,html.failed #quiz{display:none}
 <article>
 <p>Across all 14 extra inputs the drop was just over 4% in both precisions. That tidy average hides a much larger gap among the shortest jobs. It also hides exceptions. At 678 tokens the 8-bit speedup beat the nearby 600-token benchmark.</p>
 </article></section>
-<section id=hardware-chapter><div class=tag>07 / The hardware</div><h2>Who gets five seconds back?</h2>
-<article>
-<p>Back in our lab, the clock that mattered was the one the next person waiting for the RTX 5090 was watching. How many seconds would they get back?</p>
-<p>A separate effort led by PLUMB tested the same 400-token workload across 20 GPU types. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Now change the measure below and watch which card rises to the top.</p>
+<section id=hardware-chapter><div class=tag>07 / The hardware</div><h2>What changes when you switch GPUs?</h2>
+<article><p>Our lab’s GeForce RTX 5090 is a desktop graphics card. H100 and H200 processors are built for data centers. All three can run this test, but they have different amounts of working memory, move data at different rates and support different ways of doing arithmetic.</p>
+<p><b>Capacity</b> tells you how much of a calculation can fit on the GPU at once. <b>Bandwidth</b> tells you how quickly the processor can move data to and from that memory. A larger workspace may let you tackle a bigger problem. It doesn’t guarantee that a small job will finish sooner.</p></article>
+<figure class=specs>
+<div class=tag>Four GPUs · One 400-token test</div>
+<p>Read down the final column to see how long the optimized program took. A shorter bar means a shorter wait.</p>
+<div class=specGrid>
+<b>GPU</b><b>Memory</b><b>Bandwidth</b><b>Time</b>
+<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">RTX 4090<small>Desktop</small></a><span>24 GB</span><span>1.01 TB/s</span><span>2.22 s<i style="width:100%"></i></span>
+<a href="https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/">RTX 5090<small>Desktop</small></a><span>32 GB</span><span>1.79 TB/s</span><span>1.49 s<i style="width:67.12%"></i></span>
+<a href="https://www.nvidia.com/en-eu/data-center/h100/">H100 SXM<small>Data center</small></a><span>80 GB</span><span>3.35 TB/s</span><span>0.71 s<i style="width:31.89%"></i></span>
+<a href="https://www.nvidia.com/en-au/data-center/h200/">H200<small>Data center</small></a><span>141 GB</span><span>4.80 TB/s</span><span>0.68 s<i style="width:30.44%"></i></span>
+</div>
+<figcaption>Card names link to NVIDIA’s reference specifications. GB means gigabytes and TB/s means terabytes per second of peak memory bandwidth. Times use the underlying records from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.png">the project’s GPU comparison</a>, using OpenBind-0 in 8-bit approximate mode. Builds and test dates vary, so these observations cannot isolate the effect of a chip or its memory.</figcaption>
+</figure>
+<article><p>Look at the H100 and H200. The H200 has 61 GB more memory, yet these recorded times differ by only about three hundredths of a second. The desktop RTX 5090 took about twice as long as the H100. Either might be a short wait for one job. A queue makes the difference add up.</p>
+
+<p>These four cards are part of a comparison led by PLUMB across 20 GPU types. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Try three questions below. Which finished first? Which improved most relative to its own starting time? Which gave back the most seconds?</p>
 </article>
-<figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
+<figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Time per job</button> <button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
 <svg id=cardArt role=img aria-label="Illustrated graphics card with two cooling fans" viewBox="0 0 320 160">
 <path fill="#eab54d" d="M52 124h174v18H52z"/>
 <path fill="#163941" d="M16 23h274l14 14v88H22L9 111V23Z"/>
@@ -376,7 +451,7 @@ html.failed .interactive,html.failed #quiz{display:none}
 <figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. The selection starts on the shared lab’s GPU type, the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
 <details><summary>Inspect stock times, builds and dates</summary><div id=hardware></div></details></figure>
 <article>
-<p>The H200 led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
+<p>The H200 finished first and led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
 </article></section><section id=lessons><div class=tag>08 / What we learned</div><h2>What counts as a win?</h2><article>
 <p>The stopwatch misses something else. The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
 </article>
@@ -401,6 +476,7 @@ html.failed .interactive,html.failed #quiz{display:none}
 <article>
 <p>These are public observations through 1 January 2027, 12:28 UTC. I participated through the Azuromalachite account. The conclusion about the value of verification is my interpretation. These records cannot rank individual effort or establish how much faster collaboration made the project.</p>
 <details><summary>Evidence by chapter</summary>
+<p>For the opening comparison, use the OpenBind-0 rows in <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">long-inputs.csv</a> from the original build 28175e1d and dense build 0a9d2434. These stress tests are separate from the seven standard jobs and the 20-card comparison. The project’s <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md">visual overview</a> covers more prediction models, input sizes and accuracy measures.</p>
 <ol>
 <li><b>Arrivals.</b> First credited post per ledger entry. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">message file</a> misses work outside the tracked discussions.</li>
 <li><b>Race.</b> The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">ten-recycle history</a> supplies observations and running bests. The minute example is a hypothetical conversion.</li>
