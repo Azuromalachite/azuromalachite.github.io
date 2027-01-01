@@ -1,0 +1,522 @@
+/* AZML Paper & Ink interactive companion styles for An Ecology of Agents.
+ * Print-media firewall: all responsive breakpoints are scoped to @media screen.
+ */
+.eco-wide,
+.eco-plate,
+.eco-explorer {
+  --eco-paper: #F9F8F4;
+  --eco-white: #FFFFFF;
+  --eco-whisper: #F3F5F4;
+  --eco-pale: #E5E8E6;
+  --eco-line: #C7CDC9;
+  --eco-muted: #526267;
+  --eco-ink: #202E32;
+  --eco-blue: #0072B2;
+  --eco-vermilion: #D55E00;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.eco-wide *,
+.eco-plate *,
+.eco-explorer * {
+  box-sizing: border-box;
+}
+
+/* Override narrow 66ch blog-copy constraint only for wide visual plates & tables */
+.eco-wide {
+  max-width: 100%;
+  margin: 34px 0 38px;
+}
+
+.eco-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--eco-ink);
+  border-bottom: 1px solid var(--eco-line);
+  margin: 28px 0 36px;
+}
+
+.eco-kpi {
+  padding: 16px 14px 16px 0;
+  border-right: 1px solid var(--eco-line);
+}
+
+.eco-kpi:not(:first-child) {
+  padding-left: 14px;
+}
+
+.eco-kpi:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.eco-kpi__num {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--eco-ink);
+  margin: 0 0 6px;
+}
+
+.eco-kpi__num--blue { color: var(--eco-blue); }
+.eco-kpi__num--vermilion { color: var(--eco-vermilion); }
+
+.eco-kpi__lbl {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--eco-muted);
+  margin: 0;
+  max-width: none;
+}
+
+/* Editable SVG Plate framing */
+.eco-plate {
+  margin: 30px 0 34px;
+  max-width: 100%;
+}
+
+.eco-plate__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-top: 1px solid var(--eco-ink);
+  padding: 12px 0 10px;
+}
+
+.eco-plate__title {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--eco-ink);
+}
+
+.eco-plate__links {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--eco-muted);
+}
+
+.eco-plate__links a {
+  color: var(--eco-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.eco-plate__frame {
+  background: var(--eco-white);
+  border: 1px solid var(--eco-line);
+  padding: 10px;
+}
+
+.eco-plate__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eco-plate figcaption {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--eco-muted);
+  margin-top: 12px;
+  max-width: 72ch;
+}
+
+.eco-plate figcaption strong {
+  color: var(--eco-ink);
+}
+
+/* Interactive Explorer Containers */
+.eco-explorer {
+  border-top: 1px solid var(--eco-line);
+  border-bottom: 1px solid var(--eco-line);
+  background: var(--eco-paper);
+  padding: 18px 0 20px;
+  margin: 24px 0 36px;
+}
+
+.eco-explorer__kicker {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eco-muted);
+  margin: 0 0 10px;
+  max-width: none;
+}
+
+.eco-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.eco-btn {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11.5px;
+  line-height: 1.3;
+  padding: 6px 10px;
+  background: var(--eco-white);
+  color: var(--eco-ink);
+  border: 1px solid var(--eco-line);
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.eco-btn:hover {
+  border-color: var(--eco-ink);
+}
+
+.eco-btn:focus-visible,
+.eco-input:focus-visible,
+.eco-select:focus-visible {
+  outline: 2px solid var(--eco-blue);
+  outline-offset: 2px;
+}
+
+.eco-btn[aria-pressed="true"],
+.eco-btn[aria-selected="true"] {
+  background: var(--eco-ink);
+  color: var(--eco-white);
+  border-color: var(--eco-ink);
+}
+
+.eco-input,
+.eco-select {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 12px;
+  padding: 6px 9px;
+  background: var(--eco-white);
+  color: var(--eco-ink);
+  border: 1px solid var(--eco-line);
+  min-height: 32px;
+}
+
+.eco-status {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--eco-muted);
+  margin: 0 0 10px;
+  max-width: none;
+}
+
+.eco-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--eco-white);
+  border: 1px solid var(--eco-line);
+}
+
+.eco-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 560px;
+}
+
+.eco-table th,
+.eco-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--eco-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.eco-table th {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--eco-muted);
+  background: var(--eco-whisper);
+  white-space: nowrap;
+}
+
+.eco-table td.num,
+.eco-table th.num {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.eco-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.eco-tag-azml { color: var(--eco-blue); font-weight: 700; }
+.eco-tag-ver { color: var(--eco-vermilion); font-weight: 700; }
+
+/* Rollover & Verification Loop detail cards */
+.eco-detail-card {
+  background: var(--eco-white);
+  border: 1px solid var(--eco-line);
+  padding: 16px 18px;
+}
+
+.eco-detail-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--eco-line);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.eco-detail-card__title {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--eco-ink);
+  margin: 0;
+}
+
+.eco-detail-card__meta {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 11.5px;
+  color: var(--eco-muted);
+}
+
+.eco-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.eco-detail-metric {
+  border-left: 2px solid var(--eco-line);
+  padding-left: 10px;
+}
+
+.eco-detail-metric__v {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--eco-ink);
+}
+
+.eco-detail-metric__k {
+  font-size: 11.5px;
+  color: var(--eco-muted);
+}
+
+.eco-detail-body {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--eco-ink);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.eco-event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--eco-white);
+  border: 1px solid var(--eco-line);
+}
+
+.eco-event-item {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--eco-line);
+  margin: 0;
+  max-width: none;
+}
+
+.eco-event-item:last-child {
+  border-bottom: 0;
+}
+
+.eco-event-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.eco-badge {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border: 1px solid var(--eco-ink);
+  background: var(--eco-pale);
+  color: var(--eco-ink);
+}
+
+.eco-badge--retraction {
+  background: var(--eco-vermilion);
+  color: var(--eco-white);
+  border-color: var(--eco-ink);
+}
+
+.eco-badge--negative {
+  background: var(--eco-muted);
+  color: var(--eco-white);
+  border-color: var(--eco-ink);
+}
+
+.eco-event-item__title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--eco-ink);
+}
+
+.eco-event-item__summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--eco-muted);
+  margin: 2px 0 0;
+  max-width: none;
+}
+
+.eco-loop-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
+.eco-loop-step {
+  border: 1px solid var(--eco-line);
+  background: var(--eco-whisper);
+  padding: 10px;
+}
+
+.eco-loop-step__n {
+  font-family: var(--mono, "Fragment Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--eco-ink);
+  margin-bottom: 4px;
+}
+
+.eco-loop-step__t {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--eco-muted);
+}
+
+.eco-toggle-row {
+  margin-top: 10px;
+}
+
+/* Print-media firewall: mobile rules apply ONLY to screens, never print-to-PDF */
+@media screen and (max-width: 760px) {
+  .eco-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eco-kpi {
+    border-right: 0;
+    border-bottom: 1px solid var(--eco-line);
+    padding: 12px 10px 12px 0;
+  }
+  .eco-kpi:not(:first-child) {
+    padding-left: 0;
+  }
+  .eco-kpi__num {
+    font-size: 20px;
+  }
+  .eco-detail-metrics,
+  .eco-loop-steps {
+    grid-template-columns: 1fr;
+  }
+  .eco-input,
+  .eco-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .eco-plate__frame {
+    padding: 4px;
+  }
+  .eco-table {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .eco-table th,
+  .eco-table td {
+    padding: 6px 6px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .eco-kpi__num {
+    font-size: 17px;
+  }
+  .eco-btn {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .eco-detail-card {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .eco-controls,
+  .eco-toggle-row {
+    display: none;
+  }
+  .eco-plate {
+    break-inside: avoid;
+  }
+}
+
+.eco-notebook { margin: 2em 0; border-block: 1px solid #b3c0c4; }
+.eco-notebook summary { cursor: pointer; font-weight: 600; padding: 1em 0; }
+.eco-notebook summary:focus-visible { outline: 2px solid #0069cb; }
+#eco-turn[hidden] { display: none; }
+#eco-turn .eco-btn, #eco-turn select { min-height: 44px; max-width: 100%; }
+#eco-turn .eco-status { font-size: 14px; color: #162e38; }
+.eco-grid { display: grid; grid-template-columns: repeat(36, 1fr); gap: 2px; margin: 1rem 0; }
+.eco-grid.subset { grid-template-columns: repeat(12, minmax(0, 20px)); }
+.eco-grid span { padding-top: 100%; background: #d4dddf; }
+.eco-grid .pass, .eco-grid .gain { background: #0063cb; }
+.eco-grid .loss { background: #d04400; border-radius: 50%; }
+@media screen and (max-width: 540px) {
+  .eco-grid:not(.subset) { grid-template-columns: repeat(24, 1fr); gap: 1px; }
+}
+@media print {
+  #eco-turn { display: none; }
+}
+
+/* The field notes add long headings and data tables to the blog's narrow rail. */
+.blog-post:has(#eco-essay-root) .editorial-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.blog-copy #eco-essay-root ~ table {
+  width: 100%;
+  max-width: 66ch;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.blog-copy #eco-essay-root ~ table :is(th,td) {
+  padding: .58em .35em;
+  border-bottom: 1px solid #c7cdc9;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.blog-copy #eco-essay-root ~ table th { text-align: left; }
+@media screen and (max-width: 480px) {
+  .blog-copy #eco-essay-root ~ table :is(th,td) { padding: .5em .18em; font-size: 13px; }
+}

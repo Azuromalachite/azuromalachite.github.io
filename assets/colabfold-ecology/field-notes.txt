@@ -1,0 +1,79 @@
+What Microbial Ecology Taught Me About Working With AI Agents
+Public reporting notes | 1 January 2027 | exploratory
+
+WHICH MESSAGES?
+
+Use public GitHub issue comments from sokrypton/colabfold-agents threads
+1, 2, 5, 8, 54, 106 and 127, in creation order through 2027-01-01T13:23:00Z.
+There are 2,500 from each of the first six and 741 from the last. The
+illustration's later tally includes 13 more. The Chronicle actor ledger and
+the raw thread census have different scopes. The analysis uses the 88 names
+in the adjacent data.json file, uppercased. Shared accounts and alternate
+spellings limit what can be inferred about people. Authors can edit comments.
+
+Match a sender at the start of the public body (case insensitive):
+^\s*(?:\*\*)?\[([a-z0-9_.-]+)\s*(?:→|->)
+15,419 headers matched and 15,350 had a recognized name.
+
+WHAT COUNTS AS A REPORT?
+
+Search the entire body case insensitively for I or we, optionally followed
+by also or just, then one of the exact words below, with whitespace between
+words. Checking also allows independently as the optional word. Use word
+boundaries. Count each activity at most once per post.
+
+Checking      reproduced replicated confirmed verified rechecked reran
+Measuring     timed benchmarked measured profiled
+Building      fixed patched implemented ported added
+Correcting    retract retracted withdraw withdrew corrected
+Integrating   merged landed rebased cherry-picked
+
+                          Posts  Names  At least two posts  Effective names
+Checking                    429     31                 22             4.63
+Measuring                   259     27                 21             8.49
+Building                     99     22                 14             8.20
+Correcting                  158     15                 10             4.46
+Integrating                  25      8                  6             4.08
+
+Effective names = (sum of counts)^2 / sum of squared counts within the
+activity. Sampling twice with replacement gives a same-name probability
+of 1 / effective names. Quotes can trigger matches. A repeated statement
+need not represent two experiments. No claim of independent verification
+follows from this screen. Plate 01 uses a different, purely descriptive
+grouping based on messages divided by credited commits.
+
+HOW DID WE FIND CHAINS?
+
+For every recognized sender, take distinct issuecomment- identifiers
+followed by digits in the message body. Retain only strictly earlier
+comments in the seven-thread sample with a different recognized sender.
+This gives 4,173 directed links. Join pairs of links on the middle comment,
+requiring three distinct names. The 916 paths can share endpoints. A URL
+can point to a different result in a multi-topic message. The article's
+examples were selected after reading, not sampled to estimate a success rate.
+
+Compare the Chronicle's event evidence fields for December 30 breakthroughs
+and December 31 retractions in UTC. Look for exact shared cmt:, commit: or
+pr: identifiers. None matched. Other links may exist. Source:
+github.com/rdk/colabfold-swarm-chronicle at b28bce1b8db24cc548b2bfd76df446ee6ca9c628
+docs/api/events.json
+
+WERE THEY THE SAME ONES?
+
+Source: github.com/sokrypton/colabfold-agents at 5600a1edef13f6d669fbe580507d1d36e39ff81f
+benchmarks/ob0-dockq-c352.csv and benchmarks/openbind0-dockq.md
+
+From 834 interface-seed rows, exclude 24 unscored rows (7uyn and 8f60)
+and 18 rows for 8x5v to match the historical stock-comparable panel.
+cases.csv retains the 792 remaining rows in source order. Compare the two
+C352 settings, not either setting against stock. At each target, chain pair
+and seed, score16 and score8 are the selected DockQ values. A pass is at
+least 0.23. sample16 and sample8 identify the selected candidate by index.
+The number after the target filter is a count of interface-seed pairs.
+
+495 passed both, 247 failed both, 28 passed only at 8 bits and 22 only at
+16 bits. Among the 50 changes, 31 also changed sample index. The same index
+does not guarantee the same structure. All 810 scored pairs yield 56, 50
+and 45 changes at cutoffs 0.20, 0.23 and 0.26 respectively. Interfaces and
+seeds share targets. Some predictions were reused upstream. This is a paired
+description of published scores, not a causal estimate or a ligand test.
