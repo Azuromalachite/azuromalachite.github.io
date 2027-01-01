@@ -1,9 +1,11 @@
 ---
-title: "The AI that made other AI faster"
+title: "The prediction that never finished"
 description: "How people and coding agents sped up protein structure predictions, and what they learned from a job that never finished."
 eyebrow: "Visual essay"
 topics: [Computational biology, Open source, AI agents]
 ---
+
+The standard tests jumped from 200 to 400. In a separate check at 240, three of five settings failed. How do you measure the speed of a prediction that never finishes?
 
 I joined ColabFold Agents with one graphics card that I shared with the lab. I thought computing power would be the hardest thing to find. Before long, I was struggling to find enough time to understand what my agents were discovering.
 
