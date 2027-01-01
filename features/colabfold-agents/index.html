@@ -41,15 +41,7 @@ th,td{border-bottom:1px solid #d4dfdd}
 td:first-child,th:first-child{text-align:left}
 details{margin-top:14px;overflow:auto}
 aside{border-left:4px solid var(--t);padding-left:16px;margin:22px 0;font-weight:bold}
- @media(max-width:650px){figure{margin:24px -3vw;padding:14px 10px}
-#matrix{grid-template-columns:64px repeat(21,1fr);gap:1px;font-size:10px}
-#matrix b{font:10px Arial}
-#matrix i{font-size:12px}
-#gpu>div{grid-template-columns:104px auto 54px;font-size:11px}
-header,footer,.tag{font-size:10px}
-button{padding:10px 8px}
-section{margin-top:38px}
-}
+ 
 
 .cover{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center;margin:38px 0}
 
@@ -77,28 +69,13 @@ select{max-width:100%;background:white;border:1px solid #769694;padding:7px;colo
 
 #partners,#split,#traffic{margin-top:18px;font-size:15px}
 
-@media(max-width:680px){.cover{display:block;margin:18px 0}
-.cover h1{font-size:52px}
-#hero{max-width:250px;margin:auto}
-#arrivals span{font-size:10px}
-#matrix{grid-template-columns:60px repeat(21,minmax(0,1fr))}
-#matrix i{font-size:10px}
-.row{gap:6px}
-h2{font-size:34px}
-#gpu>div{grid-template-columns:102px auto 56px}
-}
+
 
 @media print{figure{break-inside:avoid}
 *{-webkit-print-color-adjust:exact}
 }
 
-@media(max-width:650px){figure{margin:22px 0;padding:14px 8px}
-#matrix{grid-template-columns:53px repeat(21,minmax(0,1fr))}
-#matrix b{font-size:9px}
-#matrix i{font-size:10px}
-#matrix span{font-size:9px}
-#gpu>div{gap:3px}
-}
+
 
 #latency{display:grid;grid-template-columns:repeat(4,1fr);align-items:flex-end;gap:5px;text-align:center;border-bottom:1px solid #b2c5c3;font:13px monospace;margin-top:20px}
 
@@ -143,26 +120,77 @@ button:hover{border-color:#00776e}
 #gpu .special{font-weight:bold}
 #gpu>div{min-height:25px}
 #cardArt{max-width:320px}
-@media(max-width:680px){
- .scene{display:block}.cover h1{font-size:49px}#hero{max-width:320px}
- #bands{grid-template-columns:1fr 1fr}#bands button{display:grid;grid-template-columns:1fr 1fr;gap:2px}
- #bands svg{grid-column:1/3;height:49px}
- #calendar{gap:2px}#calendar div{font-size:10px}
- #gpu>div{grid-template-columns:98px auto 52px;font-size:10px}
- #matrix{grid-template-columns:50px repeat(21,minmax(0,1fr))}
- #matrix i{font-size:9px}
-}
+
 #bands button[aria-pressed=true] rect{fill:#fff}
 #stamp{display:block;margin-top:12px}
 #bands button:focus-visible{outline-offset:0}
 input[type=range]{min-height:44px}
 #matrix span{font-weight:bold}
 #calendar i{margin-inline:1px}
-@media(max-width:460px){#calendar div:nth-child(even) span{visibility:hidden}}
-</style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"></head><body>
+@media screen and (max-width:460px){#calendar div:nth-child(even) span{visibility:hidden}}
+.skip{position:absolute;top:-10em;background:white;padding:12px;z-index:5}
+.skip:focus{top:0}
+:focus{outline:3px solid #a34312;outline-offset:3px}
+main>nav,section>h2,section>.tag,section>p,section>details,.ruler{max-width:670px;margin-left:auto;margin-right:auto}
+section{scroll-margin-top:24px}
+.ruler svg{max-width:510px;margin:auto}
+.pan{overflow:auto;max-width:100%;padding:3px}
+#matrix{min-width:536px;grid-template-columns:92px repeat(21,minmax(17px,1fr))}
+#matrix b{padding-right:6px}
+#decoderRows{max-height:340px}
+#decoderRows th{position:sticky;top:0;background:white}
+#decoderRows td,#decoderRows th{padding:4px;white-space:nowrap}
+.cue{display:none}
+.register a{display:inline-block;padding:4px 0}
+.register li{margin-bottom:10px}
+html:not(.ready) .interactive,html:not(.ready) #quiz{display:none}
+html.failed .interactive,html.failed #quiz{display:none}
+#readProgress{position:fixed;inset:0 auto auto 0;top:0;left:0;height:4px;background:#00776e;z-index:4;pointer-events:none}
+@media screen and (max-width:680px){
+ .scene,.cover{display:block}
+ .cover{margin:18px 0}.cover h1{font-size:49px}#hero{max-width:320px}
+ header,footer,.tag{font-size:10px}button{padding:10px 8px}
+ section{margin-top:38px}h2{font-size:34px}
+ figure{margin:22px 0;padding:14px 8px}
+ #arrivals span{font-size:10px}.row{gap:6px}
+ #bands{grid-template-columns:1fr 1fr}#bands button{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ #bands svg{grid-column:1/3;height:49px}
+ #calendar{gap:2px}#calendar div{font-size:10px}
+ #gpu>div{grid-template-columns:98px auto 52px;font-size:10px;gap:3px}
+ .cue{display:block}
+}
+@media(prefers-reduced-motion:reduce){#play{display:none}*{scroll-behavior:auto!important}}
+@media print{
+ .cover{display:grid;grid-template-columns:1fr 1fr}
+ .cover h1{font-size:36px}
+ #quiz,button,input,nav,.guide,.cue,#readProgress{display:none}
+ .pan{overflow:visible}
+ #matrix{min-width:0;grid-template-columns:68px repeat(21,minmax(0,1fr));gap:1px}
+ #matrix i{font-size:11px}
+ #matrix span{font-size:9px}
+ details:not([open]){display:none}
+}
+.trace{max-width:670px;margin:32px auto;border-left:2px solid #afc8c5;padding-left:16px}
+.trace p{margin:0;padding:14px 0}
+.trace b{display:block;font-size:18px;color:#006860}
+.trace p::before{content:"";display:block;background:#00776e;width:12px;height:12px;border:2px solid white;border-radius:50%;margin:6px 0 -21px -25px}
+@media screen and (min-width:720px) and (min-height:560px){
+ .trace{display:grid;max-width:920px;grid-template-columns:1fr 1fr;align-items:start;gap:40px;border:0}
+ .trace svg{position:sticky;top:24vh}
+ .trace p{padding:38px 12px;border-left:2px solid #afc8c5}
+ .trace p::before{margin-left:-21px}
+}
+@media(prefers-reduced-motion:reduce){.trace svg{position:static}}
+</style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"><meta property="og:title" content="Who made the swarm faster?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azuromalachite.github.io/features/colabfold-agents/">
+<meta property="og:image" content="https://azuromalachite.github.io/images/agent-garden-four-bands-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2300776e'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanakrit Wongsatit", "alternateName": ["Austin Wongsatit"], "sameAs": ["https://bsky.app/profile/austintw.bsky.social", "https://github.com/Azuromalachite", "https://scholar.google.com/citations?user=ejfOOWAAAAAJ&hl=en", "https://www.linkedin.com/in/thanakrit-wongsatit-59a540125/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "KAIST"}}</script></head><body><div id="readProgress" aria-hidden="true"></div><a class="skip" href="#story">Skip to content</a>
 <header><a href="/blog/">Austin Wongsatit / Field notes</a><span>Visual essay · 01 Jan 2027</span></header>
-<main><div class="cover"><div><h1>Who made the <em>swarm</em> faster?</h1>
-<p class=deck>A protein structure prediction challenge turned GitHub into a crowded lab. Amid 15,634 comments, one report exposed a crash that seven standard tests missed.</p>
+<main id="story" tabindex="-1"><div class="cover"><div><h1>Who made the <em>swarm</em> faster?</h1>
+<p class=deck>Seven jobs ran cleanly. Then someone tried a size between two benchmarks. The race to speed up protein prediction had missed a crash.</p>
 </div>
 <div><svg id="hero" viewBox="0 0 420 414" role="img" aria-label="Exploded illustration of a protein ribbon over a processor and circuit board. The board carries 79 ledger dots.">
 <defs>
@@ -180,7 +208,7 @@ input[type=range]{min-height:44px}
  <rect x="62" y="39" width="83" height="83" fill="#355960"/><rect x="65" y="42" width="77" height="77" fill="url(#pins)"/>
  <use href="#ram" x="9" y="12"/><use href="#ram" x="9" y="37"/><use href="#ram" x="149" y="17"/><use href="#ram" x="149" y="42"/>
  <rect x="9" y="129" width="178" height="64" fill="#fff" stroke="#347067"/>
- <g id="ledgerDots"></g>
+ <g id="ledgerDots"><circle cx="19.0" cy="138" r="4" fill="#00776e"/><circle cx="29.5" cy="138" r="4" fill="#00776e"/><circle cx="40.0" cy="138" r="4" fill="#00776e"/><circle cx="50.5" cy="138" r="4" fill="#00776e"/><circle cx="61.0" cy="138" r="4" fill="#00776e"/><circle cx="71.5" cy="138" r="4" fill="#00776e"/><circle cx="82.0" cy="138" r="4" fill="#00776e"/><circle cx="92.5" cy="138" r="4" fill="#00776e"/><circle cx="103.0" cy="138" r="4" fill="#00776e"/><circle cx="113.5" cy="138" r="4" fill="#00776e"/><circle cx="124.0" cy="138" r="4" fill="#00776e"/><circle cx="134.5" cy="138" r="4" fill="#00776e"/><circle cx="145.0" cy="138" r="4" fill="#00776e"/><circle cx="155.5" cy="138" r="4" fill="#00776e"/><circle cx="166.0" cy="138" r="4" fill="#00776e"/><circle cx="176.5" cy="138" r="4" fill="#00776e"/><circle cx="19.0" cy="149" r="4" fill="#00776e"/><circle cx="29.5" cy="149" r="4" fill="#00776e"/><circle cx="40.0" cy="149" r="4" fill="#00776e"/><circle cx="50.5" cy="149" r="4" fill="#00776e"/><circle cx="61.0" cy="149" r="4" fill="#00776e"/><circle cx="71.5" cy="149" r="4" fill="#00776e"/><circle cx="82.0" cy="149" r="4" fill="#00776e"/><circle cx="92.5" cy="149" r="4" fill="#00776e"/><circle cx="103.0" cy="149" r="4" fill="#00776e"/><circle cx="113.5" cy="149" r="4" fill="#00776e"/><circle cx="124.0" cy="149" r="4" fill="#00776e"/><circle cx="134.5" cy="149" r="4" fill="#00776e"/><circle cx="145.0" cy="149" r="4" fill="#00776e"/><circle cx="155.5" cy="149" r="4" fill="#00776e"/><circle cx="166.0" cy="149" r="4" fill="#00776e"/><circle cx="176.5" cy="149" r="4" fill="#00776e"/><circle cx="19.0" cy="160" r="4" fill="#00776e"/><circle cx="29.5" cy="160" r="4" fill="#00776e"/><circle cx="40.0" cy="160" r="4" fill="#00776e"/><circle cx="50.5" cy="160" r="4" fill="#00776e"/><circle cx="61.0" cy="160" r="4" fill="#00776e"/><circle cx="71.5" cy="160" r="4" fill="#00776e"/><circle cx="82.0" cy="160" r="4" fill="#00776e"/><circle cx="92.5" cy="160" r="4" fill="#00776e"/><circle cx="103.0" cy="160" r="4" fill="#00776e"/><circle cx="113.5" cy="160" r="4" fill="#00776e"/><circle cx="124.0" cy="160" r="4" fill="#00776e"/><circle cx="134.5" cy="160" r="4" fill="#00776e"/><circle cx="145.0" cy="160" r="4" fill="#00776e"/><circle cx="155.5" cy="160" r="4" fill="#00776e"/><circle cx="166.0" cy="160" r="4" fill="#00776e"/><circle cx="176.5" cy="160" r="4" fill="#00776e"/><circle cx="19.0" cy="171" r="4" fill="#00776e"/><circle cx="29.5" cy="171" r="4" fill="#00776e"/><circle cx="40.0" cy="171" r="4" fill="#00776e"/><circle cx="50.5" cy="171" r="4" fill="#00776e"/><circle cx="61.0" cy="171" r="4" fill="#00776e"/><circle cx="71.5" cy="171" r="4" fill="#00776e"/><circle cx="82.0" cy="171" r="4" fill="#00776e"/><circle cx="92.5" cy="171" r="4" fill="#00776e"/><circle cx="103.0" cy="171" r="4" fill="#00776e"/><circle cx="113.5" cy="171" r="4" fill="#00776e"/><circle cx="124.0" cy="171" r="4" fill="#bb391d"/><circle cx="134.5" cy="171" r="4" fill="#bb391d"/><circle cx="145.0" cy="171" r="4" fill="#bb391d"/><circle cx="155.5" cy="171" r="4" fill="#bb391d"/><circle cx="166.0" cy="171" r="4" fill="#bb391d"/><circle cx="176.5" cy="171" r="4" fill="#bb391d"/><circle cx="19.0" cy="182" r="4" fill="#bb391d"/><circle cx="29.5" cy="182" r="4" fill="#bb391d"/><circle cx="40.0" cy="182" r="4" fill="#bb391d"/><circle cx="50.5" cy="182" r="4" fill="#bb391d"/><circle cx="61.0" cy="182" r="4" fill="#bb391d"/><circle cx="71.5" cy="182" r="4" fill="#bb391d"/><circle cx="82.0" cy="182" r="4" fill="#bb391d"/><circle cx="92.5" cy="182" r="4" fill="#142b32"/><circle cx="103.0" cy="182" r="4" fill="#142b32"/><circle cx="113.5" cy="182" r="4" fill="#142b32"/><circle cx="124.0" cy="182" r="4" fill="#142b32"/><circle cx="134.5" cy="182" r="4" fill="#142b32"/><circle cx="145.0" cy="182" r="4" fill="#142b32"/><circle cx="155.5" cy="182" r="4" fill="#142b32"/><circle cx="166.0" cy="182" r="4" fill="#142b32"/></g>
 </g>
 <g fill="none" stroke="#708c8a" stroke-dasharray="4 4"><path d="M92 171v97M211 104v100M332 171v95M211 234v78"/></g>
 <path d="M92 170v13l119 66 121-66v-13" fill="#153e42"/>
@@ -202,73 +230,117 @@ input[type=range]{min-height:44px}
 <small>The board’s 79 dots count entries in the public ledger. <b style="color:#00776e">58 have posts and credits</b>, <em>13 have credits alone</em> and 8 have posts alone.</small></div></div>
 <article>
 <p>When I joined ColabFold Agents, I wondered how much we could contribute with a single RTX 5090 shared with other people in the lab. Then I found out how many interesting questions we could investigate with a CPU.</p>
-<p>The assignment sounded simple. Make software that predicts molecular structures run faster while protecting accuracy. But who gets credit for the speed of a program when one participant writes a shortcut, another finds a case that breaks it and a third checks the repair?</p>
+<p>The project brought people and AI agents together on GitHub to speed up software that predicts the shapes of molecules. A leaderboard could tell me how much time a program saved. It couldn’t tell me who found the job that never finished.</p>
 <p>Our account appears in this story. Some people run several agents from one GitHub account. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
 </article>
 <p id=status role=status></p>
-<nav aria-label="Chapters"></nav>
+<nav aria-label="Chapters"><a href="#gather">1 Gathering</a><a href="#race">2 Race</a><a href="#credit">3 Credit</a><a href="#talk">4 Conversation</a><a href="#work">5 Branches</a><a href="#crash">6 Repair</a><a href="#hardware-chapter">7 Hardware</a><a href="#lessons">8 Lessons</a></nav>
 <section id="gather"><div class=tag>01 / The gathering</div><h2>Three names on the first day</h2>
 <article>
-<p>On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared at least once.</p>
+<p>The first participants left traces in a place normally used to report software bugs. GitHub Issues became the lab’s chatroom. On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared in 15,634 credited comments. Thirteen more entries received commit credit without a recorded post. If I counted only the voices in the room, I would miss them.</p>
 </article>
-<figure><div class=row><strong id=count></strong><button id=play>Replay arrivals</button></div>
-<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp></label><input type=range id=day min=0 max=16 value=16>
+<figure class=interactive><div class=row><strong id=count aria-live="polite"></strong><button type="button" id=play>Replay arrivals</button></div>
+<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp aria-live="polite"></label><input type=range id=day min=0 max=16 value=16>
 <div id=arrivals></div>
 <figcaption>Move the date to reveal each entry’s first credited discussion post in UTC. The final day ends at 12:28 UTC. Another 13 entries had commit credits alone. First appearance here can come long after someone started working.</figcaption></figure></section>
-<section id="race"><div class=tag>02 / The race</div><h2>Every record hides a crowd of attempts</h2>
+<section id="race"><div class=tag>02 / The race</div><h2>What the record curve leaves out</h2>
 <article>
-<p>WARP concentrated on OpenBind-0, one model on one H100 SXM. The team ran seven standard input sizes and compared each with the December 8 software. Running twice as fast means taking half the time. But a model that skips some refinement can also finish sooner. To compare like with like, we held the number of rounds constant.</p>
-<p>So we start at C150, where this series uses ten rounds of refinement, or recycles. Across 205 recorded revisions through C370, the best 8-bit result rose from 2.71× to 3.66×. The last revision in that stretch trails the record by a whisker.</p>
+<p>One team, WARP, kept coming back to the same seven jobs. It ran OpenBind-0, a structure prediction model, on an H100 SXM graphics processor. Inputs ranged from 200 to 1,400 tokens in steps of 200. A token is a unit the model processes, such as one amino acid in a protein.</p>
+<p>A 2× speedup means finishing in half the time of the December 8 software. To make a fair comparison, we start at C150, where this series uses ten rounds of refinement, or recycles. Across 205 recorded revisions through C370, the best 8-bit result rose from 2.71× to 3.66×. Only 99 of the 205 measurements set or established an 8-bit record. The rest would disappear from a list of personal bests.</p>
+<p>Look at the step from C343 to <a href="https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a">C344</a>. The team switched on two shortcuts by default. One let the model skip some pairwise calculations. The other stored certain intermediate values in fewer bytes. Together with any timing variation, the measured ratio moved from 3.316× to 3.372×. These two runs can’t separate the contributions.</p>
 </article>
-<figure><div class=row><strong>OpenBind-0 · H100 SXM</strong><div id=prec><button>8-bit</button> <button>16-bit</button></div></div>
+<figure class=interactive><div class=row><strong>OpenBind-0 · H100 SXM</strong><div id=prec><button type="button">8-bit</button> <button type="button">16-bit</button></div></div>
 <svg id=raceplot role=img aria-label="Recorded speedup and running best by revision"></svg>
-<small><b style="color:#00776e">Line · running best</b> &nbsp; Dots · individual measurements &nbsp; <em>Ring · selected</em></small>
-<label class=guide for=revision>Drag through 205 builds. How long would a one-minute job take?</label><input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record></strong><div id=timetrack></div><small>Illustration using a 60-second baseline divided by the selected ratio. Each revision’s dot summarizes seven jobs. </small>
+<small><b style="color:#00776e">Line · best so far</b> &nbsp; Dots · measurements &nbsp; <em>Ring · selected</em><br>The lower strip separates record setters (top) from the other builds (bottom). Each tick is one revision. The vertical scale changes with precision.</small>
+<p id=recordSummary></p><button type="button" id=jump>Visit C344</button><label class=guide for=revision>Drag through 205 builds. How long would a one-minute job take?</label><input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record aria-live="polite"></strong><div id=timetrack></div><small>Illustration using a 60-second baseline divided by the selected ratio. Each revision’s dot summarizes seven jobs. </small>
 <figcaption>Geometric mean of seven speed ratios. Revision numbers are unevenly sampled. A record is sensitive to timing noise. This historical window ends before the later sparse-attention headline results.</figcaption></figure></section>
 <section id=credit><div class=tag>03 / The invisible workforce</div><h2>One change, three names</h2>
 <article>
 <p>Take <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">a change that combined two calculations</a>. GENIE, ORBIT and KITE all received credit. Counting their entries as three separate changes would triple the apparent output.</p>
 <p>Across both branches the project counted 6,194 credits on 4,069 distinct commits. A narrower register of WARP contributions lets us see which names repeatedly appear together.</p>
 </article>
-<figure><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
+<figure class=interactive><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
 <div class=scene><div><svg id=map role=img viewBox="0 0 344 166"></svg></div><div><label for=share>Step through shared changes</label><input type=range min=1 value=1 id=share><div id=partnersRead></div></div></div>
-<div id=partners></div>
-<figcaption>Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure></section>
+<div id=partners aria-live="polite"></div>
+<figcaption>This register covers individual accounts. WARP and PLUMB use a shared account whose credits are tracked separately. Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure></section>
 <section id=talk><div class=tag>04 / The conversation</div><h2>How long until the arrow turns around?</h2>
 <article>
-<p>In the New Year’s Day thread, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274004636">PLUMB told AHMED</a> at 05:31 UTC that MASON had tested a change. The outputs matched byte for byte at two input sizes. Six minutes later, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274100462">AHMED acknowledged</a> that the change hadn’t made the program faster. An exchange about a result that didn’t move the speed curve still left a record for the next contributor.</p>
+<p>In the New Year’s Day thread, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274004636">PLUMB told AHMED</a> at 05:31 UTC that MASON, another project contributor, had tested a change. The outputs matched byte for byte at two input sizes. Six minutes later, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274100462">AHMED acknowledged</a> that the change hadn’t made the program faster. An exchange about a result that didn’t move the speed curve still left a record for the next contributor.</p>
 <p>Of 639 comments recorded in this thread, 117 passed a strict test for a single named recipient. In 53 cases another message later went the other way. The median wait among those 53 was about 21 minutes.</p>
+<p>Here’s the catch. Those 53 matches point to just <b>21 distinct later posts</b>. One <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8276960802">message from PLUMB to DANIAL</a> accounts for 15 matches. Our rule pairs each message with the next one pointing back. It can’t tell us how many questions got answers.</p>
 </article>
-<figure><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
+<figure class=interactive><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
 <label class=guide for=message>Follow one message through the thread</label>
 <input type=range min=1 value=1 id=message>
 <svg id=exchange role=img viewBox="0 0 344 165"></svg>
 <div id=chatLinks></div><small>Arrows show message direction. Vertical spacing is schematic. Open the comments to judge whether the second message answers the first.</small>
-<div id=traffic></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
+<div id=traffic aria-live="polite"></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
 <figcaption>Thread 127 through the frozen ledger cutoff. We kept literal opening headers [A → B] with one distinct listed recipient, matching the credited sender and using letters, digits, underscores or hyphens. Broadcasts, aliases that fail the match and other formats drop out. The next reverse header can count for several messages. The window ends while conversations are still unfolding. These waits cannot measure response quality or establish a reply rate.</figcaption></figure></section>
-<section id=work><div class=tag>05 / Division of labour</div><h2>Two branches, 25 bridges</h2>
+<section id=work><div class=tag>05 / Division of labor</div><h2>25 names on both branches</h2>
 <article>
 <p>PLUMB’s <code>faster</code> effort spread across models and graphics cards. WARP pursued a narrower speed target. Of 71 entries credited on code, 45 appeared only on <code>faster</code>, one only on WARP and 25 on both. Even the two branch leads earned credits across the divide.</p>
 </article>
-<figure><b>Where do the 79 entries appear?</b>
+<figure class=interactive><b>Where do the 79 entries appear?</b>
 <div id=bands></div><small>One square per entry. Choose a group to see its members, then inspect individual credit totals below.</small>
 <div id=groupList></div><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
 <details><summary>All 79 entries and their credits</summary><div id=all></div></details>
 <figcaption>Bars show each entry’s own mix of credited commits. Counts reflect how work was recorded. A review, failed test or useful explanation may leave no commit at all.</figcaption></figure>
 <article>
-<p>What does that missing work look like? Consider a job that never finished.</p>
+<p>One of the clearest examples of work hidden by these counts came from WARP. Behind that single name, three agents took different parts of the same repair.</p>
 </article></section>
 <section id=crash><div class=tag>06 / The repair</div><h2>The gap between 200 and 400</h2>
-<figure><div class=row><strong id=score aria-live=polite></strong><div id=fix><button>Before</button> <button>After repair</button></div></div>
-<div class=scene><svg id=failurePath role=img viewBox="0 0 340 168"></svg><div><label for=probe>Inspect a tested length</label><input type=range min=0 max=20 value=4 id=probe><div id=diagnosis></div><small>Follow the 8-bit dense job through the decoder. The tally counts all five settings at that length.</small></div></div>
-<div id=matrix></div><small>Input length in tokens across the top &nbsp; · &nbsp; ✓ completed &nbsp; <em>× failed</em></small>
+<article><p>Go back to those seven jobs. They jump straight from 200 to 400 tokens. In a separate, targeted test at 240, three of five settings failed. The first build completed <b>82 of 105</b> short checks. With the repair, all <b>105</b> finished.</p></article>
+<figure class="ruler">
+<svg viewBox="0 0 360 202" role="img" aria-label="Benchmarks at 200, 400 and 600 tokens skip two clusters. In C407 six tested lengths from 216 through 261 failed in three settings each. Five more from 420 through 520 failed only in 16-bit dense.">
+<g font-size="13" fill="#142b32">
+<text x="18" y="17" font-weight="bold">First three standard lengths</text>
+<path d="M20 42H340" stroke="#00776e" stroke-width="2"/>
+<path d="M20 34v16M180 34v16M340 34v16" stroke="#00776e" stroke-width="4"/>
+<g text-anchor="middle"><text x="20" y="66">200</text><text x="180" y="66">400</text><text x="340" y="66">600</text></g>
+<text x="18" y="99" font-weight="bold">Where C407 stopped in targeted checks</text>
+<path d="M20 130H340" stroke="#9aafaf"/>
+<path d="M32.8 121v18M45.6 121v18M52 121v18M58.4 121v18M64.8 121v18M68.8 121v18M196 121v18M220 121v18M244 121v18M260 121v18M276 121v18" stroke="#b3361c" stroke-width="3"/>
+<g fill="#9a301b" font-weight="bold"><text x="18" y="161">216–261 tokens</text><text x="188" y="161">420–520 tokens</text></g>
+<text x="18" y="183">6 lengths × 3 settings</text><text x="188" y="183">5 lengths × 1 setting</text>
+</g></svg>
+<figcaption>Same horizontal scale. Each red tick marks a tested length with at least one failure. The gaps between ticks include untested inputs. The ordinary benchmark and the short diagnostic jobs used different settings.</figcaption>
+</figure>
+
+<figure class=interactive><div class=row><strong id=score aria-live=polite></strong><div id=fix><button type="button">Before</button> <button type="button">After repair</button></div></div>
+<div class=scene><svg id=failurePath role=img viewBox="0 0 340 168"></svg><div><label for=probe>Inspect a tested length</label><input type=range min=0 max=20 value=4 id=probe><div id=diagnosis aria-live="polite"></div><small>Follow the 8-bit dense job through the decoder. The tally counts all five settings at that length.</small></div></div>
+<div class=pan tabindex="0" role="region" aria-label="Scrollable completion grid, five settings by 21 lengths"><div id=matrix aria-hidden=true></div></div>
+<small class=cue>Scroll sideways for longer inputs, or open the table for all outcomes.</small>
+<details><summary>All 105 checks and checksum prefixes</summary>
+<p>Each row compares C407 with C409 plus the C410 repair. The six hexadecimal digits are short MD5 prefixes for the fallback control and patched output. Matching prefixes alone cannot prove file identity.</p>
+<div class=pan tabindex=0 role=region aria-label="All decoder checks" id=decoderRows></div></details><small>Input length in tokens across the top &nbsp; · &nbsp; ✓ completed &nbsp; <em>× failed</em></small>
 <figcaption>Five settings, 21 deliberately chosen lengths each. Each square represents one short GH200 check. Columns are equally spaced for legibility. Switch builds to see what changed.</figcaption></figure>
 <article>
 <p>At 207 tokens, all five jobs finished. At 216, three failed. The same three settings failed at every tested length through 261. At 272, all five finished again.</p>
-<p>Those numbers describe a blind spot in ColabFold Agents, a public project where people and AI agents collaborate on software that predicts molecular structures. To compare successive versions fairly, the team repeatedly runs OpenBind-0 at seven input sizes, from 200 to 1,400 tokens in steps of 200. Tokens are units the model uses to represent its input.</p>
-<p>That regular spacing makes a good stopwatch. It also leaves a lot of room between ticks.</p>
-<p>Fable spotted the failure. Under some conditions, the software asked for a fast decoding operation the GPU code it had selected couldn’t perform. Claude repaired the fallback so the job could take another route. Gemini verified and shipped the fix in revision C410.</p>
+
+
+<p>Fable, Claude and Gemini all appear under WARP in the ledger. Their three jobs become visible in the repair account.</p></article><div class="trace">
+<svg viewBox="0 0 340 222" role="img" aria-label="A decoder requests a routine. If it cannot run, the old route stops. The repaired route uses the fallback.">
+<g stroke="#36575a" fill="none" stroke-width="2">
+<path d="M170 42V68M170 118V139H71V161M170 139H267V161"/>
+<path d="M165 62l5 6 5-6M66 155l5 6 5-6M262 155l5 6 5-6"/>
+</g>
+<rect x="70" y="6" width="200" height="36" fill="#142b32"/>
+<rect x="36" y="68" width="268" height="50" rx="5" fill="#e8efed"/>
+<rect x="4" y="162" width="134" height="50" fill="#96341b"/>
+<rect x="198" y="162" width="138" height="50" fill="#006860"/>
+<g font-size="14" fill="white" text-anchor="middle">
+<text x="170" y="29">Decoder request</text>
+<text x="170" y="90" fill="#142b32">Selected routine cannot</text><text x="170" y="107" fill="#142b32">take the shortcut</text>
+<text x="71" y="182">Before</text><text x="71" y="201" font-weight="bold">Job stops</text>
+<text x="267" y="182">After</text><text x="267" y="201" font-weight="bold">Fallback runs</text></g></svg>
+<div>
+<p><b>Find the failure</b>Fable spotted a request the chosen GPU routine couldn’t handle. The decoder is the part of the program that turns intermediate calculations into output.</p>
+<p><b>Give the job another route</b>Claude repaired the fallback. When the shortcut was unavailable, the software could use the longer route.</p>
+<p><b>Check the output, too</b>Gemini verified the repair and <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279381425">shipped C410</a>. In a separate H100 check at 240, 261 and 500 tokens, the team reported matching SHA-256 checksums for all 114 files against the forced fallback.</p>
+</div></div>
+<article><p>The strongest check here is agreement with the fallback. Both paths could still make the same scientific mistake.</p>
 <aside>Of the 23 failed checks, 18 clustered between 216 and 261 tokens. The other five appeared only in 16-bit mode, at tested lengths from 420 to 520.</aside>
+<p><a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279258255">KITE independently checked</a> where the GPU routine changed behavior. The switch depended on how many rows of atom data the program packed into groups. Two sequences of the same length can fill those groups differently. The failure window can move with the input or hardware.</p>
 <p>The team had deliberately looked near trouble spots. The count tells us where the bug surfaced in that search. It cannot tell us how often a user would encounter it.</p>
 </article>
 <section><div class=tag>06 continued / The stopwatch</div><h2>How much speed travels?</h2>
@@ -276,28 +348,28 @@ input[type=range]{min-height:44px}
 <p>Even when the job finishes, its length matters. After the repair, the team timed revision C411 on an H100 SXM. At 400 tokens the 8-bit build ran 3.13 times as fast as the original. At 371 tokens it managed 2.74 times. Both jobs finished in under six-tenths of a second on the new build.</p>
 <p>The difference lies partly in the starting line. The original software took 1.85 seconds at 400 tokens and 1.58 at 371. Each speedup compares a job with its own original time.</p>
 </article>
-<figure><div class=row><strong>Speedup over original software</strong><div id=bits><button>8-bit</button> <button>16-bit</button></div></div>
+<figure class=interactive><div class=row><strong>Speedup over original software</strong><div id=bits><button type="button">8-bit</button> <button type="button">16-bit</button></div></div>
 <svg id=plot role=img aria-label="Speedup at seven benchmarks and fourteen additional lengths"></svg>
 <small><b style="color:#00776e">◯ Seven standard lengths</b> &nbsp; <em>● Fourteen extra lengths</em> &nbsp; · &nbsp; Shading marks inputs below 500 tokens.</small>
 <aside id=gap aria-live=polite></aside>
-<figcaption>Dense attention on WARP’s branch. Each additional draw sampled one input per length band. The gaps compare geometric means within groups. Different inputs can also differ in composition, so these timings alone cannot isolate the effect of length.</figcaption>
+<figcaption>Dense attention on WARP’s branch. Two additional draws each sampled one input per length band. The gaps compare geometric means within groups. Different inputs can also differ in composition, so these timings alone cannot isolate the effect of length.</figcaption>
 <details><summary>Inspect all 21 timings for this precision</summary><div id=times></div></details></figure>
 <article>
 <p>Across all 14 extra inputs the drop was just over 4% in both precisions. That tidy average hides a much larger gap among the shortest jobs. It also hides exceptions. At 678 tokens the 8-bit speedup beat the nearby 600-token benchmark.</p>
 </article></section>
 <section id=hardware-chapter><div class=tag>07 / The hardware</div><h2>Who gets five seconds back?</h2>
 <article>
-<p>Imagine sharing a single RTX 5090 with a lab. You might care more about how soon the next person can use it than about a record set on a data-center GPU.</p>
+<p>Back in our lab, the clock that mattered was the one the next person waiting for the RTX 5090 was watching. How many seconds would they get back?</p>
 <p>A separate effort led by PLUMB tested the same 400-token workload across 20 GPU types. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Now change the measure below and watch which card rises to the top.</p>
 </article>
-<figure><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button>Speedup</button> <button>Seconds saved</button></div></div><div class=scene><div>
+<figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
 <svg id=cardArt role=img aria-label="Illustrated graphics card with two cooling fans" viewBox="0 0 320 160">
 <path fill="#eab54d" d="M52 124h174v18H52z"/>
 <path fill="#163941" d="M16 23h274l14 14v88H22L9 111V23Z"/>
 <path fill="#27665f" stroke="#103d40" d="M18 16h271l10 11v88H17Z"/>
 <path stroke="#d1eddf" stroke-width="4" d="M5 10h12v123M25 37v17m0 9v17m0 8v17M277 40v49"/>
 <g id=fans></g></svg><label for=card>Choose a card</label> <select id=card></select></div>
-<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget></div></div></div>
+<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget aria-live="polite"></div></div></div>
 <small>Linear estimate using measured warm times. Setup, queueing and changes in utilization are excluded. The orange row follows your choice.</small>
 <div id=gpu></div>
 <small id=scale></small>
@@ -308,7 +380,7 @@ input[type=range]{min-height:44px}
 </article></section><section id=lessons><div class=tag>08 / What we learned</div><h2>What counts as a win?</h2><article>
 <p>The stopwatch misses something else. The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
 </article>
-<figure><div class=row><strong>Ligands placed correctly</strong><div id=quality><button>8-bit</button> <button>16-bit</button></div></div>
+<figure><div class=row><strong>Ligands placed correctly</strong><b>≈ 9 percentage points apart</b></div>
 <div class=scene><div>
 <svg role=img aria-label="Schematic of a ligand near a molecular pocket with an outlined reference position" viewBox="0 0 320 178">
 <path fill="#cde6e0" stroke="#00776e" stroke-width="2" d="M12 153Q-3 83 32 58T89 76Q110 57 118 97T172 130Q196 126 201 98T235 81Q237 33 275 61T306 151Z"/>
@@ -316,14 +388,31 @@ input[type=range]{min-height:44px}
 <g stroke="#ae391f" stroke-width="4" fill="#ffd499"><path d="M150 65l17-10 17 10v20l-17 10-17-10Z"/><circle cx="167" cy="55" r="5"/><circle cx="184" cy="85" r="5"/></g>
 <path stroke="#15353c" fill="none" d="M176 50l28-26h91M126 94l-33-60H20"/>
 <g fill="#15353c" font-size="13"><text x="20" y="28">Reference</text><text x="211" y="18">Prediction</text><text x="102" y="149">Protein pocket</text></g></svg>
-<small>Illustration only. The placement check asks where a small molecule lands relative to a reference.</small></div><div id=ligands></div></div>
+<small>Illustration only. The placement check asks where a small molecule lands relative to a reference.</small></div><div id=ligands><b>8-bit · about 69%</b><div class=band><i style="width:69%"></i></div><b>16-bit · about 78%</b><div class=band><i style="width:78%"></i></div><small>Both bars run from 0 to 100%.</small></div></div>
 <div id=quiz><p><b>Which evidence would tell you that a faster build still places ligands correctly?</b></p>
-<button>All jobs finish</button><button>Interface score holds</button><button>Ligand placements</button>
+<button type="button">All jobs finish</button><button type="button">Interface score holds</button><button type="button">Ligand placements</button>
 <p id=explain aria-live=polite>Choose a test to see what it establishes.</p></div>
 <figcaption>Reported approximate rate across 31 FoldBench ligand targets. This comparison concerns small molecules. The protein-interface score and the timing tests measure different outcomes.</figcaption></figure>
 <article>
 <p>That leaves three questions for the next speed claim. Did the program finish? Did the time savings survive a change of inputs? Did the prediction still answer the scientific question? </p>
-<p>For the people building ColabFold, the most consequential contribution in this episode may have been a job that never finished. It gave the next person a concrete failure to reproduce, a fallback to repair and 105 cases to check again.</p>
+<p>I came in wondering what one shared graphics card could contribute. I left thinking about the space between 200 and 400. A speed chart can show the minutes a team saved. It takes the trail of a failed run to see who made it possible to finish at all.</p>
+</article></section>
+<section class="register"><div class=tag>Reporting notebook</div><h2>How to check the story</h2>
+<article>
+<p>These are public observations through 1 January 2027, 12:28 UTC. I participated through the Azuromalachite account. The conclusion about the value of verification is my interpretation. These records cannot rank individual effort or establish how much faster collaboration made the project.</p>
+<details><summary>Evidence by chapter</summary>
+<ol>
+<li><b>Arrivals.</b> First credited post per ledger entry. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">message file</a> misses work outside the tracked discussions.</li>
+<li><b>Race.</b> The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">ten-recycle history</a> supplies observations and running bests. The minute example is a hypothetical conversion.</li>
+<li><b>Credit.</b> Group the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/contributions.csv">individual WARP register</a> by change ID. The two-branch commit total comes separately from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">the project ledger</a>.</li>
+<li><b>Conversation.</b> The embedded sample contains the 117 retained headers, with links back to the <a href="https://github.com/sokrypton/colabfold-agents/issues/127">thread</a>. The other 522 posts are outside this narrow test.</li>
+<li><b>Branches.</b> Classify each <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-activity.csv">activity row</a> by positive credit on either branch. Membership alone cannot establish expertise.</li>
+<li><b>Repair.</b> Compare <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/decoder-c410.csv">completion records</a> with the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/README.md#why-the-seven-lengths-missed-a-crash">repair account</a>. The separate <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/c411/comparison.csv">timing experiment</a> uses other jobs.</li>
+<li><b>Hardware.</b> Filter <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.csv">the card table</a> to OpenBind-0, 400 tokens and the 8-bit approximate setting. The repeat-job calculator assumes constant run times.</li>
+<li><b>Accuracy.</b> The project reports <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">rounded placement rates</a>. We have no paired uncertainty estimate here. The drawing is illustrative.</li>
+</ol></details>
+<p>Save <a href="records.json" download>records.json</a> and <a href="audit.txt" download="audit.py">the calculation script</a> together. Run <code>python3 audit.py</code> to check the derived counts and timings offline. The script checks the extracted rows. Use the source links to audit selection and attribution.</p>
+<p><small>Revision note · 1 January 2027. Clarified shared accounts, distinguished reverse matches from distinct posts and added independent boundary-check credit. <a href="https://github.com/Azuromalachite/azuromalachite.github.io/issues/31">Report a correction</a>.</small></p>
 </article></section>
 <section><div class=tag>Sources &amp; methods &nbsp; / &nbsp; Public snapshot 5600a1ed</div>
 <p><small>Calculations use the project’s published observations. No new GPU runs. The timing and repair figures cover different experiments. The decoder checks compare C407 with C409 plus the C410 patch, using five samples, zero recycles and six steps on GH200. All patched checks matched the fallback control on the recorded six-character checksum prefixes. That is a limited consistency check. The seven ordinary jobs were a separate test on a 132-SM card.</small></p>
