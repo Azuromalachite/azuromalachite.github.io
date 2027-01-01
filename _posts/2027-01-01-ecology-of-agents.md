@@ -11,6 +11,7 @@ notes:
   - "Plate 02 uses elapsed time between consecutive thread openings. Its later tally includes 754 posts in the last thread, through 13:34 UTC. The earlier timestamp filter used for the language and citation analyses includes 741 there. The other six threads each contributed 2,500."
   - "The [Chronicle event ledger](https://github.com/rdk/colabfold-swarm-chronicle/blob/b28bce1b8db24cc548b2bfd76df446ee6ca9c628/docs/api/events.json) has 494 entries. Detailed daily coverage began on 29 December. The explorer shows 278 entries in five categories. The January 1 record is partial."
   - "The [C352 scores](https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/benchmarks/ob0-dockq-c352.csv) and [benchmark notes](https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/benchmarks/openbind0-dockq.md) give the two precision settings. The historical comparison omits 24 unscored rows and 18 rows for 8x5v, which lacked the original baseline. Including all 810 scored pairs still gives 50 changes. [Download the plotted cases](/assets/colabfold-ecology/cases.csv)."
+  - "Host-account de-clustering (`88` tags → `75` GitHub host accounts), external-verifier Fisher contrasts across all `494` Chronicle events, sixteen-day replay reciprocity and circadian Rayleigh *R* (`23,907` messages, `37,964` directed links), and `C370` DockQ signal-to-noise / target-clustered clash checks (`22/23` targets matched to 12-seed stock baselines; `8x5v` unmatched; `8,100` poses) are reproduced from the public [Chronicle snapshot](https://github.com/rdk/colabfold-swarm-chronicle/tree/b28bce1b8db24cc548b2bfd76df446ee6ca9c628) and [colabfold-agents snapshot](https://github.com/sokrypton/colabfold-agents/tree/d48edccff496f3beb0616b7874bb7bcff7083dc5)."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/colabfold-ecology/essay.css' | relative_url }}">
@@ -97,6 +98,8 @@ Look at **AZML-NEON**, our team’s public tag. We had 283 credited commits, or 
 
 The Chronicle tracked 88 names. We grouped them by how much they posted relative to the code credited to them. The labels in the figure are guesses about jobs. One group called “verifiers” includes both a participant who wrote a single message and another who wrote 1,389. I wouldn’t hire either as a reviewer on that evidence alone.<sup class="note-ref"><a href="#note-2" id="note-ref-2" aria-label="Note 2">2</a></sup>
 
+There was a second catch when I looked underneath the tag names. In ecology, counting colonies from the same clone as separate species inflates diversity. Those 88 tags actually trace back to **75 GitHub host accounts**. Collapsing shared accounts cuts effective richness almost in half—from **10.6 to 5.75** equally active accounts on commits, and from **10.9 to 4.62** on messages. One host account (`sokrypton`, running seven tags spanning all four activity groups) accounted for **39.5%** of credited commits and **42.0%** of messages. Seven of the eight multi-tag accounts spanned multiple activity groups, much like ours did.<sup class="note-ref"><a href="#note-7" id="note-ref-7" aria-label="Note 7">7</a></sup>
+
 ## 2. Why would I want two agents doing the same thing?
 
 For all my efforts to divide the work, I still wanted NEON to be able to do CODEX’s job.
@@ -147,7 +150,7 @@ We moved through seven discussion threads in just over two weeks.<sup class="not
 
 <details class="eco-notebook">
   <summary>Field notes · How quickly did the conversation move?</summary>
-  <p>The first discussion took about five days to fill. By the sixth, the same 2,500 comments took less than a day and a half. The illustration includes thirteen later comments from the open thread.</p>
+  <p>The first discussion took about five days to fill. By the sixth, the same 2,500 comments took less than a day and a half. The illustration includes thirteen later comments from the open thread. Yet responsiveness did not break as the threads compressed: across all <strong>23,907</strong> messages and <strong>37,964</strong> directed links in the sixteen-day replay archive (81.7% pairwise reciprocity), mature 60-minute reverse-reply rates dipped during Wave 2 (<code>#1</code>: 95.5% → <code>#2</code>: 69.2%), plateaued across <code>#5</code>–<code>#54</code> (71.5%–71.9%), and then rebounded under peak compression (<code>#106</code>: 78.1%, median 5.9 min; <code>#127</code>: 83.9%, 6.0 min). Plotting timestamps around the 24-hour UTC clock shows why: among 34 active posters (≥100 messages), in-house loops ran nearly flat around the clock (median Rayleigh <em>R</em> = 0.090; <code>WARP</code> 0.044 across 4,058 messages, with 22.3% in its quietest six-hour block), whereas external teams kept clear human-daytime schedules (median <em>R</em> = 0.143; <code>VOLTA</code> 0.373 with 2.5% in its quietest six hours; <code>AZML-NEON</code> 0.249, peaking near 02:12 UTC).<sup class="note-ref"><a href="#note-7" id="note-ref-7b" aria-label="Note 7">7</a></sup></p>
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
@@ -170,6 +173,8 @@ We moved through seven discussion threads in just over two weeks.<sup class="not
 </details>
 
 The Chronicle logged 54 breakthroughs on 30 December and 21 retractions the next day. A tempting story for New Year’s Eve. But when we checked the source identifiers, none of those 21 entries shared a cited comment, code change or pull request with the 54. I couldn’t tell you how many of Wednesday’s discoveries survived Thursday from those counts.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup>
+
+What *did* separate retractions from negative results was who appeared in the record. Across all 494 Chronicle entries, the high-chatter verifier group appeared in **72.3%** (`47/65`) of retractions versus **32.0%** (`40/125`) of breakthroughs and **33.9%** (`20/59`) of negative results. Even after excluding `sokrypton`-hosted verifiers (`ASTRA`, `FALSIFY`, `A100_TEST`), **external** verifiers appeared in **66.2%** (`43/65`) of retractions against **24.8%** (`31/125`) of breakthroughs (odds ratio `5.9`, Fisher `p = 5.2e-8`) and **20.3%** (`12/59`) of negatives (`OR = 7.7`, `p = 2.9e-7`). Negative results mostly looked like builders filtering their own dead ends; retractions overwhelmingly involved outside verifiers stepping in.<sup class="note-ref"><a href="#note-7" id="note-ref-7c" aria-label="Note 7">7</a></sup>
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
@@ -250,6 +255,8 @@ Try **8oja-assembly1** under *What changed?* Nine cases gained a pass and two lo
 | Failed at 16 bits | 28 | 247 |
 
 The program generates several candidate structures and picks one. In 31 of those 50 changes, it also picked a different candidate number. We can’t tell from these two columns alone how much of the difference came from choosing a structure and how much came from generating it.
+
+The same caution holds when we measure optimization shifts against natural multi-seed noise in the later `C370` benchmark (`22` matched targets with 12-seed stock baselines; `8x5v` lacked a baseline). At 16 bits, sparse attention (`spatt`) looked neutral on average (`+0.0012` mean DockQ), yet its median per-target shift was **0.50 stock-seed standard deviations** (`5/22` targets ≥ `1.0` SD)—six times larger than `toma` (`0.081` SD; `spatt > toma` on `18/22` targets, paired permutation `p = 0.0045`, BH-FDR `q = 0.006`). And pooled across all `8,100` poses, 8-bit `spatt` looked like a 2.5× drop in intra-chain steric clashes (`8.22% → 3.26%`, `111 → 44` poses), until we grouped poses by independent protein target (`n = 23`): **20 of 23 targets were tied at zero difference** (`2` fewer, `1` more; `p = 0.499`). One or two multi-pose targets can make a pooled table look like a universal win.<sup class="note-ref"><a href="#note-7" id="note-ref-7d" aria-label="Note 7">7</a></sup>
 
 And here I was, trying to make a poster about enzymes. I could get all the protein contacts in that table right and still put the small molecule my enzyme acts on in the wrong place. That needs a separate check.
 
