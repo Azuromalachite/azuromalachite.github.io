@@ -184,8 +184,40 @@ toggle('metric',i=>{
   el('hardware').innerHTML=table(['Card','Stock s','New s','Build','Date'],
     rows.map(r=>[r.card,r.stock_seconds,r.seconds,r.commit,r.measured]));
 });
-const chapters=['Gathering','Race','Credit','Conversation','Branches','Repair','Hardware','Lessons'];
-document.querySelector('nav').innerHTML=[...document.querySelectorAll('section[id]')].map((s,i)=>'<a href="#'+s.id+'">'+(i+1)+' '+chapters[i]+'</a>').join('');
+// Each control enhances a complete static explanation.
+toggle('pairOptions',i=>{
+  const count=[10,3,100][i];
+  const pairs=count*(count-1)/2;
+  el('pairTotal').textContent=count+' proteins → '+pairs.toLocaleString('en-US')+' pairs';
+  const unit=count===100?50:1;
+  el('pairsDemo').innerHTML='<i></i>'.repeat(pairs/unit);
+  el('pairNote').textContent=(unit===1?'One mark per pair.':'Each mark now represents 50 pairs.')+
+    ' Colors alternate to aid counting. This illustrates possible comparisons. A prediction cannot establish that two proteins interact.';
+});
+const steps=[...el('papertrail').children];
+const lessons=[
+  'The proposal explains why a trip to memory might be avoidable.',
+  'A second contributor changed how the data were arranged.',
+  'The shortcut needs a rule for when to use it.',
+  'The code shipped even though the pull request did not carry a merged badge.'
+];
+let currentStep=0;
+function highlightStep(index){
+  currentStep=index;
+  steps.forEach((step,i)=>step.classList.toggle('active',i===index));
+  el('stepLesson').textContent=lessons[index];
+  el('trailIndex').textContent='Step '+(index+1)+' of '+steps.length;
+  el('prevStep').disabled=index===0;
+  el('nextStep').disabled=index===steps.length-1;
+}
+el('prevStep').onclick=()=>highlightStep(currentStep-1);
+el('nextStep').onclick=()=>highlightStep(currentStep+1);
+highlightStep(0);
+
+const evidence=[...el('evidenceAnswer').children];
+toggle('evidenceOptions',index=>{
+  evidence.forEach((answer,i)=>answer.hidden=i!==index);
+});
 function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
 const days=Array.from({length:17},(_,i)=>i==16?'01-01':'12-'+(16+i));
 let timer;
