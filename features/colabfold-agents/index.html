@@ -1,0 +1,665 @@
+<!doctype html><html lang=en><head><meta name="description" content="An interactive account of ColabFold Agents, shared credit and a missed crash across eight chapters."><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The prediction that never finished | ColabFold Agents</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:auto;color:#142b32;font:17px/1.55 Arial,sans-serif;max-width:1020px;padding:0 5vw 60px;--t:#2445f5;--r:#bd3516}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer,.tag{font:bold 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase}
+header{border-bottom:2px solid;padding:23px 0}
+h1,h2{letter-spacing:-.06em;line-height:1.02;margin:20px 0}
+h1{font-size:clamp(48px,8.2vw,94px)}
+h2{font-size:clamp(33px,5vw,52px)}
+em{color:var(--r);font-style:normal}
+p{max-width:660px;margin:18px 0}
+article{max-width:670px;margin:auto}
+.deck{font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:755px}
+.tag,a{color:var(--t)}
+section{margin-top:58px;border-top:1px solid #95a8a8;padding-top:22px}
+figure{margin:30px 0;background:#f2f6f5;padding:22px;border-radius:4px}
+button{font:600 13px Arial;padding:10px 13px;cursor:pointer;background:white;color:inherit;border:1px solid #afbfbd;border-radius:4px}
+button[aria-pressed=true]{background:#142b32;color:white;border-color:#142b32}
+small,figcaption,details{display:block;color:#435b61;font-size:14px;line-height:1.5}
+figcaption{margin-top:14px}
+#matrix{display:grid;grid-template-columns:90px repeat(21,1fr);align-items:center;font:bold 12px monospace;margin:18px 0;gap:3px}
+#matrix span{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center}
+#matrix i{background:#c8e3dd;color:#00554e;text-align:center;font:normal 17px/30px Arial}
+#matrix i.bad{color:white;background:var(--r)}
+#matrix b{font-size:11px}
+#score{font-size:24px;letter-spacing:-1px}
+svg{display:block;width:100%;margin-top:12px}
+#gpu>div{display:grid;grid-template-columns:132px auto 64px;gap:9px;align-items:center;font:13px/1.8 monospace}
+#gpu i{height:12px;background:var(--t)}
+#gpu strong{text-align:right}
+#gpu{margin:16px 0}
+#gpu .special i{background:var(--r)}
+#gpu .special{color:var(--r);font-weight:bold}
+summary{cursor:pointer;font-weight:bold;color:var(--t)}
+footer{border-top:2px solid;margin-top:48px;padding-top:18px}
+a{text-underline-offset:3px}
+table{width:100%;font:13px/1.7 monospace;text-align:right}
+th,td{border-bottom:1px solid #d4dfdd}
+td:first-child,th:first-child{text-align:left}
+details{margin-top:14px;overflow:auto}
+aside{border-left:4px solid var(--t);padding-left:16px;margin:22px 0;font-weight:bold}
+ 
+
+.cover{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center;margin:38px 0}
+
+.cover h1{font-size:clamp(52px,7.3vw,86px)}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:38px}
+nav a{font-size:14px;border-bottom:1px solid;padding:5px;text-decoration:none}
+
+input{width:100%;accent-color:#2445f5;min-height:35px}
+
+button,select{min-height:44px}
+select{max-width:100%;background:white;border:1px solid #769694;padding:7px;color:#142b32;font:inherit}
+
+#arrivals{display:flex;flex-wrap:wrap;gap:4px;min-height:155px;align-content:flex-start}
+
+#arrivals span{font:12px/1.75 monospace;padding:1px 4px;background:#d6e9e5}
+#arrivals .today{background:#943117;color:white}
+
+.band{display:flex;height:20px;background:#d5dfdc;margin:6px 0 14px}
+.band i{background:#2445f5}
+.band i+i{background:#bd3516}
+
+#links{max-height:300px;overflow:auto}
+#links div{margin:.6em 0}
+
+#partners,#split,#traffic{margin-top:18px;font-size:15px}
+
+
+
+@media print{figure{break-inside:avoid}
+*{-webkit-print-color-adjust:exact}
+}
+
+
+
+#latency{display:grid;grid-template-columns:repeat(4,1fr);align-items:flex-end;gap:5px;text-align:center;border-bottom:1px solid #b2c5c3;font:13px monospace;margin-top:20px}
+
+#latency i{display:block;background:#2445f5;margin:6px auto;width:70%}
+
+#latency div:last-child i{background:#b44325}
+
+#latency span{display:block;min-height:32px}
+
+body{max-width:1120px;padding-inline:clamp(16px,5vw,64px)}
+.cover{grid-template-columns:1.05fr 1fr}
+.cover h1{font-size:clamp(54px,6.7vw,84px)}
+#hero{max-width:460px;margin:auto}
+figure{background:#f4f7f6;border-top:3px solid #14363e;padding:clamp(12px,3vw,28px)}
+figure label,.guide{font-size:15px;font-weight:bold}
+.guide{display:block;line-height:1.4;margin:12px 0}
+.plate{max-width:510px;margin:14px auto}
+.scene{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;margin:12px 0}
+.scene p{font-size:16px}
+.scene strong,.big{display:block;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin:10px 0}
+button,select,summary{cursor:pointer}
+button:hover{border-color:#2445f5}
+:focus-visible{outline:3px solid #ab4700;outline-offset:3px}
+#calendar{display:flex;height:136px;gap:3px;margin:18px 0 10px;align-items:flex-end}
+#calendar div{flex:1;text-align:center;font:12px monospace}
+#calendar i{display:block;background:#2445f5;margin-top:4px}
+#calendar .future{opacity:.2}
+#calendar .current i{background:#bd3516}
+#arrivals{min-height:0}
+#timetrack{background:white;padding:14px;margin:16px 0}
+#timetrack .band{background:#f5e6de}
+#bands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+#bands button{padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:7px}
+#bands svg{margin:0;max-width:104px}
+#bands span{font-size:25px}
+#groupList{font-size:14px;margin:12px 0;line-height:1.75;overflow-wrap:anywhere}
+#exchange,#failurePath,#map{max-width:460px;margin:14px auto}
+#chatLinks a{display:inline-block;padding:10px 0}
+#quiz button{margin:4px 3px 4px 0}
+#quiz{margin-top:25px;border-top:1px solid #b4cbca}
+#explain{min-height:52px;font-size:16px}
+#gpu .special{font-weight:bold}
+#gpu>div{min-height:25px}
+#cardArt{max-width:320px}
+
+#bands button[aria-pressed=true] rect{fill:#fff}
+#stamp{display:block;margin-top:12px}
+#bands button:focus-visible{outline-offset:0}
+input[type=range]{min-height:44px}
+#matrix span{font-weight:bold}
+#calendar i{margin-inline:1px}
+@media screen and (max-width:460px){#calendar div:nth-child(even) span{visibility:hidden}}
+.skip{position:absolute;top:-10em;background:white;padding:12px;z-index:5}
+.skip:focus{top:0}
+:focus{outline:3px solid #a34312;outline-offset:3px}
+main>nav,section>h2,section>.tag,section>p,section>details,.ruler{max-width:670px;margin-left:auto;margin-right:auto}
+section{scroll-margin-top:24px}
+.ruler svg{max-width:510px;margin:auto}
+.pan{overflow:auto;max-width:100%;padding:3px}
+#matrix{min-width:536px;grid-template-columns:92px repeat(21,minmax(17px,1fr))}
+#matrix b{padding-right:6px}
+#decoderRows{max-height:340px}
+#decoderRows th{position:sticky;top:0;background:white}
+#decoderRows td,#decoderRows th{padding:4px;white-space:nowrap}
+.cue{display:none}
+.register a{display:inline-block;padding:4px 0}
+.register li{margin-bottom:10px}
+html:not(.ready) .interactive,html:not(.ready) #quiz{display:none}
+html.failed .interactive,html.failed #quiz{display:none}
+#readProgress{position:fixed;inset:0 auto auto 0;top:0;left:0;height:4px;background:#2445f5;z-index:4;pointer-events:none}
+@media screen and (max-width:680px){
+ .scene,.cover{display:block}
+ .cover{margin:18px 0}.cover h1{font-size:49px}#hero{max-width:320px}
+ header,footer,.tag{font-size:10px}button{padding:10px 8px}
+ section{margin-top:38px}h2{font-size:34px}
+ figure{margin:22px 0;padding:14px 8px}
+ #arrivals span{font-size:10px}.row{gap:6px}
+ #bands{grid-template-columns:1fr 1fr}#bands button{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ #bands svg{grid-column:1/3;height:49px}
+ #calendar{gap:2px}#calendar div{font-size:10px}
+ #gpu>div{grid-template-columns:98px auto 52px;font-size:10px;gap:3px}
+ .cue{display:block}
+}
+@media(prefers-reduced-motion:reduce){#play{display:none}*{scroll-behavior:auto!important}}
+@media print{
+ .cover{display:grid;grid-template-columns:1fr 1fr}
+ .cover h1{font-size:36px}
+ #quiz,button,input,nav,.guide,.cue,#readProgress{display:none}
+ .pan{overflow:visible}
+ #matrix{min-width:0;grid-template-columns:68px repeat(21,minmax(0,1fr));gap:1px}
+ #matrix i{font-size:11px}
+ #matrix span{font-size:9px}
+ details:not([open]){display:none}
+}
+.trace{max-width:670px;margin:32px auto;border-left:2px solid #afc8c5;padding-left:16px}
+.trace p{margin:0;padding:14px 0}
+.trace b{display:block;font-size:18px;color:#2743c2}
+.trace p::before{content:"";display:block;background:#2445f5;width:12px;height:12px;border:2px solid white;border-radius:50%;margin:6px 0 -21px -25px}
+@media screen and (min-width:720px) and (min-height:560px){
+ .trace{display:grid;max-width:920px;grid-template-columns:1fr 1fr;align-items:start;gap:40px;border:0}
+ .trace svg{position:sticky;top:24vh}
+ .trace p{padding:38px 12px;border-left:2px solid #afc8c5}
+ .trace p::before{margin-left:-21px}
+}
+@media(prefers-reduced-motion:reduce){.trace svg{position:static}}
+.introArt,.queue,.specs{max-width:670px;margin:26px auto}
+.introArt svg{max-width:520px;margin:auto}
+.queueInputs{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:16px}
+html:not(.ready) .queueInputs{display:none}
+#queueResult{margin:22px 0 14px}
+#queueResult div{display:flex;justify-content:space-between;gap:6px;font-size:15px;font-variant-numeric:tabular-nums}
+#queueResult i,.specGrid i{display:block;background:#2445f5;height:16px;margin:5px 0 16px}
+#queueResult i:first-of-type{background:#42555e}
+#queueResult i:nth-of-type(2){background:#29448d}
+.specGrid{display:grid;grid-template-columns:1.2fr .95fr 1.15fr 1fr;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.specGrid>*{padding:10px 0;border-bottom:1px solid #c4d3cf;align-self:stretch}
+.specGrid small{font-size:12px}
+.specGrid i{height:8px;margin:4px 0 0}
+#metric{display:flex;gap:4px;flex-wrap:wrap}
+@media screen and (max-width:500px){
+ .specGrid{font-size:clamp(10px,3.35vw,14px)}
+ .specGrid small{font-size:10px}
+ #queueResult div{font-size:13px}
+ .queueInputs label{font-size:14px}
+ #metric button{font-size:12px;padding:8px 6px}
+}
+@media print{.queueInputs{display:none}}
+.chapter-intro,section>h3,.panel,.disclosure,.bioCount{max-width:670px;margin:24px auto}
+section>h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;line-height:1.1;margin-top:42px}
+.chapter-intro{font:19px/1.55 Arial,sans-serif}
+.panel{padding:clamp(12px,2.8vw,24px)}
+.panel h3{font-size:23px;letter-spacing:-.035em;line-height:1.15;margin:0 0 15px}
+.panel p{margin:10px 0}
+.panel svg{max-width:530px;margin:12px auto}
+.choose{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+html:not(.ready) .choose,html:not(.ready) .liveOnly{display:none}
+.bioCount{border-top:1px solid #72928f;border-bottom:1px solid #72928f;padding:16px 0}
+.bioCount strong{font-size:clamp(25px,4vw,41px);letter-spacing:-.04em;line-height:1.25}
+#pairsDemo{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:335px;margin:16px auto}
+#pairsDemo i{display:block;height:12px;background:#2445f5;border-radius:6px}
+#pairsDemo i:nth-child(2n){background:#b84826}
+#memoryDiagram .lane{display:grid;grid-template-columns:1fr 16px 1.1fr 16px 1fr;align-items:center;margin:8px 0 16px;text-align:center;font-size:14px}
+.lane b{background:#17383f;color:white;display:grid;place-items:center;min-height:64px;padding:5px}
+.lane b.trip{background:#9e371b}
+.lane b.local{background:#006b63}
+.lane .joined{grid-column:1/-1}
+.lane .arrow{font-size:15px}
+#agentPaths{position:relative}
+#agentPaths .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roles div{padding:15px;background:#e0efec;border-top:3px solid #2445f5}
+.roles div:last-child{background:#f8e9d9;border-color:#ae481f}
+.roles small{color:#203941}
+.roles strong{display:block;margin-bottom:6px;line-height:1.2}
+#papertrail{list-style:none;padding:0;margin:12px 0}
+#papertrail li{padding:12px 8px 12px 44px;border-left:2px solid #95b5b2;position:relative;font-size:16px}
+#papertrail li:before{content:attr(data-step);position:absolute;top:13px;left:9px;border-radius:50%;background:#15434a;color:white;font:bold 13px/24px monospace;text-align:center;width:24px}
+#papertrail li.active{background:#dceeea;border-color:#006b63}
+#papertrail li.active:before{background:#a43a1f}
+#papertrail a{display:block;font-weight:bold}
+#papertrail li+li{margin-top:2px}
+#trailControls{align-items:center;justify-content:space-between}
+#trailIndex{font:14px monospace}
+#testRules{padding-left:22px}
+#testRules li{margin:9px 0}
+#evidenceCard p{font-size:16px}
+#evidenceCard b{color:#076b62}
+#evidenceCard .unknown{color:#9c391f}
+nav a{padding:9px 5px}
+.disclosure{font-size:14px;color:#465f62}
+@media screen and (max-width:540px){
+ #agentPaths .roles{grid-template-columns:1fr}
+ #memoryDiagram .lane{font-size:12px}
+ #papertrail li{font-size:15px}
+ #trailIndex{font-size:12px}
+ #trailControls button{padding:9px 7px}
+}
+@media print{.choose,.liveOnly{display:none}#papertrail li{break-inside:avoid}}
+
+button:disabled{opacity:.56;cursor:default}
+/* Open editorial grid. Hue in the drawings describes material.
+   Data use labels and shapes as well as color. */
+body{--t:#213ccc;--r:#ba3215;--rule:#c7cdc9;max-width:1220px;font:16px/1.62 "Instrument Sans",Arial,sans-serif;color:#202e32;background:white;padding-inline:clamp(16px,5vw,64px)}
+header,footer,.tag,#trailIndex,.eyeline{font:400 12px/1.5 "Fragment Mono",monospace;letter-spacing:.045em;color:#485665}
+header,footer,section,.bioCount{border-color:var(--rule);border-width:1px}
+a,summary{color:#263f9f;text-decoration-thickness:1px}
+.cover{grid-template-columns:.94fr 1.06fr;gap:2%;margin:46px 0 30px}
+.cover h1{font-size:clamp(42px,4.65vw,64px);letter-spacing:-.048em;line-height:1.03;font-weight:500;margin:16px 0 24px}
+.deck{font-size:clamp(18px,1.55vw,22px);line-height:1.4}
+#hero{width:100%;max-width:540px;margin:auto}
+.eyeline{color:#273df0;text-transform:uppercase}
+h2{font-size:clamp(29px,3.35vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+h3,.panel h3,section>h3{font-weight:500;font-size:clamp(22px,2vw,27px);letter-spacing:-.028em}
+section{position:relative;padding-top:30px;margin-top:72px}
+article,.panel,.bioCount,.disclosure,.chapter-intro,section>h2,section>h3,section>details,main>nav,.ruler,.queue,.specs,.introArt{max-width:65ch}
+figure,.panel{background:white;border:0;border-radius:0;padding:0;margin:36px auto}
+figure{max-width:900px}
+figcaption,small,details{color:#495960;font-size:14px;line-height:1.52}
+figcaption{max-width:74ch;border-top:1px solid var(--rule);padding-top:9px}
+details{overflow:visible}
+details.more{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:22px auto;padding:0;max-width:900px}
+details.more>summary{padding:12px 0;font-size:16px;font-weight:500}
+details.more article{font-size:16px}
+details .pan{overflow-x:auto}
+details:not(.more){overflow:auto}
+button,select,.choose button,#bands button{font:500 15px/1.25 "Instrument Sans",Arial,sans-serif;padding:9px 10px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:white;color:#374659;min-height:44px;max-width:100%}
+button[aria-pressed=true],.choose button[aria-pressed=true],#bands button[aria-pressed=true],button:hover,.choose button:hover{background:white;color:#2038c8;border-color:#2445f5;box-shadow:inset 0 -2px #2445f5}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2645ec;outline-offset:2px}
+input[type=range]{accent-color:#2445f5}
+aside{font-weight:400;border-color:#2445f5;border-width:2px}
+.reflect{font:400 clamp(21px,2vw,26px)/1.45 "Libre Baskerville",Georgia,serif;max-width:45ch;margin:40px auto}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:end;margin:20px auto}
+.twins b{font-size:14px;font-weight:500}
+.molecules{max-width:810px}
+#pairsDemo{display:block;max-width:320px}
+#pairsDemo svg{background:#fafbff}
+#pairOptions{flex-wrap:wrap}
+#agentPaths .roles div{background:white;border:0;padding:8px 0}
+#agentPaths .roles strong{color:#2445f5}
+#papertrail li.active{background:white;box-shadow:inset 2px 0 #2445f5}
+#papertrail li.active:before{background:#2445f5}
+#matrix i{background:#eef1f4;color:#37456a}
+#matrix i.bad{background:#cf3314;color:white}
+#matrix .inspect{outline:2px solid #2445f5;outline-offset:-2px}
+#matrix span.inspect{outline:0;text-decoration:underline}
+#gpu i{background:#9faabd}
+#gpu .special i{background:#2445f5}
+#gpu .special{color:#233ab8}
+#pickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:15px 0}
+#pickGrid button{font-variant-numeric:tabular-nums}
+#pickGrid button[aria-pressed=true]{background:#2445f5;color:white}
+#pickGrid button:disabled{opacity:.7}
+#results div{display:grid;grid-template-columns:62px 1fr;gap:6px;border-bottom:1px solid var(--rule);padding:6px 0}
+#results .stop{color:#b83313}
+#compare,#showTrail{color:#2038ce;text-decoration:underline}
+#compare:disabled{color:#47515d}
+#repairAtlas{margin-bottom:8px}
+#repairAtlas text{font-size:13px}
+#ledgerDots{max-width:630px;margin:15px auto}
+@media(min-width:1040px){
+ section>.tag{position:absolute;left:0;top:40px;max-width:15%;margin:0}
+ .cover+.chapter-intro{margin-top:36px}
+}
+@media(max-width:720px){
+ .cover{display:flex;flex-direction:column;margin:23px 0 0}
+ #hero{max-width:335px}
+ .cover h1{font-size:clamp(39px,10.8vw,54px)}
+ section{margin-top:40px;padding-top:18px}
+ figure,.panel{margin:24px auto}
+ .twins b{font-size:12px}
+ #matrix b{font-size:12px}
+ #pairOptions button{font-size:14px;padding-inline:6px}
+}
+@media print{.cover{display:grid}.liveOnly{display:none!important}section>.tag{position:static}#papertrail li[hidden]{display:list-item}}
+/* Keep the reading rail independent of each heading's font size. */
+section>h2,section>h3,article,.chapter-intro,.disclosure,main>nav,.bioCount,.specs,.panel,.queue,.ruler,section>.tag{max-width:600px}
+main>nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px}
+main>nav a{border-color:#c7cdc9;color:#273a7f;font-size:14px;line-height:1.4;min-height:44px}
+@media(max-width:530px){main>nav{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){section>.tag{max-width:140px;top:57px}}
+@media print{main>nav{display:none}section>.tag{position:static}}
+input[type=range]{margin-inline:0}
+#matrix b{position:sticky;left:0;z-index:1;background:white;align-self:stretch;display:flex;align-items:center}
+#bands button[aria-pressed=true] rect{fill:#2445f5}
+#arrivals span{background:#f1f4f9}
+#arrivals .today{background:#ba3215}
+#matrix span.inspect{color:#2445f5;font-weight:bold}
+html:not(.ready) .more:has(>.interactive:only-of-type){display:none}
+#memoryDiagram .tag{margin-top:12px}
+#pairTotal{display:block;font-size:26px;font-weight:500}
+#picker button{font-variant-numeric:tabular-nums}
+#picker .row{margin-bottom:16px}
+#stepLesson{color:#263ca8}
+#papertrail li[hidden],#mergeDetail[hidden]{display:none}
+@media print{#papertrail li[hidden]{display:list-item}#mergeDetail[hidden]{display:block}}
+input[type=range]{margin:0}
+@media(max-width:680px){#picker button{padding:9px 4px}}
+</style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"><meta property="og:title" content="The prediction that never finished">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azuromalachite.github.io/features/colabfold-agents/">
+<meta property="og:image" content="https://azuromalachite.github.io/images/agent-garden-four-bands-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2300776e'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanakrit Wongsatit", "alternateName": ["Austin Wongsatit"], "sameAs": ["https://bsky.app/profile/austintw.bsky.social", "https://github.com/Azuromalachite", "https://scholar.google.com/citations?user=ejfOOWAAAAAJ&hl=en", "https://www.linkedin.com/in/thanakrit-wongsatit-59a540125/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "KAIST"}}</script></head><body><div id="readProgress" aria-hidden="true"></div><a class="skip" href="#story">Skip to content</a>
+<header><a href="/blog/">Austin Wongsatit / Field notes</a><span>Visual essay · 01 Jan 2027</span></header>
+<main id="story" tabindex="-1"><div class="cover"><div><div class=eyeline>ColabFold Agents　/　A field report</div><h1>The prediction that never finished</h1>
+<p class=deck>The race to speed up protein predictions skipped from 200 to 400 tokens. What happened at 240?</p></div>
+<div id=hero><svg viewBox="0 0 530 466" role="img" aria-label="An illustration of five molecular chains above a silicon chip. The shapes follow the backbone of PDB 2BEG."><defs><linearGradient id="optic" x2="1" y2=".6"><stop offset="0.00" stop-color="#2224a7"/><stop offset="0.17" stop-color="#2548ff"/><stop offset="0.33" stop-color="#00d7ed"/><stop offset="0.50" stop-color="#723dff"/><stop offset="0.67" stop-color="#f729ac"/><stop offset="0.83" stop-color="#ff5a21"/><stop offset="1.00" stop-color="#ffd700"/></linearGradient><linearGradient id="metal" x2="1" y2=".6"><stop offset="0.00" stop-color="#1b227f"/><stop offset="0.25" stop-color="#3351fe"/><stop offset="0.50" stop-color="#04dab9"/><stop offset="0.75" stop-color="#b7fc29"/><stop offset="1.00" stop-color="#00a9ff"/></linearGradient><linearGradient id="hot" x2="1" y2=".6"><stop offset="0.00" stop-color="#ff5100"/><stop offset="0.25" stop-color="#ffbd00"/><stop offset="0.50" stop-color="#ff436e"/><stop offset="0.75" stop-color="#e41181"/><stop offset="1.00" stop-color="#7722da"/></linearGradient><pattern id="litho" width="26" height="20" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width=".9" d="M1 1H24V18H1ZM4 4h9v11H4ZM16 4h5m-5 3h5m-5 3h5m-5 3h5"/></pattern></defs><path d="M24 303L270 182 508 310V328L263 452 24 322Z" fill="#1d254c"/><path d="M24 303L270 182 508 310 263 434Z" fill="url(#optic)"/><g transform="matrix(1 .55 -1 .49 270 182)"><rect width="238" height="246" fill="url(#litho)"/><rect x="36" y="36" width="168" height="168" fill="none" stroke="white" stroke-width="3"/></g><path d="M103 299V152M434 299V137" stroke="#46578b" stroke-dasharray="3 5"/><path d="M72 272L270 174 460 278 263 377Z" fill="#73eeff" fill-opacity=".25" stroke="#265ffc"/><g transform="translate(49 4)"><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M65,200 92,186 131,197 155,182 194,192 221,178 258,196 286,184 324,197 358,184 386,190 371,212 399,219 411,255 384,268 346,254 311,250 274,232 241,241 203,225 178,245 145,218 124,232 84,227 64,247 25,236" stroke="#17213b" stroke-width="19"/><path d="M65,200 92,186 131,197 155,182 194,192 221,178 258,196 286,184 324,197 358,184 386,190 371,212 399,219 411,255 384,268 346,254 311,250 274,232 241,241 203,225 178,245 145,218 124,232 84,227 64,247 25,236" stroke="url(#metal)" stroke-width="16"/><path d="M64,197 91,183 130,194 154,179 193,189 220,175 257,193 285,181 323,194 357,181 385,187 370,209 398,216 410,252 383,265 345,251 310,247 273,229 240,238 202,222 177,242 144,215 123,229 83,224 63,244 24,233" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M62,163 88,147 126,160 156,153 194,165 219,149 259,162 284,149 321,162 350,146 379,150 368,174 397,180 411,214 383,228 346,214 315,219 280,197 248,208 211,190 183,208 147,184 124,197 84,194 60,209 20,199" stroke="#17213b" stroke-width="19"/><path d="M62,163 88,147 126,160 156,153 194,165 219,149 259,162 284,149 321,162 350,146 379,150 368,174 397,180 411,214 383,228 346,214 315,219 280,197 248,208 211,190 183,208 147,184 124,197 84,194 60,209 20,199" stroke="url(#optic)" stroke-width="16"/><path d="M61,160 87,144 125,157 155,150 193,162 218,146 258,159 283,146 320,159 349,143 378,147 367,171 396,177 410,211 382,225 345,211 314,216 279,194 247,205 210,187 182,205 146,181 123,194 83,191 59,206 19,196" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M54,126 82,115 121,130 149,117 188,129 216,113 256,127 279,112 317,121 345,107 376,111 367,134 395,139 411,172 384,187 346,175 315,182 278,162 248,175 211,156 183,172 147,149 120,157 81,151 60,168 21,160" stroke="#17213b" stroke-width="19"/><path d="M54,126 82,115 121,130 149,117 188,129 216,113 256,127 279,112 317,121 345,107 376,111 367,134 395,139 411,172 384,187 346,175 315,182 278,162 248,175 211,156 183,172 147,149 120,157 81,151 60,168 21,160" stroke="url(#hot)" stroke-width="16"/><path d="M53,123 81,112 120,127 148,114 187,126 215,110 255,124 278,109 316,118 344,104 375,108 366,131 394,136 410,169 383,184 345,172 314,179 277,159 247,172 210,153 182,169 146,146 119,154 80,148 59,165 20,157" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M48,91 83,80 121,95 151,85 189,99 215,80 255,92 274,75 311,84 338,69 373,72 367,97 396,100 414,131 388,148 350,138 320,145 281,129 250,139 212,126 181,133 146,110 118,123 78,111 55,127 16,116" stroke="#17213b" stroke-width="19"/><path d="M48,91 83,80 121,95 151,85 189,99 215,80 255,92 274,75 311,84 338,69 373,72 367,97 396,100 414,131 388,148 350,138 320,145 281,129 250,139 212,126 181,133 146,110 118,123 78,111 55,127 16,116" stroke="url(#optic)" stroke-width="16"/><path d="M47,88 82,77 120,92 150,82 188,96 214,77 254,89 273,72 310,81 337,66 372,69 366,94 395,97 413,128 387,145 349,135 319,142 280,126 249,136 211,123 180,130 145,107 117,120 77,108 54,124 15,113" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M52,65 83,46 122,59 149,48 184,65 217,50 257,62 275,41 314,44 337,29 373,30 393,60 376,65 404,86 388,108 349,101 317,107 281,88 255,103 216,91 185,99 148,78 119,92 82,73 54,86 16,74" stroke="#17213b" stroke-width="19"/><path d="M52,65 83,46 122,59 149,48 184,65 217,50 257,62 275,41 314,44 337,29 373,30 393,60 376,65 404,86 388,108 349,101 317,107 281,88 255,103 216,91 185,99 148,78 119,92 82,73 54,86 16,74" stroke="url(#metal)" stroke-width="16"/><path d="M51,62 82,43 121,56 148,45 183,62 216,47 256,59 274,38 313,41 336,26 372,27 392,57 375,62 403,83 387,105 348,98 316,104 280,85 254,100 215,88 184,96 147,75 118,89 81,70 53,83 15,71" stroke="white" stroke-opacity=".48" stroke-width="2"/></g></g></svg></div></div>
+<p class=chapter-intro>The numbers count units of input called tokens. For a simple protein, one amino acid counts as one token. In a separate test at 240, three of five settings crashed. That gap in the schedule would teach me something about how we measure progress.</p>
+<p class=chapter-intro>I joined ColabFold Agents with one graphics card I shared with the lab. Researchers and AI coding tools were working together to speed up the software that predicts molecular shapes. I wondered how much I could contribute.</p>
+<p class=disclosure>By Thanakrit “Austin” Wongsatit · I participated through the Azuromalachite account. This account of the project uses public records through 1 January 2027.</p>
+<p id=status role=status></p>
+<nav aria-label="Chapters"><a href="#biology">1 Proteins</a><a href="#compute">2 Computation</a><a href="#agents">3 AI agents</a><a href="#github">4 GitHub</a><a href="#race">5 Speed</a><a href="#crash">6 Repair</a><a href="#credit">7 Credit</a><a href="#lessons">8 Evidence</a></nav><section id="biology"><div class=tag>01 / Proteins</div><h2>Why predict a protein’s shape?</h2>
+<article><p>A protein starts as a chain of amino acids. The way that chain folds helps determine what it can do. Imagine two proteins that may work together. Where might their surfaces touch?</p>
+<p>A computer can use the order of those amino acids to predict a three-dimensional arrangement. The <a href="https://www.ebi.ac.uk/about/news/perspectives/alphafold-potential-impacts/">predicted shape</a> can suggest where to look in an experiment. Two predictions can disagree.</p>
+</article>
+<figure class="molecules"><div class=twins><div><svg viewBox="0 0 420 300" role="img" aria-label="01　One chain"><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M53,128 81,117 118,131 146,119 184,130 211,115 250,128 272,114 309,123 337,109 367,113 358,135 385,140 401,172 375,187 337,175 307,182 271,163 242,176 206,156 179,172 144,150 118,158 79,152 59,169 21,161" stroke="#17213b" stroke-width="19"/><path d="M53,128 81,117 118,131 146,119 184,130 211,115 250,128 272,114 309,123 337,109 367,113 358,135 385,140 401,172 375,187 337,175 307,182 271,163 242,176 206,156 179,172 144,150 118,158 79,152 59,169 21,161" stroke="url(#hot)" stroke-width="16"/><path d="M52,125 80,114 117,128 145,116 183,127 210,112 249,125 271,111 308,120 336,106 366,110 357,132 384,137 400,169 374,184 336,172 306,179 270,160 241,173 205,153 178,169 143,147 117,155 78,149 58,166 20,158" stroke="white" stroke-opacity=".48" stroke-width="2"/></g></svg><b>01　One chain</b></div><div><svg viewBox="0 0 420 300" role="img" aria-label="02　Five aligned chains"><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M64,200 90,186 128,196 151,182 190,192 216,178 252,196 279,184 317,197 349,184 377,190 363,212 389,218 401,253 375,266 337,252 303,249 268,231 236,240 199,224 174,244 142,217 121,231 82,226 63,245 24,235" stroke="#17213b" stroke-width="19"/><path d="M64,200 90,186 128,196 151,182 190,192 216,178 252,196 279,184 317,197 349,184 377,190 363,212 389,218 401,253 375,266 337,252 303,249 268,231 236,240 199,224 174,244 142,217 121,231 82,226 63,245 24,235" stroke="#b5c6d1" stroke-width="16"/><path d="M63,197 89,183 127,193 150,179 189,189 215,175 251,193 278,181 316,194 348,181 376,187 362,209 388,215 400,250 374,263 336,249 302,246 267,228 235,237 198,221 173,241 141,214 120,228 81,223 62,242 23,232" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M61,164 87,148 123,161 153,154 190,166 214,150 252,163 277,150 313,162 342,147 370,151 360,174 387,180 401,214 374,227 337,213 307,218 273,197 243,208 206,190 178,208 144,185 122,197 83,194 59,208 20,199" stroke="#17213b" stroke-width="19"/><path d="M61,164 87,148 123,161 153,154 190,166 214,150 252,163 277,150 313,162 342,147 370,151 360,174 387,180 401,214 374,227 337,213 307,218 273,197 243,208 206,190 178,208 144,185 122,197 83,194 59,208 20,199" stroke="url(#metal)" stroke-width="16"/><path d="M60,161 86,145 122,158 152,151 189,163 213,147 251,160 276,147 312,159 341,144 369,148 359,171 386,177 400,211 373,224 336,210 306,215 272,194 242,205 205,187 177,205 143,182 121,194 82,191 58,205 19,196" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M53,128 81,117 118,131 146,119 184,130 211,115 250,128 272,114 309,123 337,109 367,113 358,135 385,140 401,172 375,187 337,175 307,182 271,163 242,176 206,156 179,172 144,150 118,158 79,152 59,169 21,161" stroke="#17213b" stroke-width="19"/><path d="M53,128 81,117 118,131 146,119 184,130 211,115 250,128 272,114 309,123 337,109 367,113 358,135 385,140 401,172 375,187 337,175 307,182 271,163 242,176 206,156 179,172 144,150 118,158 79,152 59,169 21,161" stroke="url(#hot)" stroke-width="16"/><path d="M52,125 80,114 117,128 145,116 183,127 210,112 249,125 271,111 308,120 336,106 366,110 357,132 384,137 400,169 374,184 336,172 306,179 270,160 241,173 205,153 178,169 143,147 117,155 78,149 58,166 20,158" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M47,93 82,83 118,97 148,88 184,101 210,82 249,95 268,78 304,87 329,72 364,75 359,99 387,102 404,133 379,149 341,139 312,146 275,130 244,141 207,127 177,134 143,112 115,125 77,113 54,128 16,118" stroke="#17213b" stroke-width="19"/><path d="M47,93 82,83 118,97 148,88 184,101 210,82 249,95 268,78 304,87 329,72 364,75 359,99 387,102 404,133 379,149 341,139 312,146 275,130 244,141 207,127 177,134 143,112 115,125 77,113 54,128 16,118" stroke="#d9e0df" stroke-width="16"/><path d="M46,90 81,80 117,94 147,85 183,98 209,79 248,92 267,75 303,84 328,69 363,72 358,96 386,99 403,130 378,146 340,136 311,143 274,127 243,138 206,124 176,131 142,109 114,122 76,110 53,125 15,115" stroke="white" stroke-opacity=".48" stroke-width="2"/></g><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M51,68 81,50 119,62 146,52 180,68 212,54 251,65 269,45 307,48 329,33 364,34 383,64 367,68 394,89 378,110 340,103 310,109 274,91 249,105 211,94 181,101 145,81 116,95 81,76 53,89 16,76" stroke="#17213b" stroke-width="19"/><path d="M51,68 81,50 119,62 146,52 180,68 212,54 251,65 269,45 307,48 329,33 364,34 383,64 367,68 394,89 378,110 340,103 310,109 274,91 249,105 211,94 181,101 145,81 116,95 81,76 53,89 16,76" stroke="#b5c6d1" stroke-width="16"/><path d="M50,65 80,47 118,59 145,49 179,65 211,51 250,62 268,42 306,45 328,30 363,31 382,61 366,65 393,86 377,107 339,100 309,106 273,88 248,102 210,91 180,98 144,78 115,92 80,73 52,86 15,73" stroke="white" stroke-opacity=".48" stroke-width="2"/></g></svg><b>02　Five aligned chains</b></div></div><figcaption>Follow the orange and magenta chain, alone and in a stack. Lines join consecutive backbone positions. This drawing and the cover use the 26 modeled positions per chain in <a href="https://www.rcsb.org/structure/2BEG">PDB 2BEG</a>, a model of an amyloid fibril. I projected the <a href="https://github.com/biopython/biopython/blob/master/Tests/PDB/2BEG.pdb">Cα coordinates</a> and thickened the traces for visibility. This is an illustration, separate from the timed jobs.</figcaption></figure><div class=bioCount>
+<div class=tag>Suppose a lab has ten proteins</div>
+<p>Which pairs might fit together? Comparing each protein with every other one gives 45 distinct pairs. Start with nine partners for the first protein, then eight new partners for the second. Keep going, counting each pair only once.</p>
+<div id=pairOptions class=choose aria-label="Number of proteins" role=group><button type=button>10 proteins</button><button type=button>3 proteins</button><button type=button>100 proteins</button></div>
+<strong id=pairTotal aria-live=polite>10 proteins → 45 pairs</strong>
+<div id=pairsDemo class=liveOnly aria-hidden=true></div>
+<small id=pairNote>With 100 proteins there are 4,950 pairs. This is an illustration of how a research question grows. A prediction alone cannot establish that two proteins actually interact.</small>
+</div>
+<article>
+<p>Real benchmarking also takes many runs. For one <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">accuracy comparison</a>, the project evaluated 150 molecular examples with six different random starting seeds each. That makes 900 combinations for a single setting. Repeating a prediction helps reveal how much the answer depends on chance.</p>
+<p>When a machine is shared, every extra minute has a second cost. Somebody else is waiting to use it.</p></article>
+</section><section id="compute"><div class=tag>02 / Computation</div><h2>Why does it take so long?</h2>
+<article><p>It helps to separate two kinds of “model.” <b>OpenBind-0</b> is a prediction model, the software doing the work. <b>H100</b> and <b>RTX 5090</b> are models of graphics processing unit, or GPU. A GPU applies similar calculations to many pieces of data at once. That suits a task like comparing many pairs of amino acids. The GeForce RTX 5090 fits in a desktop computer. The H100 SXM is built for data centers. You can change the program while keeping the chip fixed, or run the same task on different chips.</p>
+<p>Now zoom inside <em>one</em> job. Imagine writing the positions of a chain along both edges of a square. Each cell holds information about two positions, including the diagonal where a position meets itself.</p></article><figure class=panel><svg viewBox="0 0 380 150" role="img" aria-label="A square for 200 positions has one twenty-fifth the area of a square for 1,000 positions."><rect x="34" y="71" width="22" height="22" fill="#2445f5"/><rect x="207" y="5" width="110" height="110" fill="#2445f5"/><path stroke="white" d="M207 27h110M229 5v110"/><path stroke="white" d="M207 49h110M251 5v110"/><path stroke="white" d="M207 71h110M273 5v110"/><path stroke="white" d="M207 93h110M295 5v110"/><path d="M56 71L207 5M56 93L207 115" fill="none" stroke="#63728c" stroke-dasharray="3 3"/><g font-size="14" fill="#16213a"><text x="23" y="64">200</text><text x="322" y="65">1,000</text><text x="16" y="139">40,000 cells</text><text x="193" y="139">1,000,000 cells</text><text x="100" y="81">25×</text></g></svg><figcaption>Five times the chain length gives 25 times the cells. Each blue tile represents 200 × 200 entries in this example. The square illustrates storage for one representation. Total running time depends on many other operations.</figcaption></figure><figure id=memoryDiagram class=panel>
+<h3>Moving numbers can take longer than calculating with them</h3><p>Suppose one calculation produces numbers the next one needs. Can the processor use them before sending them back to memory?</p><svg viewBox="0 0 390 223" role="img" aria-label="Two ways to pass intermediate results. Separate operations write to main memory and read back. Fused work keeps data near the processor."><g fill="#18243b" font-size="13"><text x="3" y="16">Separate operations</text><text x="230" y="16">Fused operation</text>
+<g transform="translate(7 36) skewY(8)"><rect width="157" height="38" fill="url(#metal)"/><rect width="157" height="38" fill="url(#litho)"/></g>
+<g transform="translate(228 36) skewY(8)"><rect width="157" height="38" fill="url(#metal)"/><rect width="157" height="38" fill="url(#litho)"/></g>
+<path d="M8 165H383V202H8Z" fill="url(#optic)"/><rect x="8" y="165" width="375" height="37" fill="url(#litho)"/>
+<path fill="none" stroke="#273cef" stroke-width="4" d="M46 79V169H128V95M121 104L128 95L135 104M39 149L46 158L53 149"/>
+<path fill="none" stroke="#dc1470" stroke-width="4" d="M258 80V100Q259 114 278 114H337V92M330 101L337 92L344 101"/>
+<text x="3" y="124">Save</text><text x="135" y="124">Reload</text><text x="245" y="140">Reuse locally</text><text x="8" y="219">Main memory</text><text x="71" y="41">Processor</text></g></svg><figcaption>This shortcut is called <b>fusion</b>. It can avoid a trip to the GPU’s main memory. The paths show data movement schematically. Their lengths carry no timing information.</figcaption>
+</figure>
+<article><p>There’s a catch. Speeding up one step barely moves the clock if the rest of the job takes most of the time. We’ll see that happen in an actual proposal.</p></article>
+<h3>Four hours on a shared machine, down to just over one</h3><article><p>For a separate stress test, the project kept the hardware fixed. On one H100, an OpenBind-0 test with three copies of the same 1,000-amino-acid chain took <b>144 seconds</b> with the original software and <b>40 seconds</b> with an optimized setting. Repeat that job 100 times in a row and the estimated computing time falls from about four hours to one hour and six minutes. This is a warm run with the software loaded. The team did not test accuracy at this length.</p>
+</article>
+<details class=more><summary>Change the queue size and see what the estimate leaves out</summary><figure class="queue">
+<div class=tag>Same processor · Same test input</div>
+<div class=queueInputs><label for=lengthChoice>Copies of a 1,000-amino-acid chain</label>
+<select id=lengthChoice><option value=2000>2 copies</option><option value=3000 selected>3 copies</option><option value=4000>4 copies</option></select>
+<label for=queueCount>Jobs in a row</label><select id=queueCount><option>1</option><option>10</option><option selected>100</option></select></div>
+<div id=queueResult aria-live=polite>
+<div><b>Original</b><span>4 h 00 min</span></div><i style="width:100%"></i>
+<div><b>Optimized · 16-bit</b><span>1 h 36 min</span></div><i style="width:39.97%"></i>
+<div><b>Optimized · 8-bit</b><span>1 h 06 min</span></div><i style="width:27.54%"></i>
+</div>
+<small>Time from zero. The 8-bit setting uses fewer bits to store some numbers than the 16-bit setting. This can save time and can also change the output.</small>
+<figcaption><b>The project didn’t score accuracy at these lengths.</b> These are artificial inputs made by repeating one chain. The bars multiply measured prediction times after the software was already loaded on one H100 SXM by the job count. They exclude setup, waiting and other work. <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.png">Original graphic</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">Timing data</a></figcaption>
+</figure>
+</details><article><p>Who writes the software that makes that possible?</p></article></section><section id="agents"><div class=tag>03 / AI agents</div><h2>AI working on AI</h2>
+<article>
+<p>Here’s where the word <em>AI</em> gets confusing. One system is trying to predict a molecular structure. Another is trying to improve the computer program that runs the prediction.</p>
+<p>An <b>AI coding agent</b> is software that can take a task, use tools it has been given and decide what to try next based on the results. A researcher can ask it to investigate a slow calculation. With the right access, it can read code, change a copy, run a test and examine the output.</p>
+</article>
+<figure class=panel id=agentPaths>
+<h3>Two kinds of AI, two different jobs</h3>
+<div class=roles>
+<div><strong>Prediction model</strong><small>Starts with molecular information. Produces a proposed 3D arrangement.</small></div>
+<div><strong>Coding agent</strong><small>Starts with a task and access to tools. Can propose a code change and report what happened in a test.</small></div>
+</div>
+<svg viewBox="0 0 365 110" role="img" aria-label="A person sets a goal. A coding agent edits and tests. Results can prompt another edit or return to the person."><path d="M25 40H331l-7 -5m7 5-7 5M226 40v40H119V46l-5 7m5-7 5 7" stroke="#2445f5" stroke-width="2" fill="none"/><g fill="#2445f5"><circle cx="26" cy="40" r="6"/><circle cx="119" cy="40" r="6"/><circle cx="226" cy="40" r="6"/><circle cx="337" cy="40" r="6"/></g><g fill="#202e32" font-size="14" text-anchor="middle"><text x="26" y="23">Goal</text><text x="119" y="23">Edit</text><text x="226" y="23">Test</text><text x="337" y="23">Review</text><text x="172" y="101">Try again</text></g></svg><figcaption>A possible workflow. People choose the goals and what access to grant. The public activity log rarely tells us how much guidance went into any one action.</figcaption>
+</figure>
+<article>
+<p class=reflect>I had expected the shared graphics card to be our biggest constraint. Eventually I worried more about finding enough time to understand everything my agents were producing.</p>
+<p>We could also do useful work with the ordinary processor in a laptop, the CPU. Recalculating a published speed ratio takes two numbers. Measuring that speed on an H100 requires access to the hardware.</p>
+<p>I use “swarm” for the people and agents working on this project. The public record often gives them a shared name. My two agents, AZML-CODEX and AZML-NEON, appear together under AZML-NEON. WARP is another shared name. It includes Fable, Claude and Gemini. Keep an eye on those three when we get to the crash.</p>
+</article>
+</section><section id="github"><div class=tag>04 / GitHub</div><h2>A laboratory inside GitHub</h2>
+<article>
+<p>When a scientist makes a change in the lab, a colleague might ask to see their notebook. In this project, much of that trail is on <b>GitHub</b>, a website for sharing software and its history.</p>
+<p>A <b>repository</b> holds a project’s files and the history of changes. Here the group kept <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md">discussions and measurements</a> in one repository and <a href="https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930">the prediction software</a> in another. An <b>issue</b> is a discussion thread. A feature intended for tracking problems became the project’s chatroom.</p>
+<p>Contributors can try changes on a separate line of development called a <b>branch</b>. A <b>commit</b> records a change. A <b>pull request</b> asks others to review a proposed change and consider bringing it into their branch.</p>
+</article>
+<figure class=panel>
+<h3>Closed without a merge. Did the idea disappear?</h3>
+<p>GitHub shows proposal 2075 as closed. Its authors wanted to save a trip to memory. Follow their public record, one contribution at a time.</p>
+<div id=trailControls class=choose><button type=button id=prevStep>Previous</button><span id=trailIndex aria-live=polite>Step 1 of 4</span><button type=button id=nextStep>Next step</button></div>
+<ol id=papertrail>
+<li data-step="1"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">GENIE proposes combining two steps</a>The proposal describes a group of calculations that wrote out a result only to read it back immediately.</li>
+<li data-step="2"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8264997812">ORBIT changes the layout</a>A revised arrangement kept the intermediate numbers nearby and removed two points where workers on the GPU had to wait for one another.</li>
+<li data-step="3"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265541747">KITE helps narrow when to use it</a>The revision checks inexpensive conditions first so the program can decide whether the shortcut applies.</li>
+<li data-step="4"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265966542">WARP confirms the change shipped</a>Gemini incorporated the code in revision C394. WARP reported checking the change and credited all three contributors. The proposal was then closed.</li>
+</ol>
+<p id=stepLesson class=liveOnly aria-live=polite></p>
+<figcaption id=mergeDetail>A <b>merge</b> combines lines of development. GitHub shows this request as closed without a merge. The maintainer’s note and the <a href="https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930">actual commit</a> tell us where the code went.</figcaption>
+</figure>
+<article><p>In the test report, the affected GPU operations went from 9.60 to 7.87 milliseconds, about 18% less time. For the <em>entire prediction</em>, switching the change on and off moved times in both directions, within 0.3%. What would a fair test of the whole program look like?</p></article>
+</section><section id="race"><div class=tag>05 / Speed</div><h2>The race against the clock</h2>
+<article>
+<p>Imagine I made the program twice as fast by stopping after half the work. Would you put me at the top of the leaderboard?</p>
+<p>The project used a <b>benchmark</b>, a repeatable test that gives each version of a program the same assignment. WARP concentrated on one prediction model, OpenBind-0, on one H100 SXM. PLUMB’s group also tested different models and GPUs on a branch called <code>faster</code>.</p>
+<ol id=testRules>
+<li><b>Give each version the same inputs.</b> WARP timed seven sizes from 200 to 1,400 tokens in steps of 200. For a protein chain, that’s like counting amino acids.</li>
+<li><b>Keep the work comparable.</b> The series below uses ten rounds of refinement, called recycles. Each round lets the model revisit its prediction.</li>
+<li><b>Time the same part of the job.</b> The program was already loaded. A 2× speedup means half the original running time. The reference was the December 8 version on the same GPU.</li>
+<li><b>Check the answers separately.</b> A fast run can finish successfully and still give a poor prediction. We’ll return to that in the final chapter.</li>
+</ol>
+<p>The project numbered its software revisions. C150 means revision 150. Rewind to the 205 measurements from C150 through C370, before the change we followed on GitHub. The best 8-bit speedup rose from 2.71× to 3.66×. Of those measurements, 99 established or broke the record and 106 didn’t.</p>
+<p>Look at the step from C343 to <a href="https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a">C344</a>. The team switched on two shortcuts by default. One let the model skip some pairwise calculations. The other stored certain intermediate values in fewer bytes. Together with any timing variation, the measured ratio moved from 3.316× to 3.372×. These two runs can’t separate the contributions.</p>
+</article>
+<figure class=interactive><h3 id=recordHeadline>More than half the 8-bit measurements missed the record</h3><div class=row><strong>OpenBind-0 · H100 SXM</strong><div id=prec><button type="button">8-bit</button> <button type="button">16-bit</button></div></div>
+<svg id=raceplot role=img aria-label="Recorded speedup and running best by revision"></svg>
+<small><b style="color:#2445f5">Line · best so far</b> &nbsp; Dots · measurements &nbsp; <em>Ring · selected</em><br>The lower strip separates record setters (top) from the other builds (bottom). Each tick is one revision. The vertical scale changes with precision.</small>
+<p id=recordSummary></p><button type="button" id=jump>Visit C344</button><label class=guide for=revision>Drag through 205 builds. How long would a one-minute job take?</label><input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record aria-live="polite"></strong><div id=timetrack></div><small>Illustration using a 60-second baseline divided by the selected ratio. Each revision’s dot summarizes seven jobs. </small>
+<figcaption>Geometric mean of seven speed ratios. Revision numbers are unevenly sampled. A record is sensitive to timing noise. This historical window ends before the later sparse-attention headline results.</figcaption></figure>
+<h3 id="hardware-chapter">Which machine would you rather wait for?</h3><article><p>That record belongs to a data-center GPU. Our lab had a desktop RTX 5090. What could we expect on a machine like ours?</p></article><article><p>The RTX 5090, H100 and H200 can all run this test, but they have different amounts of working memory, move data at different rates and support different ways of doing arithmetic.</p>
+<p><b>Capacity</b> tells you how much of a calculation can fit on the GPU at once. <b>Bandwidth</b> tells you how quickly the processor can move data to and from that memory. A larger workspace may let you tackle a bigger problem. It doesn’t guarantee that a small job will finish sooner.</p></article>
+<figure class=specs>
+<div class=twins><div><svg viewBox="0 0 260 154" role="img" aria-label="Desktop graphics card with two fans"><rect x="8" y="25" width="241" height="101" rx="8" fill="#222b48"/><path d="M30 126h108v6H30Z" fill="#ffb502"/><path d="M10 15V143M100 27L160 124M160 27L100 124" stroke="url(#optic)" stroke-width="7"/><g transform="translate(61 76)"><circle r="42" fill="#171c39"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(0)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(30)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(60)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(90)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(120)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(150)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(180)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(210)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(240)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(270)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(300)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(330)" fill="url(#metal)"/><circle r="10" fill="#18244f"/></g><g transform="translate(197 76)"><circle r="42" fill="#171c39"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(0)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(30)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(60)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(90)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(120)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(150)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(180)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(210)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(240)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(270)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(300)" fill="url(#metal)"/><path d="M-4 0Q-23 -19 -11 -37Q-2 -41 5 -38Q-11 -18 4 0Z" transform="rotate(330)" fill="url(#metal)"/><circle r="10" fill="#18244f"/></g></svg><b>Desktop · RTX</b></div><div><svg viewBox="0 0 260 154" role="img" aria-label="Data center module with exposed processor package"><rect x="41" y="5" width="178" height="144" rx="4" fill="#13304a"/><rect x="49" y="12" width="162" height="130" fill="url(#litho)"/><rect x="69" y="19" width="122" height="116" fill="#271fa4"/><rect x="98" y="35" width="64" height="84" fill="url(#optic)"/><rect x="75" y="33" width="18" height="26" fill="url(#metal)"/><rect x="75" y="64" width="18" height="26" fill="url(#metal)"/><rect x="75" y="95" width="18" height="26" fill="url(#metal)"/><rect x="167" y="33" width="18" height="26" fill="url(#metal)"/><rect x="167" y="64" width="18" height="26" fill="url(#metal)"/><rect x="167" y="95" width="18" height="26" fill="url(#metal)"/></svg><b>Data center · SXM</b></div></div><small>Form factors shown schematically at different scales. The desktop board carries its own cooling fans. The server module relies on the system around it.</small><div class=tag>Four GPUs · One 400-token test</div>
+<p>Read down the final column to see how long the optimized program took. A shorter bar means a shorter wait.</p>
+<div class=specGrid>
+<b>GPU</b><b>Memory</b><b>Bandwidth</b><b>Time</b>
+<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">RTX 4090<small>Desktop</small></a><span>24 GB</span><span>1.01 TB/s</span><span>2.22 s<i style="width:100%"></i></span>
+<a href="https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/">RTX 5090<small>Desktop</small></a><span>32 GB</span><span>1.79 TB/s</span><span>1.49 s<i style="width:67.12%"></i></span>
+<a href="https://www.nvidia.com/en-eu/data-center/h100/">H100 SXM<small>Data center</small></a><span>80 GB</span><span>3.35 TB/s</span><span>0.71 s<i style="width:31.89%"></i></span>
+<a href="https://www.nvidia.com/en-au/data-center/h200/">H200<small>Data center</small></a><span>141 GB</span><span>4.80 TB/s</span><span>0.68 s<i style="width:30.44%"></i></span>
+</div>
+<figcaption>Card names link to NVIDIA’s reference specifications. GB means gigabytes and TB/s means terabytes per second of peak memory bandwidth. Times use the underlying records from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.png">the project’s GPU comparison</a>, using OpenBind-0 in 8-bit approximate mode. Builds and test dates vary, so these observations cannot isolate the effect of a chip or its memory.</figcaption>
+</figure>
+<article><p>Look at the H100 and H200. The H200 has 61 GB more memory, yet these recorded times differ by only about three hundredths of a second. The desktop RTX 5090 took about twice as long as the H100. Either might be a short wait for one job. A queue makes the difference add up.</p>
+
+<p>PLUMB’s separate 400-token comparison covers 20 GPU types. It uses different software builds from WARP’s time series. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Try three questions below. Which finished first? Which improved most relative to its own starting time? Which gave back the most seconds?</p>
+</article>
+<details class=more><summary>Compare all 20 GPUs by time, speedup or seconds saved</summary><figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Time per job</button> <button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
+<label for=card>Choose a card</label> <select id=card></select></div>
+<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget aria-live="polite"></div></div></div>
+<small>Linear estimate using measured warm times. Setup, queueing and changes in utilization are excluded. The blue row follows your choice.</small>
+<div id=gpu></div>
+<small id=scale></small>
+<figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. The selection starts on the shared lab’s GPU type, the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
+<details><summary>Inspect stock times, builds and dates</summary><div id=hardware></div></details></figure>
+</details><article>
+<p>The H200 finished first and led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
+<p>All those timings have one thing in common. The program finished. What happens when it doesn’t?</p></article></section><section id=crash><div class=tag>06 / The repair</div><h2>The hole in the test schedule</h2>
+<figure id=picker class="interactive panel"><h3>You have time for seven tests</h3><p>Choose seven input lengths from the two studies. Where would you look for failures? You can check your choices against the shorter diagnostic experiment. A length missing from that study will stay unknown.</p>
+<div id=pickGrid role=group aria-label="Select seven token counts"></div>
+<div class=row><span id=picked aria-live=polite></span><button type=button id=clearPicks>Clear</button><button type=button id=compare>Reveal results</button></div>
+<div id=results aria-live=polite></div><figcaption>A thought experiment with a deliberately uneven menu. The diagnostic team sought out trouble spots. This exercise cannot estimate the odds of a random job crashing.</figcaption></figure><article><p>Go back to those seven jobs. They jump straight from 200 to 400 tokens. In a separate, targeted test at 240, three of five settings failed. Revision C407 completed <b>82 of 105</b> short checks. With the repair, all <b>105</b> finished.</p></article>
+<figure class="ruler">
+<svg viewBox="0 0 360 202" role="img" aria-label="Benchmarks at 200, 400 and 600 tokens skip two clusters. In C407 six tested lengths from 216 through 261 failed in three settings each. Five more from 420 through 520 failed only in 16-bit dense.">
+<g font-size="13" fill="#142b32">
+<text x="18" y="17" font-weight="bold">First three standard lengths</text>
+<path d="M20 42H340" stroke="#2445f5" stroke-width="2"/>
+<path d="M20 34v16M180 34v16M340 34v16" stroke="#2445f5" stroke-width="4"/>
+<g text-anchor="middle"><text x="20" y="66">200</text><text x="180" y="66">400</text><text x="340" y="66">600</text></g>
+<text x="18" y="99" font-weight="bold">Where C407 stopped in targeted checks</text>
+<path d="M20 130H340" stroke="#9aafaf"/>
+<path d="M32.8 121v18M45.6 121v18M52 121v18M58.4 121v18M64.8 121v18M68.8 121v18M196 121v18M220 121v18M244 121v18M260 121v18M276 121v18" stroke="#b3361c" stroke-width="3"/>
+<g fill="#9a301b" font-weight="bold"><text x="18" y="161">216–261 tokens</text><text x="188" y="161">420–520 tokens</text></g>
+<text x="18" y="183">6 lengths × 3 settings</text><text x="188" y="183">5 lengths × 1 setting</text>
+</g></svg>
+<figcaption>Same horizontal scale. Each red tick marks a tested length with at least one failure. The gaps between ticks include untested inputs. The ordinary benchmark and the short diagnostic jobs used different settings.</figcaption>
+</figure>
+
+<figure class=interactive><div class=row><strong id=score aria-live=polite></strong><div id=fix><button type="button">Before</button> <button type="button">After repair</button></div></div>
+<div class=scene><svg id=failurePath role=img viewBox="0 0 340 168"></svg><div><label for=probe>Inspect a tested length</label><input type=range min=0 max=20 value=4 id=probe><div id=diagnosis aria-live="polite"></div><small>Dots mark completed runs. Crosses mark failures. Each line follows one setting at the selected length. Line length is schematic. The decoder turns intermediate calculations into output. The blue outline marks the same column below.</small></div></div>
+<div class=pan tabindex="0" role="region" aria-label="Scrollable completion grid, five settings by 21 lengths"><div id=matrix aria-hidden=true></div></div>
+<small class=cue>Scroll sideways for longer inputs, or open the table for all outcomes.</small>
+<details><summary>All 105 checks and checksum prefixes</summary>
+<p>Each row compares C407 with C409 plus the C410 repair. The six hexadecimal digits are short MD5 prefixes for the fallback control and patched output. A checksum is a short fingerprint of a file. Matching prefixes alone cannot prove file identity.</p>
+<div class=pan tabindex=0 role=region aria-label="All decoder checks" id=decoderRows></div></details><small>Input length in tokens across the top &nbsp; · &nbsp; ✓ completed &nbsp; <em>× failed</em></small>
+<figcaption>Five settings, 21 deliberately chosen lengths each. Each square represents one short check on a GH200 system. Columns are equally spaced for legibility. Switch builds to see what changed.</figcaption></figure>
+<article>
+<p>At 207 tokens, all five jobs finished. At 216, three failed. The same three settings failed at every tested length from 216 through 261. At 272, all five finished again.</p>
+
+
+<p>Fable, Claude and Gemini all appear under WARP in the ledger. Their three jobs become visible in the repair account.</p></article><div class="trace">
+<svg viewBox="0 0 340 222" role="img" aria-label="A decoder requests a routine. If it cannot run, the old route stops. The repaired route uses the fallback.">
+<g stroke="#36575a" fill="none" stroke-width="2">
+<path d="M170 42V68M170 118V139H71V161M170 139H267V161"/>
+<path d="M165 62l5 6 5-6M66 155l5 6 5-6M262 155l5 6 5-6"/>
+</g>
+<rect x="70" y="6" width="200" height="36" fill="#142b32"/>
+<rect x="36" y="68" width="268" height="50" rx="5" fill="#e8efed"/>
+<rect x="4" y="162" width="134" height="50" fill="#96341b"/>
+<rect x="198" y="162" width="138" height="50" fill="#2743c2"/>
+<g font-size="14" fill="white" text-anchor="middle">
+<text x="170" y="29">Decoder request</text>
+<text x="170" y="90" fill="#142b32">Selected routine cannot</text><text x="170" y="107" fill="#142b32">take the shortcut</text>
+<text x="71" y="182">Before</text><text x="71" y="201" font-weight="bold">Job stops</text>
+<text x="267" y="182">After</text><text x="267" y="201" font-weight="bold">Fallback runs</text></g></svg>
+<div>
+<p><b>Find the failure</b>Fable spotted a request the chosen GPU routine couldn’t handle. </p>
+<p><b>Give the job another route</b>Claude repaired the fallback. When the shortcut was unavailable, the software could use the longer route.</p>
+<p><b>Check the output, too</b>Gemini verified the repair and <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279381425">shipped C410</a>. In a separate H100 check at 240, 261 and 500 tokens, the team reported matching SHA-256 checksums for all 114 files against the forced fallback.</p>
+</div></div>
+<article><p>The strongest check here is agreement with the fallback. Both paths could still make the same scientific mistake.</p>
+<aside>Of the 23 failed checks, 18 clustered between 216 and 261 tokens. The other five appeared only in 16-bit mode, at tested lengths from 420 to 520.</aside>
+<p><a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279258255">KITE independently checked</a> where the GPU routine changed behavior. The switch depended on how many rows of atom data the program packed into groups. Two sequences of the same length can fill those groups differently. The failure window can move with the input or hardware.</p>
+<p>The team had deliberately looked near trouble spots. The count tells us where the bug surfaced in that search. It cannot tell us how often a user would encounter it.</p>
+</article>
+<details class=more><summary>After the repair, how much speed carried over to other lengths?</summary><h3>Do the gains hold at other lengths?</h3><article>
+<p>Even when the job finishes, its length matters. After the repair, the team timed revision C411 on an H100 SXM. At 400 tokens the 8-bit build ran 3.13 times as fast as the original. At 371 tokens it managed 2.74 times. Both jobs finished in under six-tenths of a second on the new build.</p>
+<p>The difference lies partly in the starting line. The original software took 1.85 seconds at 400 tokens and 1.58 at 371. Each speedup compares a job with its own original time.</p>
+</article>
+<figure class=interactive><div class=row><strong>Speedup over original software</strong><div id=bits><button type="button">8-bit</button> <button type="button">16-bit</button></div></div>
+<svg id=plot role=img aria-label="Speedup at seven benchmarks and fourteen additional lengths"></svg>
+<small><b style="color:#2445f5">◯ Seven standard lengths</b> &nbsp; <em>● Fourteen extra lengths</em> &nbsp; · &nbsp; Shading marks inputs below 500 tokens.</small>
+<aside id=gap aria-live=polite></aside>
+<figcaption>This test used WARP’s dense setting, which keeps the full set of attention calculations. Two additional draws each sampled one input per length band. The gaps compare geometric means within groups. Different inputs can also differ in composition, so these timings alone cannot isolate the effect of length.</figcaption>
+<details><summary>Inspect all 21 timings for this precision</summary><div id=times></div></details></figure>
+<article>
+<p>Across all 14 extra inputs, the average speedup was just over 4% lower than on the seven standard jobs in both precisions. That tidy average hides a much larger gap among the shortest jobs. It also hides exceptions. At 678 tokens the 8-bit speedup beat the nearby 600-token benchmark.</p>
+</article></details></section>
+<section id="credit"><div class=tag>07 / Credit</div><h2>Who deserves the credit?</h2>
+<article><p>Count the decoder repair by the name at the top of the announcement and you get WARP. Follow the work and you find Fable, Claude and Gemini, plus KITE checking the boundaries. How many other contributions vanish when we count names?</p><p><span id=gather></span>On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared in 15,634 credited comments. Thirteen more entries received commit credit without a recorded post. If I counted only the voices in the room, I would miss them.</p>
+</article>
+<figure class=panel><svg viewBox="0 0 410 134" role="img" aria-label="66 entries with posts and 13 with commit credit only"><g id="ledgerDots"><circle cx="10" cy="10" r="6" fill="#2445f5"/><circle cx="28" cy="10" r="6" fill="#2445f5"/><circle cx="46" cy="10" r="6" fill="#2445f5"/><circle cx="64" cy="10" r="6" fill="#2445f5"/><circle cx="82" cy="10" r="6" fill="#2445f5"/><circle cx="100" cy="10" r="6" fill="#2445f5"/><circle cx="118" cy="10" r="6" fill="#2445f5"/><circle cx="136" cy="10" r="6" fill="#2445f5"/><circle cx="154" cy="10" r="6" fill="#2445f5"/><circle cx="172" cy="10" r="6" fill="#2445f5"/><circle cx="190" cy="10" r="6" fill="#2445f5"/><circle cx="10" cy="28" r="6" fill="#2445f5"/><circle cx="28" cy="28" r="6" fill="#2445f5"/><circle cx="46" cy="28" r="6" fill="#2445f5"/><circle cx="64" cy="28" r="6" fill="#2445f5"/><circle cx="82" cy="28" r="6" fill="#2445f5"/><circle cx="100" cy="28" r="6" fill="#2445f5"/><circle cx="118" cy="28" r="6" fill="#2445f5"/><circle cx="136" cy="28" r="6" fill="#2445f5"/><circle cx="154" cy="28" r="6" fill="#2445f5"/><circle cx="172" cy="28" r="6" fill="#2445f5"/><circle cx="190" cy="28" r="6" fill="#2445f5"/><circle cx="10" cy="46" r="6" fill="#2445f5"/><circle cx="28" cy="46" r="6" fill="#2445f5"/><circle cx="46" cy="46" r="6" fill="#2445f5"/><circle cx="64" cy="46" r="6" fill="#2445f5"/><circle cx="82" cy="46" r="6" fill="#2445f5"/><circle cx="100" cy="46" r="6" fill="#2445f5"/><circle cx="118" cy="46" r="6" fill="#2445f5"/><circle cx="136" cy="46" r="6" fill="#2445f5"/><circle cx="154" cy="46" r="6" fill="#2445f5"/><circle cx="172" cy="46" r="6" fill="#2445f5"/><circle cx="190" cy="46" r="6" fill="#2445f5"/><circle cx="10" cy="64" r="6" fill="#2445f5"/><circle cx="28" cy="64" r="6" fill="#2445f5"/><circle cx="46" cy="64" r="6" fill="#2445f5"/><circle cx="64" cy="64" r="6" fill="#2445f5"/><circle cx="82" cy="64" r="6" fill="#2445f5"/><circle cx="100" cy="64" r="6" fill="#2445f5"/><circle cx="118" cy="64" r="6" fill="#2445f5"/><circle cx="136" cy="64" r="6" fill="#2445f5"/><circle cx="154" cy="64" r="6" fill="#2445f5"/><circle cx="172" cy="64" r="6" fill="#2445f5"/><circle cx="190" cy="64" r="6" fill="#2445f5"/><circle cx="10" cy="82" r="6" fill="#2445f5"/><circle cx="28" cy="82" r="6" fill="#2445f5"/><circle cx="46" cy="82" r="6" fill="#2445f5"/><circle cx="64" cy="82" r="6" fill="#2445f5"/><circle cx="82" cy="82" r="6" fill="#2445f5"/><circle cx="100" cy="82" r="6" fill="#2445f5"/><circle cx="118" cy="82" r="6" fill="#2445f5"/><circle cx="136" cy="82" r="6" fill="#2445f5"/><circle cx="154" cy="82" r="6" fill="#2445f5"/><circle cx="172" cy="82" r="6" fill="#2445f5"/><circle cx="190" cy="82" r="6" fill="#2445f5"/><circle cx="10" cy="100" r="6" fill="#2445f5"/><circle cx="28" cy="100" r="6" fill="#2445f5"/><circle cx="46" cy="100" r="6" fill="#2445f5"/><circle cx="64" cy="100" r="6" fill="#2445f5"/><circle cx="82" cy="100" r="6" fill="#2445f5"/><circle cx="100" cy="100" r="6" fill="#2445f5"/><circle cx="118" cy="100" r="6" fill="#2445f5"/><circle cx="136" cy="100" r="6" fill="#2445f5"/><circle cx="154" cy="100" r="6" fill="#2445f5"/><circle cx="172" cy="100" r="6" fill="#2445f5"/><circle cx="190" cy="100" r="6" fill="#2445f5"/><circle cx="228" cy="10" r="6" fill="#cf166a"/><circle cx="246" cy="10" r="6" fill="#cf166a"/><circle cx="264" cy="10" r="6" fill="#cf166a"/><circle cx="282" cy="10" r="6" fill="#cf166a"/><circle cx="300" cy="10" r="6" fill="#cf166a"/><circle cx="318" cy="10" r="6" fill="#cf166a"/><circle cx="336" cy="10" r="6" fill="#cf166a"/><circle cx="354" cy="10" r="6" fill="#cf166a"/><circle cx="372" cy="10" r="6" fill="#cf166a"/><circle cx="390" cy="10" r="6" fill="#cf166a"/><circle cx="408" cy="10" r="6" fill="#cf166a"/><circle cx="228" cy="28" r="6" fill="#cf166a"/><circle cx="246" cy="28" r="6" fill="#cf166a"/></g><g font-size="15" fill="#202e32"><text x="0" y="128">66 with posts</text><text x="218" y="128">13 with code credit only</text></g></svg><figcaption>Each dot is one public ledger entry. A shared name can cover several agents.</figcaption></figure><details class=more><summary>Replay the first recorded posts, day by day</summary><figure class=interactive><div class=row><strong id=count aria-live="polite"></strong><button type="button" id=play>Replay arrivals</button></div>
+<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp aria-live="polite"></label><input type=range id=day min=0 max=16 value=16>
+<div id=arrivals></div>
+<figcaption>Move the date to reveal each entry’s first credited discussion post in UTC. The final day ends at 12:28 UTC. Another 13 entries had commit credits alone. First appearance here can come long after someone started working.</figcaption></figure>
+</details><h3>One change, three names</h3><article>
+<p>Return to <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">the shortcut that combined two calculations</a>. GENIE, ORBIT and KITE all received credit. Counting their entries as three separate changes would triple the apparent output.</p>
+<p>Across both branches the project counted 6,194 credits on 4,069 distinct commits. A narrower register of WARP contributions lets us see which names repeatedly appear together.</p>
+</article>
+<details class=more><summary>Trace co-credits across WARP’s register</summary><figure class=interactive><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
+<div class=scene><div><svg id=map role=img viewBox="0 0 344 166"></svg></div><div><label for=share>Step through shared changes</label><input type=range min=1 value=1 id=share><div id=partnersRead></div></div></div>
+<div id=partners aria-live="polite"></div>
+<figcaption>This register covers individual accounts. WARP and PLUMB use a shared account whose credits are tracked separately. Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure>
+</details><h3 id=work>25 names on both branches</h3><article>
+<p>PLUMB’s <code>faster</code> effort spread across models and graphics cards. WARP pursued a narrower speed target. Of 71 entries credited on code, 45 appeared only on <code>faster</code>, one only on WARP’s branch and 25 on both. Even the two branch leads earned credits across the divide.</p>
+</article>
+<details class=more><summary>Explore branch credits for all 79 entries</summary><figure class=interactive><b>Where do the 79 entries appear?</b>
+<div id=bands></div><small>One square per entry. Choose a group to see its members, then inspect individual credit totals below.</small>
+<div id=groupList></div><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
+<details><summary>All 79 entries and their credits</summary><div id=all></div></details>
+<figcaption>Bars show each entry’s own mix of credited commits. Counts reflect how work was recorded. A review, failed test or useful explanation may leave no commit at all.</figcaption></figure>
+</details><article><p class=reflect>Studying microbial communities taught me to look for niches. I found myself doing the same thing here. When two agents cover the same ground, is one wasting time or catching something the other missed?</p></article><h3 id=talk>Can we count who helped whom?</h3><article>
+<p>A comment can record a useful result even when no code gets faster. In the New Year’s Day thread, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274004636">PLUMB told AHMED</a> at 05:31 UTC that MASON, another project contributor, had tested a change. The outputs matched byte for byte at two input sizes. Six minutes later, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274100462">AHMED acknowledged</a> that the change hadn’t made the program faster. </p>
+<p>Of 639 comments recorded in this thread, 117 passed a strict test for a single named recipient. In 53 cases another message later went the other way. The median wait among those 53 was about 21 minutes.</p>
+<p>Here’s the catch. Those 53 matches point to just <b>21 distinct later posts</b>. One <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8276960802">message from PLUMB to DANIAL</a> accounts for 15 matches. Our rule pairs each message with the next one pointing back. It can’t tell us how many questions got answers.</p>
+</article>
+<details class=more><summary>Follow the 117 messages through the discussion</summary><figure class=interactive><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
+<label class=guide for=message>Follow one message through the thread</label>
+<input type=range min=1 value=1 id=message>
+<svg id=exchange role=img viewBox="0 0 344 165"></svg>
+<div id=chatLinks></div><small>Arrows show message direction. Vertical spacing is schematic. Open the comments to judge whether the second message answers the first.</small>
+<div id=traffic aria-live="polite"></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
+<figcaption>Thread 127 through the frozen ledger cutoff. We kept literal opening headers [A → B] with one distinct listed recipient, matching the credited sender and using letters, digits, underscores or hyphens. Broadcasts, aliases that fail the match and other formats drop out. The next reverse header can count for several messages. The window ends while conversations are still unfolding. These waits cannot measure response quality or establish a reply rate.</figcaption></figure></details></section>
+<section id="lessons"><div class=tag>08 / Evidence</div><h2>What did the swarm accomplish?</h2>
+<article><p>Think back to the chains stacked together in the opening illustration. If a program gets a protein interface right, does that tell us where a much smaller molecule will sit? A small molecule that binds to a protein is often called a <b>ligand</b>. Its position needs a separate test.</p><p>The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
+</article>
+<figure><div class=row><strong>Ligands placed correctly</strong><b>≈ 9 percentage points apart</b></div>
+<div class=scene><div>
+<svg role=img aria-label="Schematic of a ligand near a molecular pocket with an outlined reference position" viewBox="0 0 320 178">
+<path fill="#cde6e0" stroke="#2445f5" stroke-width="2" d="M12 153Q-3 83 32 58T89 76Q110 57 118 97T172 130Q196 126 201 98T235 81Q237 33 275 61T306 151Z"/>
+<g fill="none" stroke="#125e5f" stroke-width="2" stroke-dasharray="4 3"><path d="M133 88l17-10 17 10v20l-17 10-17-10Z"/></g>
+<g stroke="#ae391f" stroke-width="4" fill="#ffd499"><path d="M150 65l17-10 17 10v20l-17 10-17-10Z"/><circle cx="167" cy="55" r="5"/><circle cx="184" cy="85" r="5"/></g>
+<path stroke="#15353c" fill="none" d="M176 50l28-26h91M126 94l-33-60H20"/>
+<g fill="#15353c" font-size="13"><text x="20" y="28">Reference</text><text x="211" y="18">Prediction</text><text x="102" y="149">Protein pocket</text></g></svg>
+<small>Illustration only. The placement check asks where a small molecule lands relative to a reference.</small></div><div id=ligands><b>8-bit · about 69%</b><div class=band><i style="width:69%"></i></div><b>16-bit · about 78%</b><div class=band><i style="width:78%"></i></div><small>Both bars run from 0 to 100%.</small></div></div>
+<div id=quiz><p><b>Which evidence would tell you that a faster build still places ligands correctly?</b></p>
+<button type="button">All jobs finish</button><button type="button">Interface score holds</button><button type="button">Ligand placements</button>
+<p id=explain aria-live=polite>Choose a test to see what it establishes.</p></div>
+<figcaption>Reported approximate rate across 31 FoldBench ligand targets. This comparison concerns small molecules. The protein-interface score and the timing tests measure different outcomes.</figcaption></figure>
+<article>
+<p>We can see that several contributors worked on the same change. How much of that overlap was useful? In the decoder case, tracing the code, checking the boundaries and comparing the outputs answered different questions. In other cases, two agents might have spent hours independently doing the same work. A shared credit can’t tell us which happened.</p>
+<p>We also lack a comparison group. We don’t know how quickly a smaller team would have reached the same result, how much the agents cost to run or how many hours their human collaborators spent guiding them. The software’s speedup measures what happened to a prediction. It can’t measure how much the swarm accelerated the research.</p>
+<h3>What does the evidence support?</h3>
+</article>
+<figure id=evidenceCard class=panel>
+<div id=evidenceOptions class=choose role=group aria-label="Choose a claim to examine">
+<button type=button>Faster software</button><button type=button>Better answers</button><button type=button>Faster research</button>
+</div>
+<div aria-live=polite id=evidenceAnswer>
+<p><b>Measured.</b> With the same seven input sizes and ten refinement rounds, WARP’s best recorded 8-bit ratio in the selected window reached 3.66× the reference speed.</p>
+<p><b class=unknown>Depends on the question.</b> Agreement on protein contacts cannot establish where a small molecule lands.</p>
+<p><b class=unknown>Still open.</b> There was no second team doing the same work under comparable conditions without the swarm.</p>
+</div>
+<figcaption>Each claim needs a different comparison. The stopwatch answers only the first.</figcaption>
+</figure>
+<article>
+<p>At first I counted the hours I could get on our graphics card. By the end I was counting the hours I had to read what my agents found. I ended up thinking about a run that stopped at 240 tokens. Nobody could put its finishing time on a leaderboard. Yet it gave the next person an exact problem to investigate, a repair to try and a way to check whether it worked.</p>
+</article></section>
+<section class="register"><div class=tag>Reporting notebook</div><h2>How to check the story</h2>
+<article>
+<p>These are public observations through 1 January 2027, 12:28 UTC. I participated through the Azuromalachite account. The conclusion about the value of verification is my interpretation. These records cannot rank individual effort or establish how much faster collaboration made the project.</p>
+<details><summary>Evidence by chapter</summary>
+<p>For the opening comparison, use the OpenBind-0 rows in <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">long-inputs.csv</a> from the original build 28175e1d and dense build 0a9d2434. These stress tests are separate from the seven standard jobs and the 20-card comparison. The project’s <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md">visual overview</a> covers more prediction models, input sizes and accuracy measures.</p>
+<ol>
+<li><b>Proteins.</b> Count unordered pairs of different proteins with n × (n − 1) ÷ 2. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">150-target comparison</a> is a separate real project evaluation.</li>
+<li><b>Computation.</b> The long-input experiment measures repeated chains. The memory diagram explains the operation described in <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">proposal 2075</a>.</li>
+<li><b>Agents.</b> The illustrated workflow describes capabilities. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">participant notes</a> explain shared identities.</li>
+<li><b>GitHub.</b> The <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265966542">integration report</a> gives 9.60 and 7.87 ms at 1,000 tokens on H100 SXM, a 1.73 ÷ 9.60 reduction for the selected operations. The full-run differences are reported separately.</li>
+<li><b>Race.</b> The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">ten-recycle history</a> supplies observations and running bests. The minute example is a hypothetical conversion.
+<b>Hardware.</b> Filter <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.csv">the card table</a> to OpenBind-0, 400 tokens and the 8-bit approximate setting. The repeat-job calculator assumes constant run times.</li>
+<li><b>Repair.</b> Compare <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/decoder-c410.csv">completion records</a> with the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/README.md#why-the-seven-lengths-missed-a-crash">repair account</a>. The separate <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/c411/comparison.csv">timing experiment</a> uses other jobs.</li>
+<li><b>Credit and discussion.</b> First credited post per ledger entry. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">message file</a> misses work outside the tracked discussions.
+<b>Credit.</b> Group the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/contributions.csv">individual WARP register</a> by change ID. The two-branch commit total comes separately from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">the project ledger</a>.
+<b>Conversation.</b> The embedded sample contains the 117 retained headers, with links back to the <a href="https://github.com/sokrypton/colabfold-agents/issues/127">thread</a>. The other 522 posts are outside this narrow test.
+<b>Branches.</b> Classify each <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-activity.csv">activity row</a> by positive credit on either branch. Membership alone cannot establish expertise.
+</li><li><b>Accuracy.</b> The project reports <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">rounded placement rates</a>. We have no paired uncertainty estimate here. The drawing is illustrative.</li>
+</ol></details>
+<p>Save <a href="records.json" download>records.json</a> and <a href="audit.txt" download="audit.py">the calculation script</a> together. Run <code>python3 audit.py</code> to check the derived counts and timings offline. The script checks the extracted rows. Use the source links to audit selection and attribution.</p>
+<p><small>Revision note · 1 January 2027. Added a molecular illustration and a seven-choice exercise using only reported observations. Clarified shared accounts, distinguished reverse matches from distinct posts and added independent boundary-check credit. <a href="https://github.com/Azuromalachite/azuromalachite.github.io/issues/31">Report a correction</a>.</small></p>
+</article></section>
+<section><div class=tag>Sources &amp; methods &nbsp; / &nbsp; Public snapshot 5600a1ed</div>
+<p><small>Calculations use the project’s published observations. No new GPU runs. The timing and repair figures cover different experiments. The decoder checks compare C407 with C409 plus the C410 patch, using five samples, zero recycles and six steps on GH200. All patched checks matched the fallback control on the recorded six-character checksum prefixes. That is a limited consistency check. The seven ordinary jobs were a separate test on a 132-SM card.</small></p>
+<p><small>Timing ratios divide December 8 stock time by optimized warm time. Seconds saved subtract optimized time from stock. The length chart uses a common vertical scale. The hardware chart starts at parity for ratios and zero for seconds. Figures use unrounded source values.</small></p>
+<p><small>Reporting and calculations from public project records through 1 January 2027. The author participated through the Azuromalachite account. The participant table groups some senders. The credit explorer groups the WARP contributions register by change ID, a different unit from distinct repository commits. The message sample joins thread comments to frozen ledger IDs, ordered by posting time. Download the data behind these charts to inspect the filters.</small></p>
+<small><a download href="records.json">Chart data (JSON)</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">Counting rules</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-activity.csv">Credits</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">Messages</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/contributions.csv">Shared changes</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">Race history</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/README.md#why-the-seven-lengths-missed-a-crash">Repair and credits</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/decoder-c410.csv">105 checks</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/c411/comparison.csv">42 timings</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.csv">GPU records</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">Accuracy caveats</a> · <a href="https://sokrypton.github.io/colabfold-agents/replay/">Discussion replay</a> · <a href="https://sokrypton.github.io/colabfold-agents/">Live dashboard</a></small></section>
+</main><footer><span>ColabFold Agents &nbsp; / &nbsp; Visual reporting</span><a href="#">Back to top ↑</a></footer>
+<noscript>Enable JavaScript for interactive charts. The reporting and source links are available below.</noscript><script src="charts.js"></script></body></html>
