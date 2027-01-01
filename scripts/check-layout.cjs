@@ -143,6 +143,34 @@ const server = http.createServer((req, res) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#pairOptions button').last().click();
     assert.match(await page.locator('#pairTotal').innerText(), /4,950 pairs/);
+    assert.equal(await page.locator('#pairsDemo rect').count(), 4950);
+    assert.equal(await page.locator('#ledgerDots circle[fill="#2445f5"]').count(), 66);
+    assert.equal(await page.locator('#ledgerDots circle[fill="#cf166a"]').count(), 13);
+    assert.equal(await page.locator('#papertrail li:visible').count(), 1);
+    assert.equal(await page.locator('#pickGrid button').count(), 28);
+    for (const length of [200,207,240,272,420,520,1400]) {
+      await page.locator('#pickGrid button[value="' + length + '"]').click();
+    }
+    await page.locator('#compare').click();
+    assert.equal(await page.locator('#results div').count(), 7);
+    assert.equal(await page.locator('#results .stop').count(), 3);
+    assert.match(await page.locator('#results').innerText(), /Unknown/);
+    await page.locator('#clearPicks').click();
+    assert.ok(await page.locator('#compare').isDisabled());
+    for (const [index, count] of [[4,2], [16,4], [8,5]]) {
+      await page.locator('#probe').evaluate((el, i) => {
+        el.value = i;
+        el.dispatchEvent(new Event('input'));
+      }, index);
+      assert.equal(await page.locator('#failurePath circle').count(), count);
+      assert.equal(await page.locator('#matrix i.inspect').count(), 5);
+    }
+    for (const disclosure of await page.locator('details.more').all()) {
+      const summary = disclosure.locator(':scope > summary');
+      await summary.click();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await summary.click();
+    }
     for (let i = 0; i < 3; i++) await page.locator('#nextStep').click();
     assert.equal(await page.locator('#papertrail .active').getAttribute('data-step'), '4');
     assert.ok(await page.locator('#nextStep').isDisabled());
