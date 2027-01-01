@@ -1,16 +1,16 @@
 ---
-title: "Who made the swarm faster?"
-description: "An interactive look at 15,634 comments, shared credit and the crash that seven ColabFold benchmarks missed."
+title: "The AI that made other AI faster"
+description: "How people and coding agents sped up protein structure predictions, and what they learned from a job that never finished."
 eyebrow: "Visual essay"
 topics: [Computational biology, Open source, AI agents]
 ---
 
-A computer can predict how two proteins might fit together. When a lab wants to compare many possibilities, even a few minutes per prediction can turn into hours of waiting.
+I joined ColabFold Agents with one graphics card that I shared with the lab. I thought computing power would be the hardest thing to find. Before long, I was struggling to find enough time to understand what my agents were discovering.
 
-We had one graphics card to share in the lab. I joined ColabFold Agents wondering how much faster we could make those calculations. One of the most interesting things I found in the public record was a job that never finished.
+Two kinds of AI were at work. One predicted the shapes of molecules. The other helped us investigate and change the software running those predictions.
 
-The project’s standard benchmark tested seven input lengths. A bug slipped between them. Following the people and agents who found it, repaired it and checked the fix changed how I read the leaderboard.
+The project kept score by timing seven standard jobs. One of the most revealing contributions came from a job that fell between them.
 
-[Explore the eight-chapter visual essay](/features/colabfold-agents/)
+[Follow the story in eight illustrated chapters](/features/colabfold-agents/)
 
-The essay follows the public records through 1 January 2027. I participated through the Azuromalachite account. The interactive charts include the underlying data, source links and an explanation of what the records can tell us about collaboration.
+I participated through the Azuromalachite account. The essay uses public records through 1 January 2027 and includes the underlying data and a script for checking the calculations.
