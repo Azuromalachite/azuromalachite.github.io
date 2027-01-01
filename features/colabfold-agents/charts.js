@@ -1,4 +1,4 @@
-function draw({people,historyRows,letters,teams,runs,checks,cards}) {
+function draw({people,historyRows,letters,teams,runs,checks,cards,longInputs}) {
 
 document.documentElement.classList.add('ready');
 const el=id=>document.getElementById(id), table=(h,r)=>'<table>'+[h,...r].map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>';
@@ -141,10 +141,49 @@ el('plot').innerHTML='<g font-size="12" fill="#27454b">'+s+'</g>';
 el('gap').textContent=i?'Below 500 tokens, extra inputs averaged 6.5% less speedup. At longer lengths the gap was 3.1%.':'Below 500 tokens, extra inputs averaged 9.7% less speedup. At longer lengths the gap was 2.0%.';
 el('times').innerHTML=table(['Tokens','Group','Stock ms','New ms','Ratio'],a.map(r=>[r.tokens,r.panel,r.stock_ms,r.warm_ms,(+r.speedup).toFixed(3)+'×']))}
 let bit=0;toggle('bits',i=>chart(bit=i));window.onresize=()=>chart(bit);
-toggle('metric',i=>{let f=r=>i?r.stock_seconds-r.seconds:+r.speedup;
-let a=[...cards].sort((r,s)=>f(s)-f(r));el('gpu').innerHTML=a.map(r=>'<div class="'+(r.card===el('card').value?'special':'')+'"><span>'+r.card+'</span><i style="width:'+100*(i?f(r)/5.5:(f(r)-1)/1.8)+'%"></i><strong>'+f(r).toFixed(2)+(i?' s':'×')+'</strong></div>').join('');
-el('scale').textContent=i?'Bar scale from 0 to 5.5 seconds saved per run.':'Bar scale from 1× (no gain) to 2.8×.';
-el('hardware').innerHTML=table(['Card','Stock s','New s','Build','Date'],a.map(r=>[r.card,r.stock_seconds,r.seconds,r.commit,r.measured]))})
+// A repeated-job estimate, anchored to the published long-input experiment.
+function duration(seconds,jobs) {
+  if(jobs===1) return seconds.toFixed(1)+' s';
+  const minutes=Math.round(seconds/60);
+  return minutes<60 ? minutes+' min' :
+    Math.floor(minutes/60)+' h '+String(minutes%60).padStart(2,'0')+' min';
+}
+function queue() {
+  const size=Number(el('lengthChoice').value);
+  const jobs=Number(el('queueCount').value);
+  const rows=longInputs.filter(r=>r.tokens===size);
+  const baseline=rows.find(r=>r.mode==='stock').seconds;
+  el('queueResult').innerHTML=['stock','16-bit','8-bit'].map(mode=>{
+    const time=rows.find(r=>r.mode===mode).seconds;
+    const name=mode==='stock'?'Original':'Optimized · '+mode;
+    return '<div><b>'+name+'</b><span>'+duration(time*jobs,jobs)+'</span></div>'+
+      '<i style="width:'+100*time/baseline+'%"></i>';
+  }).join('');
+}
+el('lengthChoice').onchange=el('queueCount').onchange=queue;
+queue();
+
+const metrics=[
+  {value:r=>+r.seconds, start:0, end:12, unit:' s',
+   caption:'Optimized seconds per job, from 0 to 12. Shorter is faster.'},
+  {value:r=>+r.speedup, start:1, end:2.8, unit:'×',
+   caption:'Original time divided by optimized time. Bars start at 1× (no gain) and extend to 2.8×.'},
+  {value:r=>r.stock_seconds-r.seconds, start:0, end:5.5, unit:' s',
+   caption:'Original time minus optimized time. Bars run from 0 to 5.5 seconds saved.'}
+];
+toggle('metric',i=>{
+  const {value,start,end,unit,caption}=metrics[i];
+  const rows=[...cards].sort((a,b)=>(i===0?1:-1)*(value(a)-value(b)));
+  el('gpu').innerHTML=rows.map(r=>{
+    const width=100*(value(r)-start)/(end-start);
+    const selected=r.card===el('card').value?'special':'';
+    return '<div class="'+selected+'"><span>'+r.card+'</span><i style="width:'+width+
+      '%"></i><strong>'+value(r).toFixed(2)+unit+'</strong></div>';
+  }).join('');
+  el('scale').textContent=caption;
+  el('hardware').innerHTML=table(['Card','Stock s','New s','Build','Date'],
+    rows.map(r=>[r.card,r.stock_seconds,r.seconds,r.commit,r.measured]));
+});
 const chapters=['Gathering','Race','Credit','Conversation','Branches','Repair','Hardware','Lessons'];
 document.querySelector('nav').innerHTML=[...document.querySelectorAll('section[id]')].map((s,i)=>'<a href="#'+s.id+'">'+(i+1)+' '+chapters[i]+'</a>').join('');
 function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
