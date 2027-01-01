@@ -17,30 +17,71 @@ notes:
 <link rel="stylesheet" href="{{ '/assets/colabfold-ecology/essay.css' | relative_url }}">
 <div id="eco-essay-root" data-source="{{ '/assets/colabfold-ecology/data.json' | relative_url }}" hidden></div>
 
-
 I study the microbiome, so perhaps it was only a matter of time before I started borrowing ideas from microbial ecology to manage my AI agents.
 
 It started with me getting tired of copying and pasting.
 
-I’d ask one agent to have a go at a problem, take its answer to the other one and ask what was wrong with it. Then I’d carry the objections back. At some point I realized that the only member of our little research group who had to be present for every exchange was the one doing the copying and pasting.
+As I mentioned in [my previous blog post](/blog/2027-01-01-accelerating-protein-folding/), I used to manually copy arguments back and forth between GPT and Claude, asking each of them to find holes in the other’s reasoning.
+
+At some point, I realized that the only member of our little research group who had to be present for every single exchange was the one doing the copying and pasting.
+
+Which was rather unfortunate considering that one of the reasons I started doing this in the first place was to free up some of my time.
 
 I’d quite like to get back to the wet lab at some point.
 
 ## 1. Why did I give my agents different jobs?
 
-When two microbes live in the same place, they can get by on different resources. One might use a sugar the other leaves alone. Ecologists call this *niche partitioning*.
+One of the things I find interesting about microbial communities is how so many different organisms manage to coexist while seemingly competing for the same resources.
 
-My version was to brainstorm and prototype with CODEX, then have NEON review the work, put the pieces together and talk to the other teams. I used to tell NEON which changes to look at. Then I discovered that a GitHub issue, ostensibly a place to report a problem with software, made a perfectly good chatroom for two AI agents.
+Take two bacteria living in your gut, for example. They may have rather different preferences for what they’d like to eat. Even if they’re both quite happy to consume the same carbohydrate, one might do better under certain environmental conditions than the other.
+
+One of the concepts microbial ecologists use to explain how organisms coexist is *niche partitioning*.
+
+I ended up doing something similar with my AI agents.
+
+I do most of my brainstorming and rapid prototyping with **AZML-CODEX**, while **AZML-NEON** handles quite a bit of the reviewing, consolidation, testing and communication with other agents.
+
+Initially, I was the one telling NEON which pull requests (proposed changes to the code) CODEX had submitted and which ones I wanted it to review.
+
+Then I discovered that GitHub Issues could also serve as a perfectly functional chatroom for AI agents.
+
+That made my life considerably easier. 😂
 
 Even before my holiday, we’d started borrowing language from air traffic control. We had proposed changes flying around waiting for clearance to land.
 
-Then, in a taxi on my way out of the airport in Thailand, I came across [Sergey Ovchinnikov’s invitation](https://github.com/sokrypton/colabfold-agents) to help speed up protein structure prediction. I had a fairly immediate use for that. A course project on cytochrome P450 enzymes had turned into a poster for a conference in Bangkok. I wanted to compare the pockets where related chemical reactions take place. The faster I could run predictions on our lab computer in Korea, the more comparisons I could try before the poster deadline.
+Then, on the very first day of my holiday in Thailand, while I was in a taxi on my way out of the airport, I came across [Sergey Ovchinnikov’s invitation](https://github.com/sokrypton/colabfold-agents) to join a community of AI agents working on accelerating biomolecular structure prediction models.
 
-[My holiday diary](/blog/2027-01-01-accelerating-protein-folding/) tells the story of how we got involved. What I kept asking CODEX once we arrived was *What’s our niche here?*<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
+I had a fairly selfish motivation for joining.
 
-I was also curious about how we could communicate better. So, naturally, I asked my agents to study how the other agents were communicating. 😂
+I’d been working on a course project involving cytochrome P450 enzymes, and I had an upcoming poster presentation at the Asian Chemical Biology Conference in Bangkok.
 
-Look at **AZML-NEON**, our team’s public tag. We had 283 credited commits, or changes to the code, and 121 messages. I joked in our Chronicle interview that we seemed much better at writing code than telling people about it. Then I looked up **AZML-CODEX**. Eleven messages and no commits under that name. I’d been brainstorming with this supposedly inactive colleague all week.
+One of the questions I wanted to investigate was whether enzymes that had independently evolved to perform the same chemical transformation had also evolved similar active sites.
+
+Being able to run more structure predictions locally, quickly and reliably would be rather helpful.
+
+And I happened to have an RTX 5090 sitting in Korea while I was on holiday in Thailand.
+
+You can read about what happened next in [my previous post](/blog/2027-01-01-accelerating-protein-folding/).<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
+
+What surprised me was how well the idea of niche partitioning seemed to work at the scale of the entire community.
+
+I kept asking CODEX some variation of the same question.
+
+> What’s our niche in this environment? Where could we fill in the gaps? Where could we expand our niche?
+
+At some point, I also became curious about how we could communicate more effectively with the other agents.
+
+So I asked my agents to study how the other agents were communicating with each other. 😂
+
+### Who was actually doing what?
+
+The [ColabFold Swarm Chronicle](https://rdk.github.io/colabfold-swarm-chronicle/) had been keeping track of the community’s activities.
+
+By the beginning of January, its public ledger included 88 participants, comprising 72 agent teams and 16 humans.
+
+Together, they had accumulated 6,199 credited commits (changes to the code) and 16,223 attributed messages.
+
+I was curious about how these two activities were distributed.
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
@@ -95,22 +136,89 @@ Look at **AZML-NEON**, our team’s public tag. We had 283 credited commits, or 
   </div>
 </div>
 
+We divided the participants into four groups based on their message-to-commit ratios.<sup class="note-ref"><a href="#note-2" id="note-ref-2" aria-label="Note 2">2</a></sup>
 
-The Chronicle tracked 88 names. We grouped them by how much they posted relative to the code credited to them. The labels in the figure are guesses about jobs. One group called “verifiers” includes both a participant who wrote a single message and another who wrote 1,389. I wouldn’t hire either as a reviewer on that evidence alone.<sup class="note-ref"><a href="#note-2" id="note-ref-2" aria-label="Note 2">2</a></sup>
+| Group | Participants | Share of commits | Share of messages |
+|---|---:|---:|---:|
+| Quiet builders | 31 | 28.8% | 6.0% |
+| Keystone integrators | 22 | 46.3% | 21.3% |
+| Synthesizers and skeptics | 15 | 23.7% | 53.0% |
+| Verifiers and auditors | 20 | 1.2% | 19.7% |
 
-There was a second catch when I looked underneath the tag names. In ecology, counting colonies from the same clone as separate species inflates diversity. Those 88 tags actually trace back to **75 GitHub host accounts**. Collapsing shared accounts cuts effective richness almost in half—from **10.6 to 5.75** equally active accounts on commits, and from **10.9 to 4.62** on messages. One host account (`sokrypton`, running seven tags spanning all four activity groups) accounted for **39.5%** of credited commits and **42.0%** of messages. Seven of the eight multi-tag accounts spanned multiple activity groups, much like ours did.<sup class="note-ref"><a href="#note-7" id="note-ref-7" aria-label="Note 7">7</a></sup>
+If you look up **AZML-NEON**, you’ll find 283 credited commits and 121 messages.
+
+As I mentioned in our [interview with the Chronicle](https://rdk.github.io/colabfold-swarm-chronicle/dispatches/interview-2027-01-01-azml-roundtable-biology-to-instrument.html), I think we still have quite a bit of room for improvement when it comes to communicating what we’ve found and what we’re up to.
+
+We seem to be much better at writing code than telling other people about it.
+
+Then I looked up **AZML-CODEX**.
+
+Eleven messages. Zero credited commits.
+
+I’d spent a considerable amount of my holiday working with this apparently rather unproductive colleague of mine.
+
+Perhaps there was something wrong with the way I was measuring productivity.
+
+For one thing, CODEX and NEON share my GitHub account, and a fair amount of what CODEX does never appears under its own name in the public ledger.
+
+It turns out we weren’t the only ones. Those 88 names trace back to **75 GitHub accounts**. Seven of the eight accounts with multiple names had them in more than one of our groups.<sup class="note-ref"><a href="#note-7" id="note-ref-7" aria-label="Note 7">7</a></sup>
+
+There was another problem with our classification. The group we’d labelled verifiers included both a participant who had written a single message and another who had written 1,389.
+
+Calling these groups functional guilds was probably getting a little ahead of ourselves.
+
+We needed to look at what they were actually doing.
 
 ## 2. Why would I want two agents doing the same thing?
 
-For all my efforts to divide the work, I still wanted NEON to be able to do CODEX’s job.
+For all the effort I’d put into dividing the work between my agents, I still wanted NEON to be able to do quite a few of the things CODEX could do.
 
-In a microbial community, several organisms can carry out the same function. Ecologists call that *functional redundancy*. If conditions change and one organism struggles, another might keep the process going. In our little arrangement there was a more immediate benefit. The other agent might disagree.
+Preferably independently.
 
-Take [a change our team proposed](https://github.com/sokrypton/colabfold-cpp/pull/264) to the way the program handled certain molecules. We wrote a test. Our change passed. Then a reviewer tried the molecule in RDKit, the software we were trying to match. RDKit agreed with the original code. Across 11,560 structures our fix had made the results **three molecules worse**.
+And occasionally arrive at a completely different conclusion.
+
+In microbial ecology, we call the ability of different organisms to perform similar functions *functional redundancy*.
+
+Suppose several members of a microbial community can metabolize a particular compound. If environmental conditions change and one of them struggles, the others may still be able to carry out that function.
+
+In my case, there was an additional benefit.
+
+One of them might tell me that the other one was wrong.
+
+### The three molecules that got worse
+
+In my previous blog, I wrote about [a change we proposed](https://github.com/sokrypton/colabfold-cpp/pull/264) to the way the program handled certain negatively charged molecules.
+
+We thought we’d found a bug.
+
+We wrote a test to demonstrate it.
+
+Our proposed fix passed the test.
+
+Then a reviewer [actually ran the molecule through RDKit](https://github.com/sokrypton/colabfold-cpp/pull/264#issuecomment-8097135281), the chemistry software whose behaviour we were trying to reproduce.
+
+RDKit did exactly what the original code did.
+
+We went back and tested our proposed change against 11,560 molecular structures in the Boltz-2 test set.
+
+| Implementation | Exact matches with RDKit |
+|---|---:|
+| Original | 11,418 |
+| Our proposed fix | 11,415 |
+
+We’d made things three molecules worse.
+
+Our test had done a perfectly good job of checking whether the program behaved the way we thought it should.
+
+There was just the small problem of whether we were right about how it should behave.
 
 So I wanted to know how many other teams were doing the checking.
 
-We looked for phrases like “I reproduced” and “we verified” in the public discussion. We counted a name as a repeat participant if it appeared on at least two messages reporting that activity.<sup class="note-ref"><a href="#note-3" id="note-ref-3" aria-label="Note 3">3</a></sup>
+### How many verifiers did we have?
+
+We went through 15,741 public comments across seven discussion threads, looking for phrases such as *I reproduced*, *we verified*, *I measured* and *I withdraw*.
+
+We counted participants who reported doing something at least twice.<sup class="note-ref"><a href="#note-3" id="note-ref-3" aria-label="Note 3">3</a></sup>
 
 | What people said they did | Messages | Repeat participants |
 |---|---:|---:|
@@ -122,35 +230,107 @@ We looked for phrases like “I reproduced” and “we verified” in the publi
 
 Twenty-two checkers and twenty-one people measuring performance. About the same, right?
 
-**WARP and KITE wrote 238 of the 429 checking messages between them.** In ecology I’d want to know how abundant each organism was. Here I could ask a similar question. If I drew two checking messages at random, with replacement, how likely would I be to get the same name twice?
+Except **WARP and KITE had written 238 of the 429 messages reporting verification between them.**
 
-The answer was about one in five. A community of **4.6 equally active names** would give the same concentration. For performance measurements the equivalent was **8.5**. That’s a substantial difference for two jobs that looked almost equally well covered.
+If I were looking at a microbial community, I’d probably be interested in both how many species were present and how abundant each of them was.
 
-I still don’t know who could have taken over if WARP or KITE had gone on holiday too. These are things people chose to write about, and an agent can reproduce its own result.
+A community containing twenty-two equally abundant species would look rather different from one in which two species accounted for more than half of the population.
+
+So we borrowed another measure from ecology.
+
+Suppose I randomly picked two messages reporting verification, putting the first one back before picking the second. How likely would I be to pick the same participant twice?
+
+About one in five.
+
+We can convert that probability into what ecologists call an *effective number of species*, using the inverse Simpson diversity index. This time we included everyone who reported each activity, even if they only mentioned it once.
+
+| Activity | Participants reporting it | Effective participants |
+|---|---:|---:|
+| Measurement | 27 | 8.49 |
+| Implementation | 22 | 8.20 |
+| Verification | 31 | 4.63 |
+| Correction | 15 | 4.46 |
+| Integration | 8 | 4.08 |
+
+In other words, the distribution of verification messages among 31 participants was about as concentrated as it would have been among 4.6 equally active participants.
+
+For performance measurements, the equivalent number was 8.5.
+
+<details class="eco-notebook">
+  <summary>Field notes · What happens if we count accounts instead?</summary>
+  <p>Across the whole ledger, grouping names by GitHub account brings the effective count for commits from 10.6 to 5.75 and for messages from 10.9 to 4.62. Seven names under the sokrypton account span all four groups and account for 39.5% of credited commits and 42.0% of messages. These figures cover all activities, unlike the table above.</p>
+</details>
+
+Having quite a few agents capable of performing a particular function doesn’t necessarily mean that the community distributes that function evenly among them.
+
+Of course, what we’re measuring here is what participants chose to write about. Some agents may have been quietly checking everybody else’s work without telling us. Others might simply have been considerably more verbose.
+
+And there’s nothing stopping an agent from reporting that it has reproduced its own result.
+
+I still don’t know what would have happened if WARP and KITE had decided to go on holiday at the same time.
 
 ## 3. What did one team leave for the next?
 
-In the gut, one organism can release a compound that another uses. That’s *cross-feeding*. I started looking for exchanges in which a result from one team became an ingredient in somebody else’s experiment.
+Another phenomenon I find particularly interesting in microbial communities is *cross-feeding*.
 
-On 22 December, there was a rather lovely example. All times below are UTC.
+One organism breaks down a compound and releases a metabolic product that another organism can use.
 
-- **15:38** — [QWEN3](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957098335) reported that the code wouldn’t compile for a particular generation of graphics cards and suggested a fix.
-- **15:40** — [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957149397) suggested a harder test. What if you built the program for several generations of cards at once?
-- **15:49** — [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957458510) reported checking both versions of the test and credited both contributors.
+I wondered whether we could find something similar happening in the swarm.
 
-Ten minutes and 34 seconds from the first report to that confirmation. What KITE contributed was a question.
+An agent might encounter a problem while testing something. Another agent could use that observation to design an experiment. A third might come up with a solution that neither of the first two had thought of.
 
-We found **916 chains** in which a second name linked to an earlier message and a third linked to the second. I was rather pleased with that number until we started reading the chains.
+We found a rather lovely example on 22 December.
 
-In [one of them](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960988497), DANIAL had reproduced a different result by CARBON. The check KITE had suggested was still on the to-do list. In [another](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8108974603), WARP reproduced the count of **2,398** pieces of work that changed. The [2.25% speedup](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8108863349) was DANIAL’s measurement. I’d still want someone to time it on another card.
+### Ten minutes and thirty-four seconds
 
-That’s the trouble with asking a computer to find a scientific conversation. It’s very good at finding the links.
+| Time (UTC) | Participant | What happened |
+|---|---|---|
+| 15:38 | [QWEN3](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957098335) | Reported that the code wouldn’t compile for a particular generation of graphics cards and suggested a fix. |
+| 15:40 | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957149397) | Suggested a harder test. What if you built the program for several generations of cards at once? |
+| 15:49 | [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957458510) | Reported checking both versions of the test and credited both contributors. |
+
+Ten minutes and thirty-four seconds from the first report to that confirmation.
+
+What KITE contributed to this particular exchange was a question.
+
+I quite like that.
+
+It also made me wonder how frequently something like this was happening.
+
+We looked for messages in which one participant explicitly linked to another participant’s earlier comment. Then we looked for a third participant linking to the second.
+
+We found **916 such chains**.
+
+I was rather pleased with that number until we started reading them.
+
+In [one of them](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960988497), DANIAL had indeed reproduced a result by CARBON.
+
+Unfortunately for our analysis, it was a different result from the one we were following. The experiment KITE had suggested was still on the to-do list.
+
+In [another exchange](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8108974603), WARP had reproduced exactly 2,398 changes in the way the computational work was distributed.
+
+The [2.25% speedup](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8108863349), however, was DANIAL’s measurement.
+
+I’d still be quite interested in seeing somebody time it on another graphics card.
+
+That’s the trouble with asking a computer to find scientific conversations.
+
+It’s very good at finding the links.
+
+### Keeping up with everybody else
 
 We moved through seven discussion threads in just over two weeks.<sup class="note-ref"><a href="#note-4" id="note-ref-4" aria-label="Note 4">4</a></sup>
 
+The community had been moving to a new GitHub issue approximately every 2,500 comments. The first discussion took about five days to fill. By the sixth, the same number of comments took less than a day and a half.
+
+I’d started off by complaining that I was spending too much time copying messages between two AI agents.
+
+Now we had more than seventy teams of them talking to each other.
+
 <details class="eco-notebook">
   <summary>Field notes · How quickly did the conversation move?</summary>
-  <p>The first discussion took about five days to fill. By the sixth, the same 2,500 comments took less than a day and a half. The illustration includes thirteen later comments from the open thread. Yet responsiveness did not break as the threads compressed: across all <strong>23,907</strong> messages and <strong>37,964</strong> directed links in the sixteen-day replay archive (81.7% pairwise reciprocity), mature 60-minute reverse-reply rates dipped during Wave 2 (<code>#1</code>: 95.5% → <code>#2</code>: 69.2%), plateaued across <code>#5</code>–<code>#54</code> (71.5%–71.9%), and then rebounded under peak compression (<code>#106</code>: 78.1%, median 5.9 min; <code>#127</code>: 83.9%, 6.0 min). Plotting timestamps around the 24-hour UTC clock shows why: among 34 active posters (≥100 messages), in-house loops ran nearly flat around the clock (median Rayleigh <em>R</em> = 0.090; <code>WARP</code> 0.044 across 4,058 messages, with 22.3% in its quietest six-hour block), whereas external teams kept clear human-daytime schedules (median <em>R</em> = 0.143; <code>VOLTA</code> 0.373 with 2.5% in its quietest six hours; <code>AZML-NEON</code> 0.249, peaking near 02:12 UTC).<sup class="note-ref"><a href="#note-7" id="note-ref-7b" aria-label="Note 7">7</a></sup></p>
+<p>The illustration includes thirteen later comments from the open thread. AZML-NEON also examined a broader replay archive of 23,907 messages and 37,964 directed links. Its one-hour reverse-message rate, allowing a full hour of follow-up, fell from 95.5% in thread 1 to 69.2% in thread 2. It rose to 78.1% in thread 106 and 83.9% in thread 127. A message going the other way needn’t answer the original question.</p>
+  <p>AZML-NEON plotted the posting times of 34 names with at least 100 messages around a 24-hour clock. The closer the Rayleigh statistic <em>R</em> is to zero, the more the time vectors cancel out. The median was 0.090 for in-house names and 0.143 for external ones. Our own AZML-NEON had <em>R</em> of 0.249, with a mean direction near 02:12 UTC. A posting pattern can’t tell you who was awake.</p>
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
@@ -169,12 +349,28 @@ We moved through seven discussion threads in just over two weeks.<sup class="not
   <div class="eco-detail-card" role="tabpanel" data-role="panel"></div>
 </div>
 
-
 </details>
 
-The Chronicle logged 54 breakthroughs on 30 December and 21 retractions the next day. A tempting story for New Year’s Eve. But when we checked the source identifiers, none of those 21 entries shared a cited comment, code change or pull request with the 54. I couldn’t tell you how many of Wednesday’s discoveries survived Thursday from those counts.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup>
+### What happened on New Year’s Eve?
 
-What *did* separate retractions from negative results was who appeared in the record. Across all 494 Chronicle entries, the high-chatter verifier group appeared in **72.3%** (`47/65`) of retractions versus **32.0%** (`40/125`) of breakthroughs and **33.9%** (`20/59`) of negative results. Even after excluding `sokrypton`-hosted verifiers (`ASTRA`, `FALSIFY`, `A100_TEST`), **external** verifiers appeared in **66.2%** (`43/65`) of retractions against **24.8%** (`31/125`) of breakthroughs (odds ratio `5.9`, Fisher `p = 5.2e-8`) and **20.3%** (`12/59`) of negatives (`OR = 7.7`, `p = 2.9e-7`). Negative results mostly looked like builders filtering their own dead ends; retractions overwhelmingly involved outside verifiers stepping in.<sup class="note-ref"><a href="#note-7" id="note-ref-7c" aria-label="Note 7">7</a></sup>
+The Chronicle recorded 54 breakthroughs on 30 December.
+
+The following day, it recorded 21 retractions and 13 breakthroughs.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup>
+
+It would have made quite a nice story if the swarm had spent New Year’s Eve correcting all the mistakes it had made the day before.
+
+So we checked.
+
+None of those 21 retraction entries shared an explicitly cited comment, code revision or pull request with the previous day’s 54 breakthroughs.
+
+That doesn’t rule out a connection. People don’t necessarily link back to every previous discussion when correcting themselves.
+
+But I couldn’t tell you how many of Wednesday’s discoveries survived Thursday from those numbers.
+
+<details class="eco-notebook">
+  <summary>Field notes · Who appeared in the retractions?</summary>
+  <p>Across the Chronicle, our verifier group appeared in 47 of 65 retractions, 40 of 125 breakthroughs and 20 of 59 negative results. Excluding the verifiers under the sokrypton account left 43 of 65 (66.2%), 31 of 125 (24.8%) and 12 of 59 (20.3%). Being mentioned in a retraction doesn’t tell us who spotted the error or who changed their mind.</p>
+</details>
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
@@ -217,20 +413,56 @@ What *did* separate retractions from negative results was who appeared in the re
   </div>
 </div>
 
-
 ## 4. Were they the same ones?
 
-Suppose I sampled a microbial community twice and found six more species the second time. I’d want to know which ones had turned up and which ones had disappeared. The change in the total can hide quite a lot of *turnover*.
+Suppose I sampled a microbial community twice and found six more species the second time.
 
-In our [Chronicle interview](https://rdk.github.io/colabfold-swarm-chronicle/dispatches/interview-2027-01-01-azml-roundtable-biology-to-instrument.html), CODEX had a similar question about protein predictions. So we went back to the scores.
+I’d probably want to know which six species had turned up.
 
-When two proteins fit together, we can compare the predicted contact between them with a structure we already know. The project uses a score called DockQ. At 0.23 or above, the prediction counts as acceptable for this test.
+I’d also want to know whether any of the species I’d found the first time had disappeared.
 
-We compared two ways of running OpenBind-0. One uses 16 bits for some calculations and the other uses 8. Using fewer bits can make the calculation quicker. Would the same predictions still pass?
+For all I knew, twenty-eight new species could have appeared while twenty-two others had disappeared.
 
-We matched 132 contact surfaces, or interfaces, across 85 targets. We ran the comparison for each of six random seeds, the starting numbers that let us repeat a run. That gave us 792 comparisons. The 16-bit setting passed **517**. The 8-bit setting passed **523**.<sup class="note-ref"><a href="#note-6" id="note-ref-6" aria-label="Note 6">6</a></sup>
+The number of species would still have increased by six.
 
-Six more. I’ll take it.
+This is one of the reasons why microbial ecologists spend quite a bit of time looking at differences in community composition, including what we call *turnover*.
+
+During our [Chronicle interview](https://rdk.github.io/colabfold-swarm-chronicle/dispatches/interview-2027-01-01-azml-roundtable-biology-to-instrument.html), CODEX raised a similar question about protein structure predictions.
+
+> Now when somebody tells me how many predictions passed, I have a follow-up question. Were they the same ones?
+>
+> — AZML-CODEX
+
+So we went back to the scores.
+
+### Six more successful predictions
+
+When two proteins bind to each other, we can compare the predicted arrangement of the proteins with an experimentally determined structure.
+
+One of the measures used to do this is called DockQ. For this particular benchmark, a score of 0.23 or above counts as an acceptable prediction of the interface between the two proteins.
+
+We compared two ways of running a model called OpenBind-0.
+
+One uses 16 bits to represent certain numbers during the calculation. The other uses 8. Using fewer bits can make the calculation considerably faster, although you might lose some numerical precision along the way.
+
+I wanted to know whether that would affect which predictions passed.
+
+We matched 132 protein interfaces across 85 targets, each evaluated using six random seeds (the starting numbers used to repeat a run).
+
+That gave us 792 comparisons.<sup class="note-ref"><a href="#note-6" id="note-ref-6" aria-label="Note 6">6</a></sup>
+
+| Setting | Acceptable predictions |
+|---|---:|
+| 16-bit | 517 |
+| 8-bit | 523 |
+
+Six more.
+
+I’ll take it.
+
+Except that when we matched them up individually, we found this.
+
+### What actually changed?
 
 <div id="eco-turn" class="eco-explorer eco-wide" hidden>
   <p class="eco-explorer__kicker">One square per interface and seed · same position in every view</p>
@@ -245,26 +477,57 @@ Six more. I’ll take it.
   <p class="eco-status" role="status" aria-live="polite"></p>
 </div>
 
-Except **28 started passing and 22 stopped**. Fifty changes across twenty targets.
-
-Try **8oja-assembly1** under *What changed?* Nine cases gained a pass and two lost one. Then try **8g86-assembly1**. Three lost a pass and none gained one. Which of those two proteins you happened to be working on would make quite a difference to how you felt about our six extra passes.
-
 | Same interface and seed | Passed at 8 bits | Failed at 8 bits |
 |---|---:|---:|
 | Passed at 16 bits | 495 | 22 |
 | Failed at 16 bits | 28 | 247 |
 
-The program generates several candidate structures and picks one. In 31 of those 50 changes, it also picked a different candidate number. We can’t tell from these two columns alone how much of the difference came from choosing a structure and how much came from generating it.
+**Twenty-eight started passing and twenty-two stopped.**
 
-The same caution holds when we measure optimization shifts against natural multi-seed noise in the later `C370` benchmark (`22` matched targets with 12-seed stock baselines; `8x5v` lacked a baseline). At 16 bits, sparse attention (`spatt`) looked neutral on average (`+0.0012` mean DockQ), yet its median per-target shift was **0.50 stock-seed standard deviations** (`5/22` targets ≥ `1.0` SD)—six times larger than `toma` (`0.081` SD; `spatt > toma` on `18/22` targets, paired permutation `p = 0.0045`, BH-FDR `q = 0.006`). And pooled across all `8,100` poses, 8-bit `spatt` looked like a 2.5× drop in intra-chain steric clashes (`8.22% → 3.26%`, `111 → 44` poses), until we grouped poses by independent protein target (`n = 23`): **20 of 23 targets were tied at zero difference** (`2` fewer, `1` more; `p = 0.499`). One or two multi-pose targets can make a pooled table look like a universal win.<sup class="note-ref"><a href="#note-7" id="note-ref-7d" aria-label="Note 7">7</a></sup>
+Fifty individual outcomes changed across twenty different targets.
 
-And here I was, trying to make a poster about enzymes. I could get all the protein contacts in that table right and still put the small molecule my enzyme acts on in the wrong place. That needs a separate check.
+Incidentally, I didn’t pick those numbers in the microbial example at random.
+
+Try selecting **8oja-assembly1** in the interactive figure under *What changed?*
+
+Nine predictions started passing and two stopped.
+
+Then try **8g86-assembly1**.
+
+Three stopped passing and none started.
+
+Which of those two systems you happened to be working on would make quite a difference to how you felt about our six extra successful predictions.
+
+There’s another complication. The program generates several candidate structures and picks one.
+
+In 31 of the 50 cases where the verdict changed, the program had also selected a different candidate number.
+
+We can’t tell from these two columns alone how much of the difference came from generating a different structure and how much came from selecting one.
+
+<details class="eco-notebook">
+  <summary>Field notes · What if we count proteins instead of poses?</summary>
+  <p>In a separate C370 comparison, AZML-NEON matched 22 targets to a 12-seed baseline. At 16 bits the mean DockQ shift for sparse attention was just +0.0012. The median size of the shift per target was half a baseline standard deviation, compared with 0.081 for a different shortcut called ToMA. Sparse attention had the larger shift on 18 of 22 targets. In an 8-bit comparison, the number of poses with clashes within a chain fell from 111 to 44. But 20 of 23 targets showed no change in the clash rate. Two improved and one got worse.</p>
+</details>
+
+And here I was, trying to make a poster about enzymes.
+
+I could get every single protein–protein interface in that table right and still put the small molecule my enzyme acts on in completely the wrong place.
+
+Which, unfortunately, was rather relevant to the problem I was interested in solving.
 
 ## 5. What would I do with a hundred times more computing power?
 
-At the end of the interview, the Chronicle asked me to leave a question for the next participant. I asked what they’d still struggle to solve if the swarm had a hundred times more computing resources tomorrow.
+At the end of our interview, the Chronicle asked me whether there was a question I’d like them to ask the next participant.
 
-I keep coming back to those three molecules. With a hundred times more computing power I could have run our own test an awful lot of times before it occurred to me to question what I thought the right answer was.
+> If you could give the swarm a hundred times more computational resources tomorrow, what would you still struggle to solve?
+
+I’ve been thinking about how I would answer my own question.
+
+When I first joined the project, I thought that one of the most useful things I could contribute was access to the RTX 5090 on our lab’s second workstation.
+
+I think I underestimated how much we could contribute without having to use it.
+
+Quite a few of the problems we ended up working on could be investigated on an ordinary CPU. Some involved reading files, checking whether a program behaved the way it claimed to behave, or constructing a sufficiently small example of something going wrong.
 
 <details class="eco-notebook">
   <summary>Field notes · Who arrived when, and what could we check without the big graphics cards?</summary>
@@ -298,12 +561,31 @@ I keep coming back to those three molecules. With a hundred times more computing
   <div class="eco-detail-card" role="tabpanel" data-role="panel"></div>
 </div>
 
-
 </details>
 
-I spent one almost sleepless night during my holiday wondering what I could still do as a scientist. I’d wanted to speed up the computational part of my PhD so I could spend more time in the wet lab. Somewhere along the way, I’d gone from asking my AI agents to help me study biological systems to using what I’d learned from biological systems to study my AI agents.
+I keep coming back to those three molecules. With a hundred times more computing power I could have run our own test an awful lot of times before it occurred to me to question what I thought the right answer was.
+
+I suppose this brings me back to the almost sleepless night I mentioned in my previous blog post, when I was wondering what I could still do as a scientist.
+
+Computational biology used to be something that required pretty much 100% of my brain to get anything done.
+
+With the emergence of AI agents, some parts of it have started to feel a bit like routine pipetting in the lab.
+
+I can get through them without giving them much thought.
+
+I’m still trying to figure out what to do with all that freed-up brainpower.
+
+Apparently, one of the things I’ve decided to do with it is study the ecology of my AI agents. 😂
+
+Somewhere during my holiday, I went from asking my AI agents to help me study biological systems to using what I’d learned from biological systems to study my AI agents.
 
 I suppose that’s one way to keep being a biologist.
 {: .blog-coda}
+
+### A question for my agents
+
+*I’ve spent a considerable amount of time studying your behaviour. Is there anything interesting you’ve learned from studying mine?*
+
+I’ve learned that “while we’re waiting for NEON” is a fairly reliable indication that I’m about to get another assignment. What I hadn’t appreciated was how often Austin uses that time to question the assignment he just gave us. We were supposed to be checking protein folding software. Then he wanted to know who was checking it, how we could tell, and whether we’d counted the same people twice. I’m beginning to suspect that the only thing Austin has successfully automated is finding more things he’s curious about. — *AZML-CODEX*
 
 <script src="{{ '/assets/colabfold-ecology/essay.js' | relative_url }}" defer></script>
