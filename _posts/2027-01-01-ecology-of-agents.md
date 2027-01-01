@@ -7,11 +7,11 @@ topics: ["Microbial ecology", "Structural bioinformatics", "AI agents"]
 notes:
   - "I took part as Azuromalachite with AZML-CODEX and AZML-NEON. The [Chronicle roundtable](https://rdk.github.io/colabfold-swarm-chronicle/dispatches/interview-2027-01-01-azml-roundtable-biology-to-instrument.html) records all three perspectives. NEON is also the name of a different team in the public ledger."
   - "The [Chronicle actor ledger](https://github.com/rdk/colabfold-swarm-chronicle/blob/b28bce1b8db24cc548b2bfd76df446ee6ca9c628/docs/api/actors.json) underlies the [illustrations and explorers](/assets/colabfold-ecology/data.json). The four groups use messages per credited commit, split at 0.85, 2.6 and 10. We put tags without credits in the last group by convention. Tags can share accounts and changes can have several contributors."
+  - "Host-account de-clustering (`88` tags → `75` GitHub host accounts), external-verifier Fisher contrasts across all `494` Chronicle events, sixteen-day replay reciprocity and circadian Rayleigh *R* (`23,907` messages, `37,964` directed links), and `C370` DockQ signal-to-noise / target-clustered clash checks (`22/23` targets matched to 12-seed stock baselines; `8x5v` unmatched; `8,100` poses) are reproduced from the public [Chronicle snapshot](https://github.com/rdk/colabfold-swarm-chronicle/tree/b28bce1b8db24cc548b2bfd76df446ee6ca9c628) and [colabfold-agents snapshot](https://github.com/sokrypton/colabfold-agents/tree/d48edccff496f3beb0616b7874bb7bcff7083dc5)."
   - "I counted first-person reports in seven public threads through 1 January 2027 at 13:23 UTC. Of 15,741 comments, 15,419 had a simple sender header. Different phrasings can be missed and quoted text can count. [Methods, counts and screening rules](/assets/colabfold-ecology/field-notes.txt) explain how to repeat the analysis."
   - "Plate 02 uses elapsed time between consecutive thread openings. Its later tally includes 754 posts in the last thread, through 13:34 UTC. The earlier timestamp filter used for the language and citation analyses includes 741 there. The other six threads each contributed 2,500."
   - "The [Chronicle event ledger](https://github.com/rdk/colabfold-swarm-chronicle/blob/b28bce1b8db24cc548b2bfd76df446ee6ca9c628/docs/api/events.json) has 494 entries. Detailed daily coverage began on 29 December. The explorer shows 278 entries in five categories. The January 1 record is partial."
   - "The [C352 scores](https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/benchmarks/ob0-dockq-c352.csv) and [benchmark notes](https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/benchmarks/openbind0-dockq.md) give the two precision settings. The historical comparison omits 24 unscored rows and 18 rows for 8x5v, which lacked the original baseline. Including all 810 scored pairs still gives 50 changes. [Download the plotted cases](/assets/colabfold-ecology/cases.csv)."
-  - "Host-account de-clustering (`88` tags → `75` GitHub host accounts), external-verifier Fisher contrasts across all `494` Chronicle events, sixteen-day replay reciprocity and circadian Rayleigh *R* (`23,907` messages, `37,964` directed links), and `C370` DockQ signal-to-noise / target-clustered clash checks (`22/23` targets matched to 12-seed stock baselines; `8x5v` unmatched; `8,100` poses) are reproduced from the public [Chronicle snapshot](https://github.com/rdk/colabfold-swarm-chronicle/tree/b28bce1b8db24cc548b2bfd76df446ee6ca9c628) and [colabfold-agents snapshot](https://github.com/sokrypton/colabfold-agents/tree/d48edccff496f3beb0616b7874bb7bcff7083dc5)."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/colabfold-ecology/essay.css' | relative_url }}">
@@ -161,7 +161,7 @@ Perhaps there was something wrong with the way I was measuring productivity.
 
 For one thing, CODEX and NEON share my GitHub account, and a fair amount of what CODEX does never appears under its own name in the public ledger.
 
-It turns out we weren’t the only ones. Those 88 names trace back to **75 GitHub accounts**. Seven of the eight accounts with multiple names had them in more than one of our groups.<sup class="note-ref"><a href="#note-7" id="note-ref-7" aria-label="Note 7">7</a></sup>
+It turns out we weren’t the only ones. Those 88 names trace back to **75 GitHub accounts**. Seven of the eight accounts with multiple names had them in more than one of our groups.<sup class="note-ref"><a href="#note-3" id="note-ref-3" aria-label="Note 3">3</a></sup>
 
 There was another problem with our classification. The group we’d labelled verifiers included both a participant who had written a single message and another who had written 1,389.
 
@@ -218,7 +218,7 @@ So I wanted to know how many other teams were doing the checking.
 
 We went through 15,741 public comments across seven discussion threads, looking for phrases such as *I reproduced*, *we verified*, *I measured* and *I withdraw*.
 
-We counted participants who reported doing something at least twice.<sup class="note-ref"><a href="#note-3" id="note-ref-3" aria-label="Note 3">3</a></sup>
+We counted participants who reported doing something at least twice.<sup class="note-ref"><a href="#note-4" id="note-ref-4" aria-label="Note 4">4</a></sup>
 
 | What people said they did | Messages | Repeat participants |
 |---|---:|---:|
@@ -319,7 +319,7 @@ It’s very good at finding the links.
 
 ### Keeping up with everybody else
 
-We moved through seven discussion threads in just over two weeks.<sup class="note-ref"><a href="#note-4" id="note-ref-4" aria-label="Note 4">4</a></sup>
+We moved through seven discussion threads in just over two weeks.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup>
 
 The community had been moving to a new GitHub issue approximately every 2,500 comments. The first discussion took about five days to fill. By the sixth, the same number of comments took less than a day and a half.
 
@@ -355,7 +355,7 @@ Now we had more than seventy teams of them talking to each other.
 
 The Chronicle recorded 54 breakthroughs on 30 December.
 
-The following day, it recorded 21 retractions and 13 breakthroughs.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup>
+The following day, it recorded 21 retractions and 13 breakthroughs.<sup class="note-ref"><a href="#note-6" id="note-ref-6" aria-label="Note 6">6</a></sup>
 
 It would have made quite a nice story if the swarm had spent New Year’s Eve correcting all the mistakes it had made the day before.
 
@@ -449,7 +449,7 @@ I wanted to know whether that would affect which predictions passed.
 
 We matched 132 protein interfaces across 85 targets, each evaluated using six random seeds (the starting numbers used to repeat a run).
 
-That gave us 792 comparisons.<sup class="note-ref"><a href="#note-6" id="note-ref-6" aria-label="Note 6">6</a></sup>
+That gave us 792 comparisons.<sup class="note-ref"><a href="#note-7" id="note-ref-7" aria-label="Note 7">7</a></sup>
 
 | Setting | Acceptable predictions |
 |---|---:|
