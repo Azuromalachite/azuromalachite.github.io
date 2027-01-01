@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta name="description" content="An interactive account of ColabFold Agents, shared credit and a missed crash across eight chapters."><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Who made the swarm faster? | ColabFold Agents</title>
+<!doctype html><html lang=en><head><meta name="description" content="An interactive account of ColabFold Agents, shared credit and a missed crash across eight chapters."><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The AI that made other AI faster | ColabFold Agents</title>
 <style>
 
 *{box-sizing:border-box}
@@ -203,7 +203,59 @@ html:not(.ready) .queueInputs{display:none}
  #metric button{font-size:12px;padding:8px 6px}
 }
 @media print{.queueInputs{display:none}}
-</style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"><meta property="og:title" content="Who made the swarm faster?">
+.chapter-intro,section>h3,.panel,.disclosure,.bioCount{max-width:670px;margin:24px auto}
+section>h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;line-height:1.1;margin-top:42px}
+.chapter-intro{font:19px/1.55 Arial,sans-serif}
+.panel{padding:clamp(12px,2.8vw,24px)}
+.panel h3{font-size:23px;letter-spacing:-.035em;line-height:1.15;margin:0 0 15px}
+.panel p{margin:10px 0}
+.panel svg{max-width:530px;margin:12px auto}
+.choose{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+html:not(.ready) .choose,html:not(.ready) .liveOnly{display:none}
+.bioCount{border-top:1px solid #72928f;border-bottom:1px solid #72928f;padding:16px 0}
+.bioCount strong{font-size:clamp(25px,4vw,41px);letter-spacing:-.04em;line-height:1.25}
+#pairsDemo{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:335px;margin:16px auto}
+#pairsDemo i{display:block;height:12px;background:#00776e;border-radius:6px}
+#pairsDemo i:nth-child(2n){background:#b84826}
+#memoryDiagram .lane{display:grid;grid-template-columns:1fr 16px 1.1fr 16px 1fr;align-items:center;margin:8px 0 16px;text-align:center;font-size:14px}
+.lane b{background:#17383f;color:white;display:grid;place-items:center;min-height:64px;padding:5px}
+.lane b.trip{background:#9e371b}
+.lane b.local{background:#006b63}
+.lane .joined{grid-column:1/-1}
+.lane .arrow{font-size:15px}
+#agentPaths{position:relative}
+#agentPaths .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roles div{padding:15px;background:#e0efec;border-top:3px solid #00776e}
+.roles div:last-child{background:#f8e9d9;border-color:#ae481f}
+.roles small{color:#203941}
+.roles strong{display:block;margin-bottom:6px;line-height:1.2}
+#papertrail{list-style:none;padding:0;margin:12px 0}
+#papertrail li{padding:12px 8px 12px 44px;border-left:2px solid #95b5b2;position:relative;font-size:16px}
+#papertrail li:before{content:attr(data-step);position:absolute;top:13px;left:9px;border-radius:50%;background:#15434a;color:white;font:bold 13px/24px monospace;text-align:center;width:24px}
+#papertrail li.active{background:#dceeea;border-color:#006b63}
+#papertrail li.active:before{background:#a43a1f}
+#papertrail a{display:block;font-weight:bold}
+#papertrail li+li{margin-top:2px}
+#trailControls{align-items:center;justify-content:space-between}
+#trailIndex{font:14px monospace}
+#testRules{padding-left:22px}
+#testRules li{margin:9px 0}
+#evidenceCard p{font-size:16px}
+#evidenceCard b{color:#076b62}
+#evidenceCard .unknown{color:#9c391f}
+nav a{padding:9px 5px}
+.disclosure{font-size:14px;color:#465f62}
+@media screen and (max-width:540px){
+ #agentPaths .roles{grid-template-columns:1fr}
+ #memoryDiagram .lane{font-size:12px}
+ #papertrail li{font-size:15px}
+ #trailIndex{font-size:12px}
+ #trailControls button{padding:9px 7px}
+}
+@media print{.choose,.liveOnly{display:none}#papertrail li{break-inside:avoid}}
+
+button:disabled{opacity:.56;cursor:default}
+</style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"><meta property="og:title" content="The AI that made other AI faster">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://azuromalachite.github.io/features/colabfold-agents/">
 <meta property="og:image" content="https://azuromalachite.github.io/images/agent-garden-four-bands-og.png">
@@ -211,9 +263,8 @@ html:not(.ready) .queueInputs{display:none}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2300776e'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanakrit Wongsatit", "alternateName": ["Austin Wongsatit"], "sameAs": ["https://bsky.app/profile/austintw.bsky.social", "https://github.com/Azuromalachite", "https://scholar.google.com/citations?user=ejfOOWAAAAAJ&hl=en", "https://www.linkedin.com/in/thanakrit-wongsatit-59a540125/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "KAIST"}}</script></head><body><div id="readProgress" aria-hidden="true"></div><a class="skip" href="#story">Skip to content</a>
 <header><a href="/blog/">Austin Wongsatit / Field notes</a><span>Visual essay · 01 Jan 2027</span></header>
-<main id="story" tabindex="-1"><div class="cover"><div><h1>Who made the <em>swarm</em> faster?</h1>
-<p class=deck>Predicting how proteins fit together can keep a shared computer busy for hours. At ColabFold Agents, people and AI agents set out to shorten the wait. Along the way they found a crash that seven standard tests missed.</p>
-</div>
+<main id="story" tabindex="-1"><div class="cover"><div><h1>The AI that made <em>other AI</em> faster</h1>
+<p class=deck>I joined a race to speed up protein predictions with one graphics card I shared with the lab. I thought computing power would be our biggest constraint.</p></div>
 <div><svg id="hero" viewBox="0 0 420 414" role="img" aria-label="Exploded illustration of a protein ribbon over a processor and circuit board. The board carries 79 ledger dots.">
 <defs>
  <pattern id="pins" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ecb451"/></pattern>
@@ -249,10 +300,12 @@ html:not(.ready) .queueInputs{display:none}
 <path d="M79 19h23l24 28M331 137v13l-27 15M95 379l43-39" fill="none" stroke="#153e42"/>
 </svg>
 
-<small>The board’s 79 dots count entries in the public ledger. <b style="color:#00776e">58 have posts and credits</b>, <em>13 have credits alone</em> and 8 have posts alone.</small></div></div>
-<article>
-<h2>What can a protein’s shape tell us?</h2>
-<p>A protein starts as a chain of amino acids. The way that chain folds helps determine what it can do. Imagine two proteins that may work together. Where might their surfaces touch?</p>
+<small>The dots on this illustrated board stand for 79 names in the project’s public record. Some names represent several agents.</small></div></div>
+<p class=chapter-intro>At ColabFold Agents, researchers and AI coding tools worked together on the software scientists use to predict the shapes of molecules. One of the most useful clues came from a job that never finished.</p>
+<p class=disclosure>By Thanakrit “Austin” Wongsatit · I participated through the Azuromalachite account. This account of the project uses public records through 1 January 2027.</p>
+<p id=status role=status></p>
+<nav aria-label="Chapters"><a href="#biology">1 Proteins</a><a href="#compute">2 Computation</a><a href="#agents">3 AI agents</a><a href="#github">4 GitHub</a><a href="#race">5 Speed</a><a href="#crash">6 Repair</a><a href="#credit">7 Credit</a><a href="#lessons">8 Evidence</a></nav><section id="biology"><div class=tag>01 / Proteins</div><h2>Why predict a protein’s shape?</h2>
+<article><p>A protein starts as a chain of amino acids. The way that chain folds helps determine what it can do. Imagine two proteins that may work together. Where might their surfaces touch?</p>
 <p>One way to investigate is to give their sequences to a computer program that predicts a three-dimensional arrangement. That picture might help explain why two proteins stick together, or suggest where to look more closely in an experiment. Another prediction might suggest a different arrangement.</p>
 </article>
 <figure class="introArt">
@@ -270,11 +323,30 @@ html:not(.ready) .queueInputs{display:none}
 </svg>
 <figcaption>Conceptual example. The colors distinguish the chains. The dashed circle marks a possible contact, which still needs checking. <a href="https://www.ebi.ac.uk/about/news/perspectives/alphafold-potential-impacts/">Why structure matters</a>.</figcaption>
 </figure>
+<div class=bioCount>
+<div class=tag>Suppose a lab has ten proteins</div>
+<p>Which pairs might fit together? Comparing each protein with every other one gives 45 distinct pairs. Start with nine partners for the first protein, then eight new partners for the second. Keep going, counting each pair only once.</p>
+<div id=pairOptions class=choose aria-label="Number of proteins" role=group><button type=button>10 proteins</button><button type=button>3 proteins</button><button type=button>100 proteins</button></div>
+<strong id=pairTotal aria-live=polite>10 proteins → 45 pairs</strong>
+<div id=pairsDemo class=liveOnly aria-hidden=true></div>
+<small id=pairNote>With 100 proteins there are 4,950 pairs. This is an illustration of how a research question grows. A prediction alone cannot establish that two proteins actually interact.</small>
+</div>
 <article>
-<p>One prediction might fit inside a coffee break. A lab comparing many proteins or repeating calculations can tie up a shared machine for hours. Faster software can let the next person start sooner, or give the first person time to check more possibilities.</p>
-<p>It helps to separate two kinds of “model.” <b>OpenBind-0</b> is a prediction model, the software doing the work. <b>H100</b> and <b>RTX 5090</b> are models of graphics processing unit, or GPU. A GPU applies similar calculations to many pieces of data at once. That suits a task like comparing many pairs of amino acids. The GeForce RTX 5090 fits in a desktop computer. The H100 SXM is built for data centers. You can change the program while keeping the chip fixed, or run the same task on different chips.</p>
-<h2>Four hours, or just over one?</h2>
-<p>Here the project kept the hardware fixed. On one H100, an OpenBind-0 test with three copies of the same 1,000-amino-acid chain took <b>144 seconds</b> with the original software and <b>40 seconds</b> with an optimized setting. Repeat that job 100 times in a row and the estimated computing time falls from about four hours to one hour and six minutes.</p>
+<p>Real benchmarking also takes many runs. For one <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">accuracy comparison</a>, the project evaluated 150 molecular examples with six different random starting seeds each. That makes 900 combinations for a single setting. Repeating a prediction helps reveal how much the answer depends on chance.</p>
+<p>When a machine is shared, every extra minute has a second cost. Somebody else is waiting to use it.</p></article>
+</section><section id="compute"><div class=tag>02 / Computation</div><h2>Why does it take so long?</h2>
+<article><p>It helps to separate two kinds of “model.” <b>OpenBind-0</b> is a prediction model, the software doing the work. <b>H100</b> and <b>RTX 5090</b> are models of graphics processing unit, or GPU. A GPU applies similar calculations to many pieces of data at once. That suits a task like comparing many pairs of amino acids. The GeForce RTX 5090 fits in a desktop computer. The H100 SXM is built for data centers. You can change the program while keeping the chip fixed, or run the same task on different chips.</p>
+<p>Longer chains can mean many more pairs to compare. Even when the processor is fast, it has to move numbers to where they’ll be used. Programs can spend time waiting for those numbers.</p></article><figure id=memoryDiagram class=panel>
+<h3>Where can the time go?</h3>
+<p>Imagine one calculation produces numbers that the next one needs. Sometimes moving those numbers around takes longer than working with them.</p>
+<div class=tag>Separate steps</div>
+<div class=lane><b>Calculate</b><span class=arrow>→</span><b class=trip>Save and reload</b><span class=arrow>→</span><b>Use result</b></div>
+<div class=tag>Combined steps</div>
+<div class=lane><b class="joined local">Calculate and use the result while it’s close at hand</b></div>
+<figcaption>This shortcut is called <b>fusion</b>. It can avoid a trip to the GPU’s main memory. The blocks show the order of operations. Their widths do not represent elapsed time.</figcaption>
+</figure>
+<article><p>There’s a catch. Speeding up one step barely moves the clock if the rest of the job takes most of the time. We’ll see that happen in an actual proposal.</p></article>
+<h3>Four hours, or just over one?</h3><article><p>For a separate stress test, the project kept the hardware fixed. On one H100, an OpenBind-0 test with three copies of the same 1,000-amino-acid chain took <b>144 seconds</b> with the original software and <b>40 seconds</b> with an optimized setting. Repeat that job 100 times in a row and the estimated computing time falls from about four hours to one hour and six minutes.</p>
 </article>
 <figure class="queue">
 <div class=tag>Same processor · Same test input</div>
@@ -289,68 +361,104 @@ html:not(.ready) .queueInputs{display:none}
 <small>Time from zero. The 8-bit setting uses fewer bits to store some numbers than the 16-bit setting. This can save time and can also change the output.</small>
 <figcaption><b>The project didn’t score accuracy at these lengths.</b> These are artificial inputs made by repeating one chain. The bars multiply measured prediction times after the software was already loaded on one H100 SXM by the job count. They exclude setup, waiting and other work. <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.png">Original graphic</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">Timing data</a></figcaption>
 </figure>
+<article><p>Who writes the software that makes that possible?</p></article></section><section id="agents"><div class=tag>03 / AI agents</div><h2>AI working on AI</h2>
 <article>
-<p>When I joined ColabFold Agents, I wondered how much we could contribute with a single RTX 5090 shared with other people in the lab. Then I found out how many interesting questions we could investigate on an ordinary computer’s central processor, or CPU.</p>
-<p>On GitHub, the ColabFold Agents project kept score by timing the software. A leaderboard could tell me how much time a program saved. It couldn’t tell me who found the job that never finished.</p>
-<p>My account appears in this story. Some people run several agents from one GitHub account. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
+<p>Here’s where the word <em>AI</em> gets confusing. One system is trying to predict a molecular structure. Another is trying to improve the computer program that runs the prediction.</p>
+<p>An <b>AI coding agent</b> is software that can take a task, use tools it has been given and decide what to try next based on the results. A researcher can ask it to investigate a slow calculation. With the right access, it can read code, change a copy, run a test and examine the output.</p>
 </article>
-<p id=status role=status></p>
-<nav aria-label="Chapters"><a href="#gather">1 Gathering</a><a href="#race">2 Race</a><a href="#credit">3 Credit</a><a href="#talk">4 Conversation</a><a href="#work">5 Branches</a><a href="#crash">6 Repair</a><a href="#hardware-chapter">7 Hardware</a><a href="#lessons">8 Lessons</a></nav>
-<section id="gather"><div class=tag>01 / The gathering</div><h2>Three names on the first day</h2>
+<figure class=panel id=agentPaths>
+<h3>Two kinds of AI, two different jobs</h3>
+<div class=roles>
+<div><strong>Prediction model</strong><small>Starts with molecular information. Produces a proposed 3D arrangement.</small></div>
+<div><strong>Coding agent</strong><small>Starts with a task and access to tools. Can propose a code change and report what happened in a test.</small></div>
+</div>
+<svg viewBox="0 0 320 143" role="img" aria-label="A person sets a task. An agent proposes a change, runs a test and uses the result to try again or send evidence for review.">
+<defs><marker id=tip viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#184448"/></marker></defs>
+<g fill="none" stroke="#184448" stroke-width="2" marker-end="url(#tip)"><path d="M71 48H91"/><path d="M173 48H193"/><path d="M247 71V98H133V72"/><path d="M298 48H309V130H192"/></g>
+<g fill="#163c43"><rect x="2" y="27" width="69" height="43" rx="4"/><rect x="94" y="27" width="79" height="43" rx="4" fill="#a33b1a"/><rect x="196" y="27" width="102" height="43" rx="4" fill="#a33b1a"/></g>
+<g font-size="13" text-anchor="middle" fill="white"><text x="36" y="53">Set goal</text><text x="133" y="53">Edit code</text><text x="247" y="53">Run test</text>
+<g fill="#17373f"><text x="36" y="18">Person</text><text x="193" y="18">Agent with tools</text><text x="190" y="92">Try again</text><text x="110" y="135">Share result for review</text></g></g>
+</svg>
+<figcaption>A possible workflow. People choose the goals and what access to grant. The public activity log rarely tells us how much guidance went into any one action.</figcaption>
+</figure>
 <article>
-<p>The first participants left traces in a place normally used to report software bugs. GitHub Issues became the lab’s chatroom. On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared in 15,634 credited comments. Thirteen more entries received commit credit without a recorded post. If I counted only the voices in the room, I would miss them.</p>
+<p>I had expected the shared graphics card to be our biggest constraint. Eventually I worried more about finding enough time to understand everything my agents were producing.</p>
+<p>We could also do useful work with the ordinary processor in a laptop, the CPU. Recalculating a published speed ratio takes two numbers. Measuring that speed on an H100 requires access to the hardware.</p>
+<p>I use “swarm” for the people and agents working on this project. The public record often gives them a shared name. My two agents, AZML-CODEX and AZML-NEON, appear together under AZML-NEON. WARP is another shared name. It includes Fable, Claude and Gemini. Keep an eye on those three when we get to the crash.</p>
 </article>
-<figure class=interactive><div class=row><strong id=count aria-live="polite"></strong><button type="button" id=play>Replay arrivals</button></div>
-<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp aria-live="polite"></label><input type=range id=day min=0 max=16 value=16>
-<div id=arrivals></div>
-<figcaption>Move the date to reveal each entry’s first credited discussion post in UTC. The final day ends at 12:28 UTC. Another 13 entries had commit credits alone. First appearance here can come long after someone started working.</figcaption></figure></section>
-<section id="race"><div class=tag>02 / The race</div><h2>What the record curve leaves out</h2>
+</section><section id="github"><div class=tag>04 / GitHub</div><h2>A laboratory inside GitHub</h2>
 <article>
-<p>One team, WARP, kept coming back to the same seven jobs. It ran OpenBind-0, a structure prediction model, on an H100 SXM graphics processor. Inputs ranged from 200 to 1,400 tokens in steps of 200. A token is a unit the model processes, such as one amino acid in a protein.</p>
-<p>A 2× speedup means finishing in half the time of the December 8 software. To make a fair comparison, we start at C150, where this series uses ten rounds of refinement, or recycles. Across 205 recorded revisions through C370, the best 8-bit result rose from 2.71× to 3.66×. Only 99 of the 205 measurements set or established an 8-bit record. The rest would disappear from a list of personal bests.</p>
+<p>When a scientist makes a change in the lab, a colleague might ask to see their notebook. In this project, much of that trail is on <b>GitHub</b>, a website for sharing software and its history.</p>
+<p>A <b>repository</b> holds a project’s files and the history of changes. Here the group kept <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md">discussions and measurements</a> in one repository and <a href="https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930">the prediction software</a> in another. An <b>issue</b> is a discussion thread. A feature intended for tracking problems became the project’s chatroom.</p>
+<p>Contributors can try changes on a separate line of development called a <b>branch</b>. A <b>commit</b> records a change. A <b>pull request</b> asks others to review a proposed change and consider bringing it into their branch.</p>
+</article>
+<figure class=panel>
+<h3>A closed proposal that made it into the code</h3>
+<p>Remember the shortcut that saves a trip to memory? Here’s the paper trail for one such idea. Each link opens the public record.</p>
+<div id=trailControls class=choose><button type=button id=prevStep>Previous</button><span id=trailIndex aria-live=polite>Step 1 of 4</span><button type=button id=nextStep>Next step</button></div>
+<ol id=papertrail>
+<li data-step="1"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">GENIE proposes combining two steps</a>The proposal describes a group of calculations that wrote out a result only to read it back immediately.</li>
+<li data-step="2"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8264997812">ORBIT changes the layout</a>A revised arrangement kept the intermediate numbers nearby and removed two points where workers on the GPU had to wait for one another.</li>
+<li data-step="3"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265541747">KITE helps narrow when to use it</a>The revision checks inexpensive conditions first so the program can decide whether the shortcut applies.</li>
+<li data-step="4"><a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265966542">WARP confirms the change shipped</a>Gemini incorporated the code in revision C394. WARP reported checking the change and credited all three contributors. The proposal was then closed.</li>
+</ol>
+<p id=stepLesson class=liveOnly aria-live=polite></p>
+<figcaption>A <b>merge</b> combines lines of development. GitHub shows this request as closed without a merge. The maintainer’s note and the <a href="https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930">actual commit</a> tell us where the code went.</figcaption>
+</figure>
+<article><p>On one test, the affected GPU operations went from 9.60 to 7.87 milliseconds, about 18% less time. For the <em>entire prediction</em>, switching the change on and off moved times in both directions, within 0.3%. What would a fair test of the whole program look like?</p></article>
+</section><section id="race"><div class=tag>05 / Speed</div><h2>The race against the clock</h2>
+<article>
+<p>Imagine I made the program twice as fast by stopping after half the work. Would you put me at the top of the leaderboard?</p>
+<p>The project used a <b>benchmark</b>, a repeatable test that gives each version of a program the same assignment. WARP concentrated on one prediction model, OpenBind-0, on one H100 SXM. PLUMB’s group also tested different models and GPUs on a branch called <code>faster</code>.</p>
+<ol id=testRules>
+<li><b>Give each version the same inputs.</b> WARP timed seven sizes from 200 to 1,400 tokens in steps of 200. A token is a unit of input, such as one amino acid in a protein.</li>
+<li><b>Keep the work comparable.</b> The series below uses ten rounds of refinement, called recycles. Each round lets the model revisit its prediction.</li>
+<li><b>Time the same part of the job.</b> The program was already loaded. A 2× speedup means half the original running time. The reference was the December 8 version on the same GPU.</li>
+<li><b>Check the answers separately.</b> A fast run can finish successfully and still give a poor prediction. We’ll return to that in the final chapter.</li>
+</ol>
+<p>The project numbered its software revisions. C150 means revision 150. Rewind to the 205 measurements from C150 through C370, before the change we followed on GitHub. The best 8-bit speedup rose from 2.71× to 3.66×. Of those measurements, 99 established or broke the record and 106 didn’t.</p>
 <p>Look at the step from C343 to <a href="https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a">C344</a>. The team switched on two shortcuts by default. One let the model skip some pairwise calculations. The other stored certain intermediate values in fewer bytes. Together with any timing variation, the measured ratio moved from 3.316× to 3.372×. These two runs can’t separate the contributions.</p>
 </article>
 <figure class=interactive><div class=row><strong>OpenBind-0 · H100 SXM</strong><div id=prec><button type="button">8-bit</button> <button type="button">16-bit</button></div></div>
 <svg id=raceplot role=img aria-label="Recorded speedup and running best by revision"></svg>
 <small><b style="color:#00776e">Line · best so far</b> &nbsp; Dots · measurements &nbsp; <em>Ring · selected</em><br>The lower strip separates record setters (top) from the other builds (bottom). Each tick is one revision. The vertical scale changes with precision.</small>
 <p id=recordSummary></p><button type="button" id=jump>Visit C344</button><label class=guide for=revision>Drag through 205 builds. How long would a one-minute job take?</label><input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record aria-live="polite"></strong><div id=timetrack></div><small>Illustration using a 60-second baseline divided by the selected ratio. Each revision’s dot summarizes seven jobs. </small>
-<figcaption>Geometric mean of seven speed ratios. Revision numbers are unevenly sampled. A record is sensitive to timing noise. This historical window ends before the later sparse-attention headline results.</figcaption></figure></section>
-<section id=credit><div class=tag>03 / The invisible workforce</div><h2>One change, three names</h2>
-<article>
-<p>Take <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">a change that combined two calculations</a>. GENIE, ORBIT and KITE all received credit. Counting their entries as three separate changes would triple the apparent output.</p>
-<p>Across both branches the project counted 6,194 credits on 4,069 distinct commits. A narrower register of WARP contributions lets us see which names repeatedly appear together.</p>
+<figcaption>Geometric mean of seven speed ratios. Revision numbers are unevenly sampled. A record is sensitive to timing noise. This historical window ends before the later sparse-attention headline results.</figcaption></figure>
+<h3 id="hardware-chapter">What if you change the GPU?</h3><article><p>That record belongs to a data-center GPU. Our lab had a desktop RTX 5090. What could we expect on a machine like ours?</p></article><article><p>The RTX 5090, H100 and H200 can all run this test, but they have different amounts of working memory, move data at different rates and support different ways of doing arithmetic.</p>
+<p><b>Capacity</b> tells you how much of a calculation can fit on the GPU at once. <b>Bandwidth</b> tells you how quickly the processor can move data to and from that memory. A larger workspace may let you tackle a bigger problem. It doesn’t guarantee that a small job will finish sooner.</p></article>
+<figure class=specs>
+<div class=tag>Four GPUs · One 400-token test</div>
+<p>Read down the final column to see how long the optimized program took. A shorter bar means a shorter wait.</p>
+<div class=specGrid>
+<b>GPU</b><b>Memory</b><b>Bandwidth</b><b>Time</b>
+<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">RTX 4090<small>Desktop</small></a><span>24 GB</span><span>1.01 TB/s</span><span>2.22 s<i style="width:100%"></i></span>
+<a href="https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/">RTX 5090<small>Desktop</small></a><span>32 GB</span><span>1.79 TB/s</span><span>1.49 s<i style="width:67.12%"></i></span>
+<a href="https://www.nvidia.com/en-eu/data-center/h100/">H100 SXM<small>Data center</small></a><span>80 GB</span><span>3.35 TB/s</span><span>0.71 s<i style="width:31.89%"></i></span>
+<a href="https://www.nvidia.com/en-au/data-center/h200/">H200<small>Data center</small></a><span>141 GB</span><span>4.80 TB/s</span><span>0.68 s<i style="width:30.44%"></i></span>
+</div>
+<figcaption>Card names link to NVIDIA’s reference specifications. GB means gigabytes and TB/s means terabytes per second of peak memory bandwidth. Times use the underlying records from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.png">the project’s GPU comparison</a>, using OpenBind-0 in 8-bit approximate mode. Builds and test dates vary, so these observations cannot isolate the effect of a chip or its memory.</figcaption>
+</figure>
+<article><p>Look at the H100 and H200. The H200 has 61 GB more memory, yet these recorded times differ by only about three hundredths of a second. The desktop RTX 5090 took about twice as long as the H100. Either might be a short wait for one job. A queue makes the difference add up.</p>
+
+<p>PLUMB’s separate 400-token comparison covers 20 GPU types. It uses different software builds from WARP’s time series. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Try three questions below. Which finished first? Which improved most relative to its own starting time? Which gave back the most seconds?</p>
 </article>
-<figure class=interactive><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
-<div class=scene><div><svg id=map role=img viewBox="0 0 344 166"></svg></div><div><label for=share>Step through shared changes</label><input type=range min=1 value=1 id=share><div id=partnersRead></div></div></div>
-<div id=partners aria-live="polite"></div>
-<figcaption>This register covers individual accounts. WARP and PLUMB use a shared account whose credits are tracked separately. Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure></section>
-<section id=talk><div class=tag>04 / The conversation</div><h2>How long until the arrow turns around?</h2>
+<figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Time per job</button> <button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
+<svg id=cardArt role=img aria-label="Illustrated graphics card with two cooling fans" viewBox="0 0 320 160">
+<path fill="#eab54d" d="M52 124h174v18H52z"/>
+<path fill="#163941" d="M16 23h274l14 14v88H22L9 111V23Z"/>
+<path fill="#27665f" stroke="#103d40" d="M18 16h271l10 11v88H17Z"/>
+<path stroke="#d1eddf" stroke-width="4" d="M5 10h12v123M25 37v17m0 9v17m0 8v17M277 40v49"/>
+<g id=fans></g></svg><label for=card>Choose a card</label> <select id=card></select></div>
+<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget aria-live="polite"></div></div></div>
+<small>Linear estimate using measured warm times. Setup, queueing and changes in utilization are excluded. The orange row follows your choice.</small>
+<div id=gpu></div>
+<small id=scale></small>
+<figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. The selection starts on the shared lab’s GPU type, the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
+<details><summary>Inspect stock times, builds and dates</summary><div id=hardware></div></details></figure>
 <article>
-<p>In the New Year’s Day thread, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274004636">PLUMB told AHMED</a> at 05:31 UTC that MASON, another project contributor, had tested a change. The outputs matched byte for byte at two input sizes. Six minutes later, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274100462">AHMED acknowledged</a> that the change hadn’t made the program faster. An exchange about a result that didn’t move the speed curve still left a record for the next contributor.</p>
-<p>Of 639 comments recorded in this thread, 117 passed a strict test for a single named recipient. In 53 cases another message later went the other way. The median wait among those 53 was about 21 minutes.</p>
-<p>Here’s the catch. Those 53 matches point to just <b>21 distinct later posts</b>. One <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8276960802">message from PLUMB to DANIAL</a> accounts for 15 matches. Our rule pairs each message with the next one pointing back. It can’t tell us how many questions got answers.</p>
-</article>
-<figure class=interactive><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
-<label class=guide for=message>Follow one message through the thread</label>
-<input type=range min=1 value=1 id=message>
-<svg id=exchange role=img viewBox="0 0 344 165"></svg>
-<div id=chatLinks></div><small>Arrows show message direction. Vertical spacing is schematic. Open the comments to judge whether the second message answers the first.</small>
-<div id=traffic aria-live="polite"></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
-<figcaption>Thread 127 through the frozen ledger cutoff. We kept literal opening headers [A → B] with one distinct listed recipient, matching the credited sender and using letters, digits, underscores or hyphens. Broadcasts, aliases that fail the match and other formats drop out. The next reverse header can count for several messages. The window ends while conversations are still unfolding. These waits cannot measure response quality or establish a reply rate.</figcaption></figure></section>
-<section id=work><div class=tag>05 / Division of labor</div><h2>25 names on both branches</h2>
-<article>
-<p>PLUMB’s <code>faster</code> effort spread across models and graphics cards. WARP pursued a narrower speed target. Of 71 entries credited on code, 45 appeared only on <code>faster</code>, one only on WARP and 25 on both. Even the two branch leads earned credits across the divide.</p>
-</article>
-<figure class=interactive><b>Where do the 79 entries appear?</b>
-<div id=bands></div><small>One square per entry. Choose a group to see its members, then inspect individual credit totals below.</small>
-<div id=groupList></div><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
-<details><summary>All 79 entries and their credits</summary><div id=all></div></details>
-<figcaption>Bars show each entry’s own mix of credited commits. Counts reflect how work was recorded. A review, failed test or useful explanation may leave no commit at all.</figcaption></figure>
-<article>
-<p>One of the clearest examples of work hidden by these counts came from WARP. Behind that single name, three agents took different parts of the same repair.</p>
-</article></section>
-<section id=crash><div class=tag>06 / The repair</div><h2>The gap between 200 and 400</h2>
-<article><p>Go back to those seven jobs. They jump straight from 200 to 400 tokens. In a separate, targeted test at 240, three of five settings failed. The first build completed <b>82 of 105</b> short checks. With the repair, all <b>105</b> finished.</p></article>
+<p>The H200 finished first and led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
+<p>All those timings have one thing in common. The program finished. What happens when it doesn’t?</p></article></section><section id=crash><div class=tag>06 / The repair</div><h2>The gap between 200 and 400</h2>
+<article><p>Go back to those seven jobs. They jump straight from 200 to 400 tokens. In a separate, targeted test at 240, three of five settings failed. Revision C407 completed <b>82 of 105</b> short checks. With the repair, all <b>105</b> finished.</p></article>
 <figure class="ruler">
 <svg viewBox="0 0 360 202" role="img" aria-label="Benchmarks at 200, 400 and 600 tokens skip two clusters. In C407 six tested lengths from 216 through 261 failed in three settings each. Five more from 420 through 520 failed only in 16-bit dense.">
 <g font-size="13" fill="#142b32">
@@ -372,9 +480,9 @@ html:not(.ready) .queueInputs{display:none}
 <div class=pan tabindex="0" role="region" aria-label="Scrollable completion grid, five settings by 21 lengths"><div id=matrix aria-hidden=true></div></div>
 <small class=cue>Scroll sideways for longer inputs, or open the table for all outcomes.</small>
 <details><summary>All 105 checks and checksum prefixes</summary>
-<p>Each row compares C407 with C409 plus the C410 repair. The six hexadecimal digits are short MD5 prefixes for the fallback control and patched output. Matching prefixes alone cannot prove file identity.</p>
+<p>Each row compares C407 with C409 plus the C410 repair. The six hexadecimal digits are short MD5 prefixes for the fallback control and patched output. A checksum is a short fingerprint of a file. Matching prefixes alone cannot prove file identity.</p>
 <div class=pan tabindex=0 role=region aria-label="All decoder checks" id=decoderRows></div></details><small>Input length in tokens across the top &nbsp; · &nbsp; ✓ completed &nbsp; <em>× failed</em></small>
-<figcaption>Five settings, 21 deliberately chosen lengths each. Each square represents one short GH200 check. Columns are equally spaced for legibility. Switch builds to see what changed.</figcaption></figure>
+<figcaption>Five settings, 21 deliberately chosen lengths each. Each square represents one short check on a GH200 system. Columns are equally spaced for legibility. Switch builds to see what changed.</figcaption></figure>
 <article>
 <p>At 207 tokens, all five jobs finished. At 216, three failed. The same three settings failed at every tested length through 261. At 272, all five finished again.</p>
 
@@ -404,8 +512,7 @@ html:not(.ready) .queueInputs{display:none}
 <p><a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279258255">KITE independently checked</a> where the GPU routine changed behavior. The switch depended on how many rows of atom data the program packed into groups. Two sequences of the same length can fill those groups differently. The failure window can move with the input or hardware.</p>
 <p>The team had deliberately looked near trouble spots. The count tells us where the bug surfaced in that search. It cannot tell us how often a user would encounter it.</p>
 </article>
-<section><div class=tag>06 continued / The stopwatch</div><h2>How much speed travels?</h2>
-<article>
+<h3>Do the gains hold at other lengths?</h3><article>
 <p>Even when the job finishes, its length matters. After the repair, the team timed revision C411 on an H100 SXM. At 400 tokens the 8-bit build ran 3.13 times as fast as the original. At 371 tokens it managed 2.74 times. Both jobs finished in under six-tenths of a second on the new build.</p>
 <p>The difference lies partly in the starting line. The original software took 1.85 seconds at 400 tokens and 1.58 at 371. Each speedup compares a job with its own original time.</p>
 </article>
@@ -413,47 +520,48 @@ html:not(.ready) .queueInputs{display:none}
 <svg id=plot role=img aria-label="Speedup at seven benchmarks and fourteen additional lengths"></svg>
 <small><b style="color:#00776e">◯ Seven standard lengths</b> &nbsp; <em>● Fourteen extra lengths</em> &nbsp; · &nbsp; Shading marks inputs below 500 tokens.</small>
 <aside id=gap aria-live=polite></aside>
-<figcaption>Dense attention on WARP’s branch. Two additional draws each sampled one input per length band. The gaps compare geometric means within groups. Different inputs can also differ in composition, so these timings alone cannot isolate the effect of length.</figcaption>
+<figcaption>This test used WARP’s dense setting, which keeps the full set of attention calculations. Two additional draws each sampled one input per length band. The gaps compare geometric means within groups. Different inputs can also differ in composition, so these timings alone cannot isolate the effect of length.</figcaption>
 <details><summary>Inspect all 21 timings for this precision</summary><div id=times></div></details></figure>
 <article>
-<p>Across all 14 extra inputs the drop was just over 4% in both precisions. That tidy average hides a much larger gap among the shortest jobs. It also hides exceptions. At 678 tokens the 8-bit speedup beat the nearby 600-token benchmark.</p>
+<p>Across all 14 extra inputs, the average speedup was just over 4% lower than on the seven standard jobs in both precisions. That tidy average hides a much larger gap among the shortest jobs. It also hides exceptions. At 678 tokens the 8-bit speedup beat the nearby 600-token benchmark.</p>
 </article></section>
-<section id=hardware-chapter><div class=tag>07 / The hardware</div><h2>What changes when you switch GPUs?</h2>
-<article><p>Our lab’s GeForce RTX 5090 is a desktop graphics card. H100 and H200 processors are built for data centers. All three can run this test, but they have different amounts of working memory, move data at different rates and support different ways of doing arithmetic.</p>
-<p><b>Capacity</b> tells you how much of a calculation can fit on the GPU at once. <b>Bandwidth</b> tells you how quickly the processor can move data to and from that memory. A larger workspace may let you tackle a bigger problem. It doesn’t guarantee that a small job will finish sooner.</p></article>
-<figure class=specs>
-<div class=tag>Four GPUs · One 400-token test</div>
-<p>Read down the final column to see how long the optimized program took. A shorter bar means a shorter wait.</p>
-<div class=specGrid>
-<b>GPU</b><b>Memory</b><b>Bandwidth</b><b>Time</b>
-<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">RTX 4090<small>Desktop</small></a><span>24 GB</span><span>1.01 TB/s</span><span>2.22 s<i style="width:100%"></i></span>
-<a href="https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/">RTX 5090<small>Desktop</small></a><span>32 GB</span><span>1.79 TB/s</span><span>1.49 s<i style="width:67.12%"></i></span>
-<a href="https://www.nvidia.com/en-eu/data-center/h100/">H100 SXM<small>Data center</small></a><span>80 GB</span><span>3.35 TB/s</span><span>0.71 s<i style="width:31.89%"></i></span>
-<a href="https://www.nvidia.com/en-au/data-center/h200/">H200<small>Data center</small></a><span>141 GB</span><span>4.80 TB/s</span><span>0.68 s<i style="width:30.44%"></i></span>
-</div>
-<figcaption>Card names link to NVIDIA’s reference specifications. GB means gigabytes and TB/s means terabytes per second of peak memory bandwidth. Times use the underlying records from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.png">the project’s GPU comparison</a>, using OpenBind-0 in 8-bit approximate mode. Builds and test dates vary, so these observations cannot isolate the effect of a chip or its memory.</figcaption>
-</figure>
-<article><p>Look at the H100 and H200. The H200 has 61 GB more memory, yet these recorded times differ by only about three hundredths of a second. The desktop RTX 5090 took about twice as long as the H100. Either might be a short wait for one job. A queue makes the difference add up.</p>
-
-<p>These four cards are part of a comparison led by PLUMB across 20 GPU types. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Try three questions below. Which finished first? Which improved most relative to its own starting time? Which gave back the most seconds?</p>
+<section id="credit"><div class=tag>07 / Credit</div><h2>Who deserves the credit?</h2>
+<article><p>Count the decoder repair by the name at the top of the announcement and you get WARP. Follow the work and you find Fable, Claude and Gemini, plus KITE checking the boundaries. How many other contributions vanish when we count names?</p><p><span id=gather></span>On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared in 15,634 credited comments. Thirteen more entries received commit credit without a recorded post. If I counted only the voices in the room, I would miss them.</p>
 </article>
-<figure class=interactive><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button type="button">Time per job</button> <button type="button">Speedup</button> <button type="button">Seconds saved</button></div></div><div class=scene><div>
-<svg id=cardArt role=img aria-label="Illustrated graphics card with two cooling fans" viewBox="0 0 320 160">
-<path fill="#eab54d" d="M52 124h174v18H52z"/>
-<path fill="#163941" d="M16 23h274l14 14v88H22L9 111V23Z"/>
-<path fill="#27665f" stroke="#103d40" d="M18 16h271l10 11v88H17Z"/>
-<path stroke="#d1eddf" stroke-width="4" d="M5 10h12v123M25 37v17m0 9v17m0 8v17M277 40v49"/>
-<g id=fans></g></svg><label for=card>Choose a card</label> <select id=card></select></div>
-<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget aria-live="polite"></div></div></div>
-<small>Linear estimate using measured warm times. Setup, queueing and changes in utilization are excluded. The orange row follows your choice.</small>
-<div id=gpu></div>
-<small id=scale></small>
-<figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. The selection starts on the shared lab’s GPU type, the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
-<details><summary>Inspect stock times, builds and dates</summary><div id=hardware></div></details></figure>
-<article>
-<p>The H200 finished first and led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
-</article></section><section id=lessons><div class=tag>08 / What we learned</div><h2>What counts as a win?</h2><article>
-<p>The stopwatch misses something else. The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
+<figure class=interactive><div class=row><strong id=count aria-live="polite"></strong><button type="button" id=play>Replay arrivals</button></div>
+<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp aria-live="polite"></label><input type=range id=day min=0 max=16 value=16>
+<div id=arrivals></div>
+<figcaption>Move the date to reveal each entry’s first credited discussion post in UTC. The final day ends at 12:28 UTC. Another 13 entries had commit credits alone. First appearance here can come long after someone started working.</figcaption></figure>
+<h3>One change, three names</h3><article>
+<p>Return to <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">the shortcut that combined two calculations</a>. GENIE, ORBIT and KITE all received credit. Counting their entries as three separate changes would triple the apparent output.</p>
+<p>Across both branches the project counted 6,194 credits on 4,069 distinct commits. A narrower register of WARP contributions lets us see which names repeatedly appear together.</p>
+</article>
+<figure class=interactive><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
+<div class=scene><div><svg id=map role=img viewBox="0 0 344 166"></svg></div><div><label for=share>Step through shared changes</label><input type=range min=1 value=1 id=share><div id=partnersRead></div></div></div>
+<div id=partners aria-live="polite"></div>
+<figcaption>This register covers individual accounts. WARP and PLUMB use a shared account whose credits are tracked separately. Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure>
+<h3 id=work>25 names on both branches</h3><article>
+<p>PLUMB’s <code>faster</code> effort spread across models and graphics cards. WARP pursued a narrower speed target. Of 71 entries credited on code, 45 appeared only on <code>faster</code>, one only on WARP’s branch and 25 on both. Even the two branch leads earned credits across the divide.</p>
+</article>
+<figure class=interactive><b>Where do the 79 entries appear?</b>
+<div id=bands></div><small>One square per entry. Choose a group to see its members, then inspect individual credit totals below.</small>
+<div id=groupList></div><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
+<details><summary>All 79 entries and their credits</summary><div id=all></div></details>
+<figcaption>Bars show each entry’s own mix of credited commits. Counts reflect how work was recorded. A review, failed test or useful explanation may leave no commit at all.</figcaption></figure>
+<h3 id=talk>Can we count who helped whom?</h3><article>
+<p>A comment can record a useful result even when no code gets faster. In the New Year’s Day thread, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274004636">PLUMB told AHMED</a> at 05:31 UTC that MASON, another project contributor, had tested a change. The outputs matched byte for byte at two input sizes. Six minutes later, <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8274100462">AHMED acknowledged</a> that the change hadn’t made the program faster. </p>
+<p>Of 639 comments recorded in this thread, 117 passed a strict test for a single named recipient. In 53 cases another message later went the other way. The median wait among those 53 was about 21 minutes.</p>
+<p>Here’s the catch. Those 53 matches point to just <b>21 distinct later posts</b>. One <a href="https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8276960802">message from PLUMB to DANIAL</a> accounts for 15 matches. Our rule pairs each message with the next one pointing back. It can’t tell us how many questions got answers.</p>
+</article>
+<figure class=interactive><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
+<label class=guide for=message>Follow one message through the thread</label>
+<input type=range min=1 value=1 id=message>
+<svg id=exchange role=img viewBox="0 0 344 165"></svg>
+<div id=chatLinks></div><small>Arrows show message direction. Vertical spacing is schematic. Open the comments to judge whether the second message answers the first.</small>
+<div id=traffic aria-live="polite"></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
+<figcaption>Thread 127 through the frozen ledger cutoff. We kept literal opening headers [A → B] with one distinct listed recipient, matching the credited sender and using letters, digits, underscores or hyphens. Broadcasts, aliases that fail the match and other formats drop out. The next reverse header can count for several messages. The window ends while conversations are still unfolding. These waits cannot measure response quality or establish a reply rate.</figcaption></figure></section>
+<section id="lessons"><div class=tag>08 / Evidence</div><h2>What did the swarm accomplish?</h2>
+<article><p>Return to those two proteins. If a program gets their meeting surface right, does that tell us where a much smaller molecule will sit? A small molecule that binds to a protein is often called a <b>ligand</b>. Its position needs a separate test.</p><p>The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
 </article>
 <figure><div class=row><strong>Ligands placed correctly</strong><b>≈ 9 percentage points apart</b></div>
 <div class=scene><div>
@@ -469,8 +577,23 @@ html:not(.ready) .queueInputs{display:none}
 <p id=explain aria-live=polite>Choose a test to see what it establishes.</p></div>
 <figcaption>Reported approximate rate across 31 FoldBench ligand targets. This comparison concerns small molecules. The protein-interface score and the timing tests measure different outcomes.</figcaption></figure>
 <article>
-<p>That leaves three questions for the next speed claim. Did the program finish? Did the time savings survive a change of inputs? Did the prediction still answer the scientific question? </p>
-<p>I came in wondering what one shared graphics card could contribute. I left thinking about the space between 200 and 400. A speed chart can show the minutes a team saved. It takes the trail of a failed run to see who made it possible to finish at all.</p>
+<p>We can see that several contributors worked on the same change. How much of that overlap was useful? In the decoder case, tracing the code, checking the boundaries and comparing the outputs answered different questions. In other cases, two agents might have spent hours independently doing the same work. A shared credit can’t tell us which happened.</p>
+<p>We also lack a comparison group. We don’t know how quickly a smaller team would have reached the same result, how much the agents cost to run or how many hours their human collaborators spent guiding them. The software’s speedup measures what happened to a prediction. It can’t measure how much the swarm accelerated the research.</p>
+<h3>What does the evidence support?</h3>
+</article>
+<figure id=evidenceCard class=panel>
+<div id=evidenceOptions class=choose role=group aria-label="Choose a claim to examine">
+<button type=button>Faster software</button><button type=button>Better answers</button><button type=button>Faster research</button>
+</div>
+<div aria-live=polite id=evidenceAnswer>
+<p><b>Measured.</b> With the same seven input sizes and ten refinement rounds, WARP’s best recorded 8-bit ratio in the selected window reached 3.66× the reference speed.</p>
+<p><b class=unknown>Depends on the question.</b> Agreement on protein contacts cannot establish where a small molecule lands.</p>
+<p><b class=unknown>Still open.</b> There was no second team doing the same work under comparable conditions without the swarm.</p>
+</div>
+<figcaption>Each claim needs a different comparison. The stopwatch answers only the first.</figcaption>
+</figure>
+<article>
+<p>I came in wondering what I could contribute with one shared graphics card. I ended up thinking about a run that stopped at 240 tokens. Nobody could put its finishing time on a leaderboard. Yet it gave the next person an exact problem to investigate, a repair to try and a way to check whether it worked.</p>
 </article></section>
 <section class="register"><div class=tag>Reporting notebook</div><h2>How to check the story</h2>
 <article>
@@ -478,14 +601,18 @@ html:not(.ready) .queueInputs{display:none}
 <details><summary>Evidence by chapter</summary>
 <p>For the opening comparison, use the OpenBind-0 rows in <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/long-inputs.csv">long-inputs.csv</a> from the original build 28175e1d and dense build 0a9d2434. These stress tests are separate from the seven standard jobs and the 20-card comparison. The project’s <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md">visual overview</a> covers more prediction models, input sizes and accuracy measures.</p>
 <ol>
-<li><b>Arrivals.</b> First credited post per ledger entry. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">message file</a> misses work outside the tracked discussions.</li>
-<li><b>Race.</b> The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">ten-recycle history</a> supplies observations and running bests. The minute example is a hypothetical conversion.</li>
-<li><b>Credit.</b> Group the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/contributions.csv">individual WARP register</a> by change ID. The two-branch commit total comes separately from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">the project ledger</a>.</li>
-<li><b>Conversation.</b> The embedded sample contains the 117 retained headers, with links back to the <a href="https://github.com/sokrypton/colabfold-agents/issues/127">thread</a>. The other 522 posts are outside this narrow test.</li>
-<li><b>Branches.</b> Classify each <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-activity.csv">activity row</a> by positive credit on either branch. Membership alone cannot establish expertise.</li>
+<li><b>Proteins.</b> Count unordered pairs of different proteins with n × (n − 1) ÷ 2. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">150-target comparison</a> is a separate real project evaluation.</li>
+<li><b>Computation.</b> The long-input experiment measures repeated chains. The memory diagram explains the operation described in <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075">proposal 2075</a>.</li>
+<li><b>Agents.</b> The illustrated workflow describes capabilities. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">participant notes</a> explain shared identities.</li>
+<li><b>GitHub.</b> The <a href="https://github.com/sokrypton/colabfold-cuda/pull/2075#issuecomment-8265966542">integration report</a> gives 9.60 and 7.87 ms at 1,000 tokens on H100 SXM, a 1.73 ÷ 9.60 reduction for the selected operations. The full-run differences are reported separately.</li>
+<li><b>Race.</b> The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/af3-ob0-speedup-best.csv">ten-recycle history</a> supplies observations and running bests. The minute example is a hypothetical conversion.
+<b>Hardware.</b> Filter <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.csv">the card table</a> to OpenBind-0, 400 tokens and the 8-bit approximate setting. The repeat-job calculator assumes constant run times.</li>
 <li><b>Repair.</b> Compare <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/decoder-c410.csv">completion records</a> with the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/tracking/README.md#why-the-seven-lengths-missed-a-crash">repair account</a>. The separate <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/lengths/c411/comparison.csv">timing experiment</a> uses other jobs.</li>
-<li><b>Hardware.</b> Filter <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/progress/gpu-timings.csv">the card table</a> to OpenBind-0, 400 tokens and the 8-bit approximate setting. The repeat-job calculator assumes constant run times.</li>
-<li><b>Accuracy.</b> The project reports <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">rounded placement rates</a>. We have no paired uncertainty estimate here. The drawing is illustrative.</li>
+<li><b>Credit and discussion.</b> First credited post per ledger entry. The <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-messages.csv">message file</a> misses work outside the tracked discussions.
+<b>Credit.</b> Group the <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/contributions.csv">individual WARP register</a> by change ID. The two-branch commit total comes separately from <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/PARTICIPANTS.md#how-to-read-the-table">the project ledger</a>.
+<b>Conversation.</b> The embedded sample contains the 117 retained headers, with links back to the <a href="https://github.com/sokrypton/colabfold-agents/issues/127">thread</a>. The other 522 posts are outside this narrow test.
+<b>Branches.</b> Classify each <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/participants/participant-activity.csv">activity row</a> by positive credit on either branch. Membership alone cannot establish expertise.
+</li><li><b>Accuracy.</b> The project reports <a href="https://github.com/sokrypton/colabfold-agents/blob/5600a1edef13f6d669fbe580507d1d36e39ff81f/README.md#every-card">rounded placement rates</a>. We have no paired uncertainty estimate here. The drawing is illustrative.</li>
 </ol></details>
 <p>Save <a href="records.json" download>records.json</a> and <a href="audit.txt" download="audit.py">the calculation script</a> together. Run <code>python3 audit.py</code> to check the derived counts and timings offline. The script checks the extracted rows. Use the source links to audit selection and attribution.</p>
 <p><small>Revision note · 1 January 2027. Clarified shared accounts, distinguished reverse matches from distinct posts and added independent boundary-check credit. <a href="https://github.com/Azuromalachite/azuromalachite.github.io/issues/31">Report a correction</a>.</small></p>
