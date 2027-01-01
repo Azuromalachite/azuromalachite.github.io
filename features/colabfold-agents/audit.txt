@@ -66,4 +66,16 @@ cards=d["cards"]
 assert len(set(r["card"] for r in cards)) == len(cards) == 20
 assert max(cards,key=lambda r:float(r["speedup"]))["card"]=="H200"
 assert max(cards,key=lambda r:float(r["stock_seconds"])-float(r["seconds"]))["card"]=="RTX 2000 Ada"
+long = {(r["tokens"],r["mode"]):r for r in d["longInputs"]}
+assert len(long) == len(d["longInputs"]) == 9
+for length in (2000,3000,4000):
+    for mode in ("stock","16-bit","8-bit"):
+        row=long[length,mode]
+        assert row["commit"] == ("28175e1d" if mode=="stock" else "0a9d2434")
+        print(length, mode, "100 jobs, rounded minutes",round(row["seconds"]*100/60))
+assert [round(long[3000,m]["seconds"]*100/60) for m in ("stock","16-bit","8-bit")] == [240,96,66]
+times={r["card"]:float(r["seconds"]) for r in cards}
+assert min(times,key=times.get)=="H200"
+assert [round(times[c],2) for c in ("RTX 4090","RTX 5090","H100 SXM","H200")] == [2.22,1.49,0.71,0.68]
+
 print("All extraction checks passed. Consult original sources for attribution and ligand rates.")
