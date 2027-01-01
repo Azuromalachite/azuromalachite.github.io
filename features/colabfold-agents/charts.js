@@ -3,7 +3,7 @@ function draw({people,historyRows,letters,teams,runs,checks,cards,longInputs}) {
 document.documentElement.classList.add('ready');
 const el=id=>document.getElementById(id), table=(h,r)=>'<table>'+[h,...r].map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>';
 function toggle(id,fn){let buttons=[...el(id).children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)});buttons[0].click()}
-const teal='#00776e',red='#bb391d';
+const teal='#2445f5',red='#bd3516';
 // The interactive figures all read the same pinned public rows as the tables.
 function label(x,y,value,color='#142b32'){
   return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="14" font-weight="bold">'+value+'</text>';
@@ -28,9 +28,6 @@ for(const row of people){
   const [,w,f]=row;
   groups[w?(f?1:0):(f?2:3)].push(row[0]);
 }
-const colors=people.map(([,w,f,m])=>m?(w+f?teal:ink):red);
-el('ledgerDots').innerHTML=colors.map((color,i)=>dot(19+i%16*10.5,138+Math.floor(i/16)*11,4,color)).join('');
-
 function calendar(day){
   const totals=days.map(d=>people.filter(p=>p[4]===d).length);
   el('calendar').setAttribute('aria-label','Daily first appearances, Dec 16 to Jan 1. '+totals.join(', '));
@@ -41,7 +38,7 @@ function calendar(day){
 function minute(row){
   const seconds=60/row[2];
   el('timetrack').innerHTML='<b>C'+row[0]+' takes '+seconds.toFixed(1)+' seconds</b>'+
-    band(seconds,0,60)+'<small>Teal shows time spent. The remaining '+(60-seconds).toFixed(1)+' seconds are saved.</small>';
+    band(seconds,0,60)+'<small>Blue shows time spent. The remaining '+(60-seconds).toFixed(1)+' seconds are saved.</small>';
 }
 function sharedView(shared,name){
   const start=shared.findIndex(t=>t.length===3);
@@ -62,8 +59,8 @@ function conversation(rows){
   range('message',rows.length,1,i=>{
     const r=rows[i];
     const result=r.back?r.wait.toFixed(1)+' min later':'No reverse header';
-    const direction='<path d="M65 56H280l-10-7m10 7-10 7" fill="none" stroke="#00776e" stroke-width="3"/>';
-    const reverse=r.back?'<path d="M280 128H65l10-7m-10 7 10 7" fill="none" stroke="#bb391d" stroke-width="3"/>':'';
+    const direction='<path d="M65 56H280l-10-7m10 7-10 7" fill="none" stroke="#2445f5" stroke-width="3"/>';
+    const reverse=r.back?'<path d="M280 128H65l10-7m-10 7 10 7" fill="none" stroke="#bd3516" stroke-width="3"/>':'';
     diagram('exchange',r.a+' to '+r.b+'. '+result,
       label(65,21,r.a)+label(280,21,r.b)+
       '<path d="M65 32V152M280 32V152" stroke="#718888" stroke-dasharray="3 4"/>'+
@@ -75,7 +72,7 @@ function conversation(rows){
 function branchView(){
   const names=['WARP only','Both','faster only','Posts only'];
   el('bands').innerHTML=groups.map((g,i)=>{
-    const squares=g.map((_,j)=>'<rect width="8" height="8" x="'+(2+j%9*11)+'" y="'+(2+11*Math.floor(j/9))+'" fill="'+[teal,'#a94426',ink,'#60797b'][i]+'"/>').join('');
+    const squares=g.map((_,j)=>'<rect width="8" height="8" x="'+(2+j%9*11)+'" y="'+(2+11*Math.floor(j/9))+'" fill="'+[teal,'#bd126a',ink,'#60797b'][i]+'"/>').join('');
     return '<button type="button"><svg aria-hidden="true" viewBox="0 0 101 57">'+squares+'</svg><span>'+g.length+'</span>'+names[i]+'</button>';
   }).join('');
   toggle('bands',i=>el('groupList').textContent=groups[i].join(' · '));
@@ -85,27 +82,29 @@ function decoder(key){
   el('probe').oninput=()=>{
     const n=+el('probe').value, dense=checks[n];
     const passed=checks.filter(r=>r.tokens===dense.tokens&&r[key]==='ok').length;
-    const ok=dense[key]==='ok';
-    const outcome=ok?'Completed':'Stopped';
-    const color=ok?teal:red;
-    diagram('failurePath',dense.tokens+' tokens, 8-bit dense job '+outcome,
-      '<path d="M34 84H305" stroke="'+color+'" stroke-width="4"/>'+
-      '<path d="M34 54L64 84 34 114 4 84Z" fill="#f2c377"/>'+
-      '<rect x="105" y="55" width="113" height="58" fill="#14363e" rx="6"/>'+
-      label(34,38,dense.tokens)+label(34,139,'tokens')+label(161,89,'Decoder','white')+
-      dot(293,84,24,color)+label(293,90,ok?'✓':'×','white')+label(293,139,outcome,color));
+    const names=['8-bit dense','16-bit dense','8-bit sparse','Exact','Default'];
+    const outcomes=checks.filter(r=>r.tokens===dense.tokens).map((r,i)=>({
+      name:names[i], ok:r[key]==='ok', y:17+i*33
+    }));
+    const description=outcomes.map(r=>r.name+' '+(r.ok?'completed':'failed')).join(', ');
+    diagram('failurePath',dense.tokens+' tokens. '+description,
+      outcomes.map(({name,ok,y})=>{
+        const x=ok?310:220;
+        const mark=ok?'<circle cx="310" cy="'+y+'" r="5" fill="#2445f5"/>':
+          '<path d="M214 '+(y-6)+'l12 12m0-12l-12 12" stroke="#cf3314" stroke-width="4"/>';
+        return label(55,y+5,name)+'<path d="M116 '+y+'H'+x+'" stroke="'+(ok?'#2445f5':'#cf3314')+'" stroke-width="2"/>'+mark+
+          (ok?'':label(277,y+5,'Failed',red));
+      }).join(''));
     el('diagnosis').innerHTML='<strong>'+passed+' of 5 finished</strong>'+dense.tokens+' tokens · '+(key==='c407'?'C407':'C409 with repair');
-    el('probe').setAttribute('aria-valuetext',dense.tokens+' tokens');
+    el('probe').setAttribute('aria-valuetext',dense.tokens+' tokens. '+description);
     const panel=el('matrix').parentElement;
     const tick=el('matrix').querySelectorAll('span')[n];
-    panel.scrollLeft+=tick.getBoundingClientRect().left-panel.getBoundingClientRect().left-panel.clientWidth/2;
-    el('matrix').querySelectorAll('span').forEach((s,i)=>s.style.color=i===n?red:'');
+    panel.scrollLeft+=tick.getBoundingClientRect().left-panel.getBoundingClientRect().left-(panel.clientWidth+92)/2;
+    el('matrix').querySelectorAll('span,i').forEach((cell,i)=>cell.classList.toggle('inspect',i%21===n));
   };
   el('probe').oninput();
 }
 function hardwareView(){
-  const blades=Array.from({length:11},(_,j)=>'<path transform="rotate('+j*360/11+')" d="M-5 -11 Q-20 -28 -8 -41 Q1 -42 10 -39 Q-4 -33 4 -10Z" fill="#80c2b6"/>').join('');
-  el('fans').innerHTML=[89,211].map(x=>'<g transform="translate('+x+' 66)">'+dot(0,0,46,ink)+blades+dot(0,0,11,'#f4b858')+'</g>').join('');
   function budget(){
     const r=cards.find(c=>c.card===el('card').value),jobs=+el('jobs').value;
     const before=jobs*r.stock_seconds,after=jobs*r.seconds;
@@ -136,11 +135,12 @@ let s='<rect x="38" y="10" width="'+(x(500)-38)+'" height="205" fill="#e1eae8"/>
 for(let n of [2,2.5,3,3.5,4])s+='<path stroke="#bdcdcb" d="M38 '+y(n)+'H'+(w-12)+'"/><text x="2" y="'+(y(n)+4)+'">'+n+'×</text>';
 for(let n of (w<480?[200,600,1000,1400]:[200,400,600,800,1000,1200,1400]))s+='<text text-anchor="middle" x="'+x(n)+'" y="228">'+n+'</text>';
 s+='<text x="'+w/2+'" text-anchor="middle" y="250">Input length (tokens)</text>';
-for(let r of a){let b=r.panel=='standard';s+='<circle cx="'+x(r.tokens)+'" cy="'+y(r.speedup)+'" r="'+(b?6:3.6)+'" stroke="'+(b?'#00776e':'white')+'" stroke-width="'+(b?2:0.7)+'" fill="'+(b?'none':'#bb391d')+'"><title>'+r.tokens+' tokens · '+(+r.speedup).toFixed(3)+'×</title></circle>'}
+for(let r of a){let b=r.panel=='standard';s+='<circle cx="'+x(r.tokens)+'" cy="'+y(r.speedup)+'" r="'+(b?6:3.6)+'" stroke="'+(b?'#2445f5':'white')+'" stroke-width="'+(b?2:0.7)+'" fill="'+(b?'none':'#bd3516')+'"><title>'+r.tokens+' tokens · '+(+r.speedup).toFixed(3)+'×</title></circle>'}
 el('plot').innerHTML='<g font-size="12" fill="#27454b">'+s+'</g>';
 el('gap').textContent=i?'Below 500 tokens, extra inputs averaged 6.5% less speedup. At longer lengths the gap was 3.1%.':'Below 500 tokens, extra inputs averaged 9.7% less speedup. At longer lengths the gap was 2.0%.';
 el('times').innerHTML=table(['Tokens','Group','Stock ms','New ms','Ratio'],a.map(r=>[r.tokens,r.panel,r.stock_ms,r.warm_ms,(+r.speedup).toFixed(3)+'×']))}
 let bit=0;toggle('bits',i=>chart(bit=i));window.onresize=()=>chart(bit);
+el('plot').closest('details').addEventListener('toggle',()=>chart(bit));
 // A repeated-job estimate, anchored to the published long-input experiment.
 function duration(seconds,jobs) {
   if(jobs===1) return seconds.toFixed(1)+' s';
@@ -189,11 +189,61 @@ toggle('pairOptions',i=>{
   const count=[10,3,100][i];
   const pairs=count*(count-1)/2;
   el('pairTotal').textContent=count+' proteins → '+pairs.toLocaleString('en-US')+' pairs';
-  const unit=count===100?50:1;
-  el('pairsDemo').innerHTML='<i></i>'.repeat(pairs/unit);
-  el('pairNote').textContent=(unit===1?'One mark per pair.':'Each mark now represents 50 pairs.')+
-    ' Colors alternate to aid counting. This illustrates possible comparisons. A prediction cannot establish that two proteins interact.';
+  // Same pitch in all three states. The diagonal would pair a protein with itself.
+  let marks='';
+  for(let y=1;y<count;y++) for(let x=0;x<y;x++)
+    marks+='<rect x="'+(x*4)+'" y="'+(y*4)+'" width="3.35" height="3.35"/>';
+  const inset=count<=10?'<path d="M0 0H42V42H0Z M42 0L208 88 M42 42L208 248" fill="none" stroke="#7d899b"/>'+
+    '<g transform="translate(208 88) scale(4)" fill="#2445f5">'+marks+'</g>'+
+    '<text x="215" y="81" font-size="15" fill="#22375c">Detail · 4× zoom</text>':'';
+  el('pairsDemo').innerHTML='<svg viewBox="0 0 400 400" fill="#2445f5">'+marks+inset+
+    '<path d="M0 0L400 400" stroke="#7b899a" stroke-dasharray="3 4"/>'+
+    '<g font-size="17" fill="#28394c"><text x="195" y="35">100 columns</text><text x="195" y="58">One cell per pair</text></g></svg>';
+  el('pairNote').textContent='Each row adds one protein paired with all earlier ones. The full square always spans 100 proteins per side. A prediction alone cannot establish an interaction.';
 });
+// Seven choices from the real diagnostic lengths and standard schedule.
+// Absence from the C407 file conveys no evidence of success or failure.
+const schedule=[200,400,600,800,1000,1200,1400];
+const tests=new Map();
+for(const row of checks){
+  const length=Number(row.tokens);
+  if(!tests.has(length)) tests.set(length,[]);
+  tests.get(length).push(row);
+}
+const chosen=new Set();
+const grid=el('pickGrid');
+const compare=el('compare');
+function refreshChoices(){
+  el('picked').textContent=chosen.size+' of 7 selected';
+  for(const b of grid.children){
+    const active=chosen.has(+b.value);
+    b.setAttribute('aria-pressed',active);
+    b.disabled=!active&&chosen.size===7;
+  }
+  compare.disabled=chosen.size!==7;
+  el('results').textContent='';
+}
+for(const length of [...new Set([...schedule,...tests.keys()])].sort((a,b)=>a-b)){
+  const b=document.createElement('button');
+  b.type='button'; b.value=length; b.textContent=length;
+  b.onclick=()=>{
+    if(chosen.has(length)) chosen.delete(length);
+    else if(chosen.size<7) chosen.add(length);
+    refreshChoices();
+  };
+  grid.appendChild(b);
+}
+el('clearPicks').onclick=()=>{chosen.clear();refreshChoices()};
+compare.onclick=()=>{
+  const report=[...chosen].sort((a,b)=>a-b).map(length=>{
+    const rows=tests.get(length);
+    const failed=rows?rows.filter(r=>r.c407!=='ok').length:null;
+    const result=rows?failed+' of '+rows.length+' settings failed':'Unknown · no diagnostic here';
+    return '<div><b>'+length+'</b><span class="'+(failed?'stop':'')+'">'+result+'</span></div>';
+  });
+  el('results').innerHTML=report.join('')+'<p>The timed series used '+schedule.join(', ')+' tokens. None of those lengths appears in these 21 diagnostic checks. The two experiments also used different machines and settings.</p>';
+};
+refreshChoices();
 const steps=[...el('papertrail').children];
 const lessons=[
   'The proposal explains why a trip to memory might be avoidable.',
@@ -204,7 +254,11 @@ const lessons=[
 let currentStep=0;
 function highlightStep(index){
   currentStep=index;
-  steps.forEach((step,i)=>step.classList.toggle('active',i===index));
+  steps.forEach((step,i)=>{
+    step.hidden=i>index;
+    step.classList.toggle('active',i===index);
+  });
+  el('mergeDetail').hidden=index<steps.length-1;
   el('stepLesson').textContent=lessons[index];
   el('trailIndex').textContent='Step '+(index+1)+' of '+steps.length;
   el('prevStep').disabled=index===0;
@@ -224,7 +278,7 @@ let timer;
 function arrivals(){
  const d=+el('day').value, group=people.filter(p=>p[4]&&days.indexOf(p[4])<=d).sort((a,b)=>days.indexOf(a[4])-days.indexOf(b[4]));
  el('day').setAttribute('aria-valuetext',days[d]+' UTC');calendar(d);
- el('stamp').textContent=(d==16?'1 Jan 2027':(16+d)+' Dec 2026')+' · orange marks first appearances';
+ el('stamp').textContent=(d==16?'1 Jan 2027':(16+d)+' Dec 2026')+' · vermilion marks first appearances';
  el('count').textContent=group.length+' of 66 posting entries';
  el('arrivals').innerHTML=group.map(p=>'<span class="'+(p[4]==days[d]?'today':'')+'">'+p[0]+'</span>').join('')
 }
@@ -246,6 +300,7 @@ function race(){
  for(let n of [150,205,260,315,370])html+='<text x="'+x([n])+'" y="248" text-anchor="middle">C'+n+'</text>';
  html+='<polyline fill="none" stroke="'+teal+'" stroke-width="2" points="'+rows.map(r=>x(r)+','+y(r[3])).join(' ')+'"/>';
  const wins=rows.filter(r=>r[2]===r[3]).length;
+ el('recordHeadline').textContent=precision===8?'More than half the 8-bit measurements missed the record':wins+' of '+rows.length+' measurements set a 16-bit record';
  el('recordSummary').textContent=precision+'-bit · '+wins+' records and '+(rows.length-wins)+' other measurements, including the initial baseline among records.';
  html+=rows.map(r=>{
    const win=r[2]===r[3],color=win?teal:ink,top=win?198:213;
@@ -290,7 +345,7 @@ menu('sender',['All senders',...new Set(letters.map(r=>r[1]).sort())],'All sende
 menu('who',people.map(p=>p[0]).sort(),'AZML-NEON',name=>{
  el('split').innerHTML=[...new Set([name,'PLUMB','WARP','KITE'])].map(n=>{
  const [,w,f,m]=people.find(p=>p[0]==n);
- return '<b>'+n+'</b> · '+m+' posts<br><b style="color:#00776e">'+w+' WARP</b> · <em>'+f+' faster</em>'+band(w,f,w+f||1)
+ return '<b>'+n+'</b> · '+m+' posts<br><b style="color:#2445f5">'+w+' WARP</b> · <em>'+f+' faster</em>'+band(w,f,w+f||1)
  }).join('')
 });
 el('all').innerHTML=table(['Entry','WARP','faster','Posts'],people.map(p=>p.slice(0,4)));
