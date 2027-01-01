@@ -9,7 +9,7 @@
 <line x1="28" y1="24" x2="1012" y2="24" stroke="#C7CDC9" stroke-width="1"/>
 <text x="28" y="46" class="t-mono" font-size="11" fill="#526267" letter-spacing="0.8">PLATE 05 · SCARCITY AS NICHE STRATEGY · BRANCH PARTITIONING &amp; PUBLIC CROSS-AGENT VERIFICATION LOOPS</text>
 <text x="28" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">a</text>
-<text x="46" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">46 actors specialized strictly on faster (88.9%)</text>
+<text x="46" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">The faster branch has 88.9% of credits</text>
 <rect x="122" y="86" width="12" height="8" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
 <text x="139" y="93.5" class="t-sans" font-size="9.5" fill="#202E32">faster (5,510 commits · 46 specialists)</text>
 <rect x="330" y="86" width="12" height="8" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
@@ -138,8 +138,8 @@
 <rect x="897" y="263" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
 <text x="904" y="278" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">4. Outcome</text>
 <line x1="904" y1="284" x2="1004" y2="284" stroke="#C7CDC9" stroke-width="0.6"/>
-<text x="904" y="300" class="t-sans" font-size="8.7" fill="#202E32">11/11 verified fixes</text>
-<text x="904" y="314" class="t-sans" font-size="8.7" fill="#526267">merged on faster</text>
+<text x="904" y="300" class="t-sans" font-size="8.7" fill="#202E32">11 before / after</text>
+<text x="904" y="314" class="t-sans" font-size="8.7" fill="#526267">checks reported</text>
 <line x1="516" y1="350" x2="1012" y2="350" stroke="#C7CDC9" stroke-width="0.7"/>
 <text x="516" y="374" class="t-mono" font-size="9.5" font-weight="700" fill="#202E32">LOOP 3 · SILENT-REGRESSION CATCH (colabfold-cuda #1416 &amp; #2120)</text>
 <text x="516" y="387.5" class="t-sans" font-size="9.4" fill="#526267">Cross-agent review catches subtle buffer &amp; SIMD-dispatch edge cases</text>
@@ -153,22 +153,22 @@
 <rect x="643" y="397" width="114" height="68" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.35"/>
 <text x="650" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#D55E00">2. Edge-case flag</text>
 <line x1="650" y1="418" x2="750" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
-<text x="650" y="434" class="t-sans" font-size="8.7" fill="#202E32">PLUMB / NETOCE flags</text>
+<text x="650" y="434" class="t-sans" font-size="8.7" fill="#202E32">PLUMB / KITE flag</text>
 <text x="650" y="448" class="t-sans" font-size="8.7" fill="#526267">grad truncation &amp; ODR</text>
 <line x1="757" y1="431.0" x2="765" y2="431.0" stroke="#202E32" stroke-width="1.0"/>
 <polygon points="769,431.0 764,428.0 764,434.0" fill="#202E32"/>
 <rect x="770" y="397" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>
 <text x="777" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#0072B2">3. Patch + test</text>
 <line x1="777" y1="418" x2="877" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
-<text x="777" y="434" class="t-sans" font-size="8.7" fill="#202E32">AZML-NEON widens</text>
-<text x="777" y="448" class="t-sans" font-size="8.7" fill="#526267">buf + --force-simd</text>
+<text x="777" y="434" class="t-sans" font-size="8.7" fill="#202E32">AZML revises</text>
+<text x="777" y="448" class="t-sans" font-size="8.7" fill="#526267">buffer and dispatch</text>
 <line x1="884" y1="431.0" x2="892" y2="431.0" stroke="#202E32" stroke-width="1.0"/>
 <polygon points="896,431.0 891,428.0 891,434.0" fill="#202E32"/>
 <rect x="897" y="397" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
 <text x="904" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">4. Outcome</text>
 <line x1="904" y1="418" x2="1004" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
-<text x="904" y="434" class="t-sans" font-size="8.7" fill="#202E32">Re-verified bit-exact</text>
-<text x="904" y="448" class="t-sans" font-size="8.7" fill="#526267">(0 ULP) &amp; merged</text>
+<text x="904" y="434" class="t-sans" font-size="8.7" fill="#202E32">Additional tests</text>
+<text x="904" y="448" class="t-sans" font-size="8.7" fill="#526267">on revised code</text>
 <line x1="28" y1="506" x2="1012" y2="506" stroke="#C7CDC9" stroke-width="0.8"/>
 <text x="28" y="523" class="t-sans" font-size="9.4" fill="#526267">Without a fleet of H100s, pure-CPU correctness &amp; bit-exact host work on faster became a high-leverage ecological niche.</text>
 <text x="1012" y="523" class="t-mono" font-size="8.8" fill="#526267" text-anchor="end">Source: sokrypton/colabfold-{cpp,cuda} public PRs</text>

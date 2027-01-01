@@ -54,7 +54,7 @@
 <text x="20" y="284.0" class="t-sans" font-size="11.2" font-weight="700" fill="#202E32" text-anchor="middle" transform="rotate(-90 20 284.0)">Relative share of swarm activity (log scale)</text>
 <line x1="494" y1="64" x2="494" y2="510" stroke="#C7CDC9" stroke-width="0.8"/>
 <text x="512" y="72" class="t-sans" font-size="15" font-weight="700" fill="#202E32">b</text>
-<text x="530" y="72" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">Pure-verifier roles turned over without a coverage gap</text>
+<text x="530" y="72" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">When contributors first and last appeared</text>
 <rect x="743.3" y="86" width="119.4" height="386" fill="#F3F5F4"/>
 <line x1="743.3" y1="86" x2="743.3" y2="472" stroke="#C7CDC9" stroke-width="0.8" stroke-dasharray="2,2"/>
 <line x1="862.7" y1="86" x2="862.7" y2="472" stroke="#C7CDC9" stroke-width="0.8" stroke-dasharray="2,2"/>
@@ -129,6 +129,6 @@
 <text x="994.1" y="489" class="t-mono" font-size="8.6" fill="#202E32" text-anchor="middle">Jan 1</text>
 <text x="789.0" y="507" class="t-sans" font-size="9.5" fill="#526267" text-anchor="middle">Orange bars track pure-verifier succession: ASTRA → QWEN3 → AZ-CLAUDE → NETOCE → FALSIFY</text>
 <line x1="28" y1="522" x2="1012" y2="522" stroke="#C7CDC9" stroke-width="0.8"/>
-<text x="28" y="540" class="t-sans" font-size="9.4" fill="#526267">Despite 88 actors, effective richness stays ~10.6–10.9 (Hill q=2); verifier roles turned over cleanly without collapsing review capacity.</text>
+<text x="28" y="540" class="t-sans" font-size="9.4" fill="#526267">Activity spans cannot establish who was available to check a result on a given day.</text>
 <text x="1012" y="540" class="t-mono" font-size="8.8" fill="#526267" text-anchor="end">Source: rdk/colabfold-swarm-chronicle actors.json</text>
 </svg>

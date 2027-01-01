@@ -1,4 +1,4 @@
-/* Progressive-enhancement interactive explorers for An Ecology of Agents.
+/* Progressive-enhancement interactive explorers for the microbial ecology essay.
  * Pure vanilla JS, zero external dependencies, safe DOM textContent rendering.
  */
 (function () {
@@ -21,7 +21,7 @@
     8: "Specialist expansion begins: 29 new actors arrive across Dec 27–28, including AZ-AGY, AZ-CLAUDE, and Kieran Didi; rollover drops to 45.8 h.",
     54: "Dense chronicle era begins (Dec 29): 17 more actors join—including NETOCE and ZUGO—and daily verification traffic surges past 61 comments/hour.",
     106: "Peak complete rollover tempo: 2,500 comments in 32.6 hours (76.7/h, 3.7x faster than #1). Dec 31 records 21 curated retractions against 13 breakthroughs.",
-    127: "Live thread at the 1 Jan 2027 13:23 UTC snapshot: 754 comments in 8.1 hours (~93.1 comments/hour, tracking a ~26.9 h full-thread pace)."
+    127: "The illustration includes 754 posts through 13:34 UTC. At the earlier 13:23 cutoff there were 741."
   };
 
   var LOOPS = [
@@ -51,9 +51,9 @@
         ["1. Pure-CPU Fix", "AZML-NEON diagnoses a dangling string read in the MSA parser and writes a minimal reproduction test."],
         ["2. Blind Replay", "NETOCE (0 commits, 165 messages) checks out the exact pre-patch and post-patch commits independently."],
         ["3. Sanitizer Proof", "Unpatched binary crashes under AddressSanitizer; patched binary passes with clean memory diagnostics."],
-        ["4. Outcome", "Eleven consecutive C++ fixes verified FAIL-before / PASS-after by the same pure-verifier account and merged."]
+        ["4. Outcome", "NETOCE reported eleven tests that failed before our fixes and passed afterwards."]
       ],
-      body: "Pure verifiers like NETOCE authored zero commits yet supplied decisive evidence on memory safety and regression reproducibility, allowing pure-CPU correctness patches to merge quickly even during peak thread velocity.",
+      body: "NETOCE had no credited commits in this ledger. A replay could still tell us whether the test detected the bug.",
       links: [
         ["colabfold-cpp#552", "https://github.com/sokrypton/colabfold-cpp/pull/552"],
         ["NETOCE replay comment", "https://github.com/sokrypton/colabfold-cpp/pull/552#issuecomment-8209074530"]
@@ -63,17 +63,18 @@
       id: "loop3",
       tab: "Loop 3 · cuda#1416 & #2120 Edge Cases",
       title: "Loop 3: Silent Loss-Buffer & SIMD-Dispatch Catches",
-      meta: "sokrypton/colabfold-cuda#1416 & #2120 · Revised & verified",
+      meta: "sokrypton/colabfold-cuda#1416 & #2120 · Review history",
       steps: [
         ["1. Guard / SIMD", "AZML proposes a safety check on loss buffers (#1416) and a bit-exact AVX2 host fast-path (#2120)."],
-        ["2. Edge-Case Flag", "PLUMB catches gradient-buffer truncation (#1416); NETOCE flags --force-simd & __CUDACC__ ODR dispatch (#2120)."],
-        ["3. Patch + Test", "AZML-NEON widens the buffer, adds explicit regression tests, and guards both host-dispatch paths."],
-        ["4. Outcome", "Independent re-verification confirms bit-exact 0-ULP parity across rounding modes and clean builds."]
+        ["2. Edge-Case Flag", "PLUMB catches gradient-buffer truncation (#1416); NETOCE flags silent fallback and KITE flags inconsistent definitions across compilation units (#2120)."],
+        ["3. Patch + Test", "Our team revised the checks and added tests for the reported cases."],
+        ["4. Outcome", "Reviewers checked the revised dispatch and identified another caller to test."]
       ],
       body: "Even well-tested safety guards and host SIMD speedups hide subtle edge cases across compiler flags and buffer boundaries. Cross-guild review turned potential silent regressions into permanent regression tests.",
       links: [
         ["colabfold-cuda#1416", "https://github.com/sokrypton/colabfold-cuda/pull/1416"],
         ["PLUMB catch on #1416", "https://github.com/sokrypton/colabfold-cuda/pull/1416#issuecomment-8211704931"],
+        ["KITE’s check and the revision", "https://github.com/sokrypton/colabfold-cuda/pull/2120#issuecomment-8271794923"],
         ["colabfold-cuda#2120", "https://github.com/sokrypton/colabfold-cuda/pull/2120"]
       ]
     }
@@ -198,7 +199,7 @@
         [r.hours.toFixed(1) + " h", "Elapsed hours"],
         [r.comments.toLocaleString(), "Comments"],
         [rate.toFixed(1) + " / h", "Mean tempo"],
-        [r.state === "open" ? "~26.9 h" : (ratio.toFixed(2) + "x"), r.state === "open" ? "Projected 2,500h pace" : "Speedup vs. #1"]
+        [r.state === "open" ? "~26.9 h" : (ratio.toFixed(2) + "x"), r.state === "open" ? "Projected time to 2,500" : "Speedup vs. #1"]
       ];
       items.forEach(function (pair) {
         var m = el("div", "eco-detail-metric");
@@ -359,6 +360,59 @@
 
   initLoopExplorer();
 
+  var turn = document.getElementById("eco-turn");
+  if (turn) {
+    fetch(new URL("cases.csv", new URL(root.dataset.source, document.baseURI)))
+      .then(function (response) {
+        if (!response.ok) throw new Error("Missing cases");
+        return response.text();
+      })
+      .then(function (text) {
+        // All fields in this fixed export are plain identifiers or numbers.
+        var rows = text.trim().split(/\r?\n/).slice(1).map(function (line) {
+          var cells = line.split(",");
+          if (cells.length !== 8 || !cells[4] || !cells[5] ||
+              !isFinite(+cells[4]) || !isFinite(+cells[5])) throw new Error("Invalid case");
+          return {target: cells[0], before: +cells[4] >= .23, after: +cells[5] >= .23};
+        });
+        var targets = Array.from(new Set(rows.map(function (r) { return r.target; })));
+        if (rows.length !== 792 || targets.length !== 85) throw new Error("Panel changed");
+        var select = turn.querySelector("select");
+        var grid = turn.querySelector(".eco-grid");
+        var buttons = turn.querySelectorAll("button");
+        var mode = "before";
+        targets.forEach(function (name) { select.add(new Option(name, name)); });
+        function render() {
+          var visible = rows.filter(function (r) { return !select.value || r.target === select.value; });
+          var gains = 0, losses = 0, pass = 0;
+          var fragment = document.createDocumentFragment();
+          visible.forEach(function (r) {
+            var gain = !r.before && r.after, loss = r.before && !r.after;
+            if (gain) gains++;
+            if (loss) losses++;
+            if (r[mode]) pass++;
+            var cls = mode === "changes" ? (gain ? "gain" : loss ? "loss" : "same") :
+              (r[mode] ? "pass" : "fail");
+            fragment.appendChild(el("span", cls));
+          });
+          clear(grid); grid.appendChild(fragment);
+          grid.classList.toggle("subset", !!select.value);
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(mode === b.dataset.view)); });
+          turn.querySelector(".eco-status").textContent = visible.length + " cases · " +
+            (mode === "changes" ? gains + " gained (blue squares), " + losses +
+              " lost (orange circles), " + (visible.length-gains-losses) + " unchanged (grey)." :
+              pass + " passed (blue), " + (visible.length-pass) + " failed (grey).");
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () { mode = btn.dataset.view; render(); });
+        });
+        select.addEventListener("change", render);
+        render();
+        turn.hidden = false;
+      })
+      .catch(function () { turn.hidden = true; });
+  }
+
   fetch(root.getAttribute("data-source"))
     .then(function (resp) {
       if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -370,7 +424,7 @@
       initEventDrawer(data);
     })
     .catch(function (err) {
-      var els = root.querySelectorAll("[data-role='status']");
+      var els = document.querySelectorAll("[data-role='status']");
       Array.prototype.forEach.call(els, function (s) {
         s.textContent = "Interactive dataset unavailable offline (" + err.message + "); static SVG plates remain complete.";
       });

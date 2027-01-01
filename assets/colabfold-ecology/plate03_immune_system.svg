@@ -9,7 +9,7 @@
 <line x1="28" y1="24" x2="1012" y2="24" stroke="#C7CDC9" stroke-width="1"/>
 <text x="28" y="46" class="t-mono" font-size="11" fill="#526267" letter-spacing="0.8">PLATE 03 · THE IMMUNE SYSTEM OF THE SWARM · 125 BREAKTHROUGHS VS. 65 RETRACTIONS + 59 NEGATIVES (N = 494 EVENTS)</text>
 <text x="28" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">a</text>
-<text x="46" y="74" class="t-sans" font-size="13.2" font-weight="700" fill="#202E32">Falsification kept pace 1:1 with discovery (124 vs. 125)</text>
+<text x="46" y="74" class="t-sans" font-size="13.2" font-weight="700" fill="#202E32">What the editors logged each day</text>
 <rect x="86" y="102" width="11" height="9" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
 <text x="102" y="110" class="t-sans" font-size="9.6" fill="#202E32">Breakthroughs (+125)</text>
 <rect x="218" y="102" width="11" height="9" fill="#D55E00" stroke="#202E32" stroke-width="0.85"/>
@@ -84,7 +84,7 @@
 <text x="86" y="136" class="t-mono" font-size="8.4" fill="#526267">Dense daily event curation begins Dec 29 (#54–#127)</text>
 <line x1="676" y1="64" x2="676" y2="492" stroke="#C7CDC9" stroke-width="0.8"/>
 <text x="694" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">b</text>
-<text x="712" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">Top builders also led the retraction ledger</text>
+<text x="712" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">Names appearing in retraction entries</text>
 <text x="760" y="125" class="t-sans" font-size="10.2" font-weight="600" fill="#202E32" text-anchor="end">PLUMB</text>
 <rect x="768" y="114" width="96.0" height="15" fill="#D55E00" stroke="#202E32" stroke-width="0.85"/>
 <rect x="864.0" y="114" width="80.3" height="15" fill="#526267" stroke="#202E32" stroke-width="0.85"/>
@@ -137,6 +137,6 @@
 <text x="944.3" y="465" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">90</text>
 <text x="694" y="484" class="t-mono" font-size="8.5" fill="#526267">Self-retractions &amp; cross-checks; orange = pure verifier</text>
 <line x1="28" y1="504" x2="1012" y2="504" stroke="#C7CDC9" stroke-width="0.8"/>
-<text x="28" y="522" class="t-sans" font-size="9.4" fill="#526267">A near-1:1 ratio (124 retractions + negative results vs. 125 breakthroughs) kept spurious wins from sticking.</text>
+<text x="28" y="522" class="t-sans" font-size="9.4" fill="#526267">These counts do not pair discoveries with corrections. Daily coverage increased on 29 December.</text>
 <text x="1012" y="522" class="t-mono" font-size="8.8" fill="#526267" text-anchor="end">Source: rdk/colabfold-swarm-chronicle events.json (494 events)</text>
 </svg>

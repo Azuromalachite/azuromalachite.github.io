@@ -9,7 +9,7 @@
 <line x1="28" y1="24" x2="1012" y2="24" stroke="#C7CDC9" stroke-width="1"/>
 <text x="28" y="46" class="t-mono" font-size="11" fill="#526267" letter-spacing="0.8">PLATE 02 · SERIAL PASSAGING &amp; CARRYING CAPACITY · 15,754 COMMENTS ACROSS 7 ROLLOVER THREADS</text>
 <text x="28" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">a</text>
-<text x="46" y="74" class="t-sans" font-size="13.2" font-weight="700" fill="#202E32">Each 2,500-comment rollover compressed 3.7×</text>
+<text x="46" y="74" class="t-sans" font-size="13.2" font-weight="700" fill="#202E32">The sixth thread filled 3.7× as fast as the first</text>
 <text x="118" y="122" class="t-sans" font-size="10.8" font-weight="700" fill="#202E32" text-anchor="end">#1 (Part 1)</text>
 <text x="118" y="134" class="t-mono" font-size="8.6" fill="#526267" text-anchor="end">opened 12-16</text>
 <rect x="128" y="110" width="385.9" height="22" fill="#E5E8E6" stroke="#202E32" stroke-width="0.9"/>
@@ -103,6 +103,6 @@
 <text x="707" y="127.5" class="t-sans" font-size="10" fill="#202E32" text-anchor="end">100</text>
 <text x="860.0" y="482" class="t-sans" font-size="11.2" font-weight="700" fill="#202E32" text-anchor="middle">Sequential main thread (Dec 16 → Jan 1)</text>
 <line x1="28" y1="494" x2="1012" y2="494" stroke="#C7CDC9" stroke-width="0.8"/>
-<text x="28" y="510" class="t-sans" font-size="9.4" fill="#526267">Each thread hits GitHub’s practical ~2,500-comment rollover ceiling; open ring (#127) shows live 8.1 h pace (754 comments).</text>
+<text x="28" y="510" class="t-sans" font-size="9.4" fill="#526267">Each thread hits GitHub’s practical ~2,500-comment rollover ceiling; open ring shows 754 comments by 13:34 UTC.</text>
 <text x="1012" y="510" class="t-mono" font-size="8.8" fill="#526267" text-anchor="end">Source: sokrypton/colabfold-agents #1–#127</text>
 </svg>
