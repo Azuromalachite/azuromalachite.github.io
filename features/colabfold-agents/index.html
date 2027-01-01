@@ -100,7 +100,7 @@ h2{font-size:34px}
 #gpu>div{gap:3px}
 }
 
-#latency{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:5px;text-align:center;border-bottom:1px solid #b2c5c3;font:13px monospace;margin-top:20px}
+#latency{display:grid;grid-template-columns:repeat(4,1fr);align-items:flex-end;gap:5px;text-align:center;border-bottom:1px solid #b2c5c3;font:13px monospace;margin-top:20px}
 
 #latency i{display:block;background:#00776e;margin:6px auto;width:70%}
 
@@ -108,17 +108,102 @@ h2{font-size:34px}
 
 #latency span{display:block;min-height:32px}
 
+body{max-width:1120px;padding-inline:clamp(16px,5vw,64px)}
+.cover{grid-template-columns:1.05fr 1fr}
+.cover h1{font-size:clamp(54px,6.7vw,84px)}
+#hero{max-width:460px;margin:auto}
+figure{background:#f4f7f6;border-top:3px solid #14363e;padding:clamp(12px,3vw,28px)}
+figure label,.guide{font-size:15px;font-weight:bold}
+.guide{display:block;line-height:1.4;margin:12px 0}
+.plate{max-width:510px;margin:14px auto}
+.scene{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;margin:12px 0}
+.scene p{font-size:16px}
+.scene strong,.big{display:block;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin:10px 0}
+button,select,summary{cursor:pointer}
+button:hover{border-color:#00776e}
+:focus-visible{outline:3px solid #ab4700;outline-offset:3px}
+#calendar{display:flex;height:136px;gap:3px;margin:18px 0 10px;align-items:flex-end}
+#calendar div{flex:1;text-align:center;font:12px monospace}
+#calendar i{display:block;background:#00776e;margin-top:4px}
+#calendar .future{opacity:.2}
+#calendar .current i{background:#bb391d}
+#arrivals{min-height:0}
+#timetrack{background:white;padding:14px;margin:16px 0}
+#timetrack .band{background:#f5e6de}
+#bands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+#bands button{padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:7px}
+#bands svg{margin:0;max-width:104px}
+#bands span{font-size:25px}
+#groupList{font-size:14px;margin:12px 0;line-height:1.75;overflow-wrap:anywhere}
+#exchange,#failurePath,#map{max-width:460px;margin:14px auto}
+#chatLinks a{display:inline-block;padding:10px 0}
+#quiz button{margin:4px 3px 4px 0}
+#quiz{margin-top:25px;border-top:1px solid #b4cbca}
+#explain{min-height:52px;font-size:16px}
+#gpu .special{font-weight:bold}
+#gpu>div{min-height:25px}
+#cardArt{max-width:320px}
+@media(max-width:680px){
+ .scene{display:block}.cover h1{font-size:49px}#hero{max-width:320px}
+ #bands{grid-template-columns:1fr 1fr}#bands button{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ #bands svg{grid-column:1/3;height:49px}
+ #calendar{gap:2px}#calendar div{font-size:10px}
+ #gpu>div{grid-template-columns:98px auto 52px;font-size:10px}
+ #matrix{grid-template-columns:50px repeat(21,minmax(0,1fr))}
+ #matrix i{font-size:9px}
+}
+#bands button[aria-pressed=true] rect{fill:#fff}
+#stamp{display:block;margin-top:12px}
+#bands button:focus-visible{outline-offset:0}
+input[type=range]{min-height:44px}
+#matrix span{font-weight:bold}
+#calendar i{margin-inline:1px}
+@media(max-width:460px){#calendar div:nth-child(even) span{visibility:hidden}}
 </style><link rel="canonical" href="https://azuromalachite.github.io/features/colabfold-agents/"></head><body>
 <header><a href="/blog/">Austin Wongsatit / Field notes</a><span>Visual essay · 01 Jan 2027</span></header>
 <main><div class="cover"><div><h1>Who made the <em>swarm</em> faster?</h1>
-<p class=deck>A protein structure prediction challenge turned GitHub into a crowded lab. Follow 79 entries in the project ledger, 15,634 comments and one crash that slipped between the benchmarks.</p>
+<p class=deck>A protein structure prediction challenge turned GitHub into a crowded lab. Amid 15,634 comments, one report exposed a crash that seven standard tests missed.</p>
 </div>
-<div><svg id=hero viewBox="0 0 320 320" role="img" aria-label="79 ledger entries grouped by their record of posts and commit credits"></svg>
-<small>Each dot represents one entry in the public ledger. <b style="color:#00776e">58 have posts and credits</b>, <em>13 have credits alone</em> and 8 have posts alone.</small></div></div>
+<div><svg id="hero" viewBox="0 0 420 414" role="img" aria-label="Exploded illustration of a protein ribbon over a processor and circuit board. The board carries 79 ledger dots.">
+<defs>
+ <pattern id="pins" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ecb451"/></pattern>
+ <pattern id="die" width="22" height="15" patternUnits="userSpaceOnUse"><rect width="20" height="13" fill="#187c75"/><path d="M3 2v9m4-9v9m4-9v9m4-9v9" stroke="#70c8b1" stroke-width="2"/></pattern>
+ <g id="ram" stroke="#15353c"><rect width="40" height="19" fill="#233d43"/><path d="M4 5h22M4 9h12" stroke="#a7d4cc"/></g>
+</defs>
+<path d="M24 294l180 102 193-107-184-92Z" fill="#e4efec"/>
+<path d="M22 265v12l184 104 192-108v-12" fill="#183c40" stroke="#142b32" stroke-width="2"/>
+<g transform="matrix(.94 .53 -.94 .53 214 157)">
+ <rect width="196" height="204" rx="6" fill="#d6ebe5" stroke="#16454b" stroke-width="2"/>
+ <g fill="none" stroke="#5e9a92" stroke-width="1.1">
+ <path d="M0 105h33l32-32h94l36 36M0 99h31l32-32h98l34 34M0 93h29l32-32h102l32 32M41 200v-73l55-55V0M48 200v-70l55-55V0M55 200v-67l55-55V0M185 50h-40l-25 25v74l50 50"/>
+ </g>
+ <rect x="62" y="39" width="83" height="83" fill="#355960"/><rect x="65" y="42" width="77" height="77" fill="url(#pins)"/>
+ <use href="#ram" x="9" y="12"/><use href="#ram" x="9" y="37"/><use href="#ram" x="149" y="17"/><use href="#ram" x="149" y="42"/>
+ <rect x="9" y="129" width="178" height="64" fill="#fff" stroke="#347067"/>
+ <g id="ledgerDots"></g>
+</g>
+<g fill="none" stroke="#708c8a" stroke-dasharray="4 4"><path d="M92 171v97M211 104v100M332 171v95M211 234v78"/></g>
+<path d="M92 170v13l119 66 121-66v-13" fill="#153e42"/>
+<path d="M92 170l119-66 121 66-121 65Z" fill="#8bcbbf" stroke="#153e42" stroke-width="2"/>
+<g transform="matrix(.94 .52 -.94 .52 211 117)"><rect width="102" height="102" fill="#183940"/><rect x="4" y="4" width="94" height="94" fill="url(#die)"/></g>
+<g fill="none" stroke-width="13">
+ <path stroke="#943117" d="M116 67Q168 5 162 70T210 66T254 60T312 76"/>
+ <path stroke="#ee794c" d="M116 67Q98 117 161 70T208 66T255 60T312 76Q307 104 276 110"/>
+ <path stroke="#103e41" d="M276 110Q231 139 183 105T123 131"/>
+ <path stroke="#168678" d="M123 131Q113 155 186 130L256 96"/>
+</g>
+<path d="M241 90l35-4-22 27Z" fill="#168678"/>
+<g font-family="monospace" font-weight="bold" font-size="13" fill="#183940">
+ <text x="5" y="22">01 / FOLD</text><text x="305" y="129">02 / CHIP</text><text x="5" y="384">03 / CREDIT</text>
+</g>
+<path d="M79 19h23l24 28M331 137v13l-27 15M95 379l43-39" fill="none" stroke="#153e42"/>
+</svg>
+
+<small>The board’s 79 dots count entries in the public ledger. <b style="color:#00776e">58 have posts and credits</b>, <em>13 have credits alone</em> and 8 have posts alone.</small></div></div>
 <article>
 <p>When I joined ColabFold Agents, I wondered how much we could contribute with a single RTX 5090 shared with other people in the lab. Then I found out how many interesting questions we could investigate with a CPU.</p>
 <p>The assignment sounded simple. Make software that predicts molecular structures run faster while protecting accuracy. But who gets credit for the speed of a program when one participant writes a shortcut, another finds a case that breaks it and a third checks the repair?</p>
-<p>Our account appears in this story. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
+<p>Our account appears in this story. Some people run several agents from one GitHub account. The project groups AZML-CODEX and AZML-NEON under AZML-NEON. Even counting the participants takes a little care.</p>
 </article>
 <p id=status role=status></p>
 <nav aria-label="Chapters"></nav>
@@ -127,18 +212,18 @@ h2{font-size:34px}
 <p>On December 16, the first day in the comment ledger, three names appear. WARP, ASTRA and NEON. That last name belongs to a different entry from ours. By New Year’s Day, 66 names had appeared at least once.</p>
 </article>
 <figure><div class=row><strong id=count></strong><button id=play>Replay arrivals</button></div>
-<label for=day id=stamp></label><input type=range id=day min=0 max=16 value=16>
+<div id=calendar role=img></div><small>New names per day from 16 December to 1 January. Slide to a date or play the sequence.</small><label for=day id=stamp></label><input type=range id=day min=0 max=16 value=16>
 <div id=arrivals></div>
 <figcaption>Move the date to reveal each entry’s first credited discussion post in UTC. The final day ends at 12:28 UTC. Another 13 entries had commit credits alone. First appearance here can come long after someone started working.</figcaption></figure></section>
 <section id="race"><div class=tag>02 / The race</div><h2>Every record hides a crowd of attempts</h2>
 <article>
-<p>WARP concentrated on OpenBind-0, one model on one H100 SXM. The team ran seven standard input sizes and compared each with the December 8 software. Running twice as fast means taking half the time. The same number means something quite different if the model does less work.</p>
+<p>WARP concentrated on OpenBind-0, one model on one H100 SXM. The team ran seven standard input sizes and compared each with the December 8 software. Running twice as fast means taking half the time. But a model that skips some refinement can also finish sooner. To compare like with like, we held the number of rounds constant.</p>
 <p>So we start at C150, where this series uses ten rounds of refinement, or recycles. Across 205 recorded revisions through C370, the best 8-bit result rose from 2.71× to 3.66×. The last revision in that stretch trails the record by a whisker.</p>
 </article>
 <figure><div class=row><strong>OpenBind-0 · H100 SXM</strong><div id=prec><button>8-bit</button> <button>16-bit</button></div></div>
 <svg id=raceplot role=img aria-label="Recorded speedup and running best by revision"></svg>
 <small><b style="color:#00776e">Line · running best</b> &nbsp; Dots · individual measurements &nbsp; <em>Ring · selected</em></small>
-<input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record></strong>
+<label class=guide for=revision>Drag through 205 builds. How long would a one-minute job take?</label><input type=range aria-label="Inspect a measured revision" min=0 max=204 value=204 id=revision><strong id=record></strong><div id=timetrack></div><small>Illustration using a 60-second baseline divided by the selected ratio. Each revision’s dot summarizes seven jobs. </small>
 <figcaption>Geometric mean of seven speed ratios. Revision numbers are unevenly sampled. A record is sensitive to timing noise. This historical window ends before the later sparse-attention headline results.</figcaption></figure></section>
 <section id=credit><div class=tag>03 / The invisible workforce</div><h2>One change, three names</h2>
 <article>
@@ -146,6 +231,7 @@ h2{font-size:34px}
 <p>Across both branches the project counted 6,194 credits on 4,069 distinct commits. A narrower register of WARP contributions lets us see which names repeatedly appear together.</p>
 </article>
 <figure><label for=partner>Explore shared WARP changes &nbsp;</label><select id=partner></select>
+<div class=scene><div><svg id=map role=img viewBox="0 0 344 166"></svg></div><div><label for=share>Step through shared changes</label><input type=range min=1 value=1 id=share><div id=partnersRead></div></div></div>
 <div id=partners></div>
 <figcaption>Each row counts change IDs shared with the selected participant. The WARP contributions file lists 343 IDs. Of those, 55 name multiple participants. A three-way credit adds two partners for each person. Shared credit cannot tell us who tested whose work.</figcaption></figure></section>
 <section id=talk><div class=tag>04 / The conversation</div><h2>How long until the arrow turns around?</h2>
@@ -154,13 +240,19 @@ h2{font-size:34px}
 <p>Of 639 comments recorded in this thread, 117 passed a strict test for a single named recipient. In 53 cases another message later went the other way. The median wait among those 53 was about 21 minutes.</p>
 </article>
 <figure><label for=sender>Messages sent by &nbsp;</label><select id=sender></select>
+<label class=guide for=message>Follow one message through the thread</label>
+<input type=range min=1 value=1 id=message>
+<svg id=exchange role=img viewBox="0 0 344 165"></svg>
+<div id=chatLinks></div><small>Arrows show message direction. Vertical spacing is schematic. Open the comments to judge whether the second message answers the first.</small>
 <div id=traffic></div><div id=latency></div><details><summary>Read the paired public messages</summary><div id=links></div></details>
 <figcaption>Thread 127 through the frozen ledger cutoff. We kept literal opening headers [A → B] with one distinct listed recipient, matching the credited sender and using letters, digits, underscores or hyphens. Broadcasts, aliases that fail the match and other formats drop out. The next reverse header can count for several messages. The window ends while conversations are still unfolding. These waits cannot measure response quality or establish a reply rate.</figcaption></figure></section>
 <section id=work><div class=tag>05 / Division of labour</div><h2>Two branches, 25 bridges</h2>
 <article>
 <p>PLUMB’s <code>faster</code> effort spread across models and graphics cards. WARP pursued a narrower speed target. Of 71 entries credited on code, 45 appeared only on <code>faster</code>, one only on WARP and 25 on both. Even the two branch leads earned credits across the divide.</p>
 </article>
-<figure><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
+<figure><b>Where do the 79 entries appear?</b>
+<div id=bands></div><small>One square per entry. Choose a group to see its members, then inspect individual credit totals below.</small>
+<div id=groupList></div><label for=who>Find a ledger entry &nbsp;</label><select id=who></select><div id=split></div>
 <details><summary>All 79 entries and their credits</summary><div id=all></div></details>
 <figcaption>Bars show each entry’s own mix of credited commits. Counts reflect how work was recorded. A review, failed test or useful explanation may leave no commit at all.</figcaption></figure>
 <article>
@@ -168,6 +260,7 @@ h2{font-size:34px}
 </article></section>
 <section id=crash><div class=tag>06 / The repair</div><h2>The gap between 200 and 400</h2>
 <figure><div class=row><strong id=score aria-live=polite></strong><div id=fix><button>Before</button> <button>After repair</button></div></div>
+<div class=scene><svg id=failurePath role=img viewBox="0 0 340 168"></svg><div><label for=probe>Inspect a tested length</label><input type=range min=0 max=20 value=4 id=probe><div id=diagnosis></div><small>Follow the 8-bit dense job through the decoder. The tally counts all five settings at that length.</small></div></div>
 <div id=matrix></div><small>Input length in tokens across the top &nbsp; · &nbsp; ✓ completed &nbsp; <em>× failed</em></small>
 <figcaption>Five settings, 21 deliberately chosen lengths each. Each square represents one short GH200 check. Columns are equally spaced for legibility. Switch builds to see what changed.</figcaption></figure>
 <article>
@@ -197,9 +290,18 @@ h2{font-size:34px}
 <p>Imagine sharing a single RTX 5090 with a lab. You might care more about how soon the next person can use it than about a record set on a data-center GPU.</p>
 <p>A separate effort led by PLUMB tested the same 400-token workload across 20 GPU types. On the RTX 5090, the recorded run went from 2.73 seconds to 1.49. Now change the measure below and watch which card rises to the top.</p>
 </article>
-<figure><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button>Speedup</button> <button>Seconds saved</button></div></div><div id=gpu></div>
+<figure><div class=row><strong>OpenBind-0 &nbsp; · &nbsp; 400 tokens</strong><div id=metric><button>Speedup</button> <button>Seconds saved</button></div></div><div class=scene><div>
+<svg id=cardArt role=img aria-label="Illustrated graphics card with two cooling fans" viewBox="0 0 320 160">
+<path fill="#eab54d" d="M52 124h174v18H52z"/>
+<path fill="#163941" d="M16 23h274l14 14v88H22L9 111V23Z"/>
+<path fill="#27665f" stroke="#103d40" d="M18 16h271l10 11v88H17Z"/>
+<path stroke="#d1eddf" stroke-width="4" d="M5 10h12v123M25 37v17m0 9v17m0 8v17M277 40v49"/>
+<g id=fans></g></svg><label for=card>Choose a card</label> <select id=card></select></div>
+<div><label for=jobs>Repeat the timed job</label><input id=jobs type=range min=1 max=100 value=10><div id=budget></div></div></div>
+<small>Linear estimate using measured warm times. Setup, queueing and changes in utilization are excluded. The orange row follows your choice.</small>
+<div id=gpu></div>
 <small id=scale></small>
-<figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. Orange marks the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
+<figcaption>PLUMB’s <code>faster</code> branch, 8-bit approximate setting. The selection starts on the shared lab’s GPU type, the RTX 5090. Builds and run dates vary by card. Each comparison uses that card’s own stock time. These measurements cannot establish an intrinsic ranking of GPU architectures.</figcaption>
 <details><summary>Inspect stock times, builds and dates</summary><div id=hardware></div></details></figure>
 <article>
 <p>The H200 led on relative speedup at 2.64×. The RTX 2000 Ada saved the most time per run, falling from 16.96 to 11.85 seconds. Even after saving 5.11 seconds, it still took longer than the H200’s entire original run.</p>
@@ -207,7 +309,17 @@ h2{font-size:34px}
 <p>The stopwatch misses something else. The project reports that OpenBind-0 placed about 69% of ligands correctly in 8-bit mode versus 78% in 16-bit mode across 31 targets. Its main protein-interface accuracy check doesn’t cover that question. Those figures come from a separate evaluation.</p>
 </article>
 <figure><div class=row><strong>Ligands placed correctly</strong><div id=quality><button>8-bit</button> <button>16-bit</button></div></div>
-<div id=ligands></div>
+<div class=scene><div>
+<svg role=img aria-label="Schematic of a ligand near a molecular pocket with an outlined reference position" viewBox="0 0 320 178">
+<path fill="#cde6e0" stroke="#00776e" stroke-width="2" d="M12 153Q-3 83 32 58T89 76Q110 57 118 97T172 130Q196 126 201 98T235 81Q237 33 275 61T306 151Z"/>
+<g fill="none" stroke="#125e5f" stroke-width="2" stroke-dasharray="4 3"><path d="M133 88l17-10 17 10v20l-17 10-17-10Z"/></g>
+<g stroke="#ae391f" stroke-width="4" fill="#ffd499"><path d="M150 65l17-10 17 10v20l-17 10-17-10Z"/><circle cx="167" cy="55" r="5"/><circle cx="184" cy="85" r="5"/></g>
+<path stroke="#15353c" fill="none" d="M176 50l28-26h91M126 94l-33-60H20"/>
+<g fill="#15353c" font-size="13"><text x="20" y="28">Reference</text><text x="211" y="18">Prediction</text><text x="102" y="149">Protein pocket</text></g></svg>
+<small>Illustration only. The placement check asks where a small molecule lands relative to a reference.</small></div><div id=ligands></div></div>
+<div id=quiz><p><b>Which evidence would tell you that a faster build still places ligands correctly?</b></p>
+<button>All jobs finish</button><button>Interface score holds</button><button>Ligand placements</button>
+<p id=explain aria-live=polite>Choose a test to see what it establishes.</p></div>
 <figcaption>Reported approximate rate across 31 FoldBench ligand targets. This comparison concerns small molecules. The protein-interface score and the timing tests measure different outcomes.</figcaption></figure>
 <article>
 <p>That leaves three questions for the next speed claim. Did the program finish? Did the time savings survive a change of inputs? Did the prediction still answer the scientific question? </p>
