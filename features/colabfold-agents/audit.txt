@@ -1,0 +1,69 @@
+"""Run with Python 3.9+ beside records.json. Uses no network or third-party packages."""
+import json
+import math
+import statistics
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Run without -O to enable validation")
+d = json.loads(Path(__file__).with_name("records.json").read_text(encoding="utf-8"))
+people = d["people"]
+assert len({p[0] for p in people}) == len(people) == 79
+assert sum(p[3] for p in people) == 15634
+assert sum(p[1]+p[2] for p in people) == 6194
+assert all(bool(p[4]) == bool(p[3]) for p in people)
+assert sum(bool(p[3]) for p in people) == 66
+groups = Counter((w > 0, f > 0) for _, w, f, *_ in people)
+assert groups == {(True, False):1, (True, True):25, (False, True):45, (False, False):8}
+print("Branch membership", groups)
+assert len(d["teams"]) == 55 and len(set(sum(d["teams"], []))) == 18
+for bits, expected in [(8,99), (16,121)]:
+    series = sorted(r for r in d["historyRows"] if r[1] == bits)
+    assert len(series) == len(set(r[0] for r in series)) == 205
+    peak = count = 0
+    for revision, _, ratio, reported in series:
+        count += ratio > peak
+        peak = max(peak, ratio)
+        assert peak == reported
+    assert count == expected
+    print(bits, "bits, record count and peak", count, peak)
+messages = d["letters"]
+assert len(messages) == len(set(r[0] for r in messages)) == 117
+assert messages == sorted(messages, key=lambda r:r[3])
+def clock(t):
+    return datetime.fromisoformat(t.replace("Z","+00:00"))
+
+next_post, targets, seconds = {}, Counter(), []
+for cid, a, b, when in reversed(messages):
+    if (b,a) in next_post:
+        reverse, end = next_post[b,a]
+        targets[reverse] += 1
+        seconds.append((end-clock(when)).total_seconds())
+    next_post[a,b] = (cid,clock(when))
+assert (len(seconds),len(targets),targets[8276960802]) == (53,21,15)
+assert statistics.median(seconds) == 1257
+print("Matches, distinct returns, median seconds",len(seconds),len(targets),statistics.median(seconds))
+cases = d["checks"]
+assert len(cases) == len({(r["tokens"],r["mode"]) for r in cases}) == 105
+assert all(r["c409_plus_fix"] == r["c407_orbit_dec_0"] == "ok" and
+           r["md5_c407_orbit_dec_0"] == r["md5_c409_plus_fix"] for r in cases)
+fail = Counter(int(r["tokens"]) for r in cases if r["c407"] == "FAIL")
+assert fail == {216:3,232:3,240:3,248:3,256:3,261:3,420:1,450:1,480:1,500:1,520:1}
+print("Completed before and after",len(cases)-sum(fail.values()),len(cases))
+for rows, before, after in [(d["runs"],"stock_ms","warm_ms"),(d["cards"],"stock_seconds","seconds")]:
+    for r in rows:
+        assert math.isclose(float(r[before])/float(r[after]),float(r["speedup"]),rel_tol=1e-8)
+for bits in ("8","16"):
+    for start,end in [(0,500),(500,1401),(0,1401)]:
+        group=[r for r in d["runs"] if r["precision_bits"]==bits and start<=int(r["tokens"])<end]
+        base,extra = [[float(r["speedup"]) for r in group if (r["panel"]=="standard")==std] for std in (True,False)]
+        assert len(extra) == 2*len(base)
+        gap = 100*(statistics.geometric_mean(extra)/statistics.geometric_mean(base)-1)
+        print(bits, "bits",start,end,"exclusive upper bound, gap %",round(gap,3))
+cards=d["cards"]
+assert len(set(r["card"] for r in cards)) == len(cards) == 20
+assert max(cards,key=lambda r:float(r["speedup"]))["card"]=="H200"
+assert max(cards,key=lambda r:float(r["stock_seconds"])-float(r["seconds"]))["card"]=="RTX 2000 Ada"
+print("All extraction checks passed. Consult original sources for attribution and ligand rates.")
