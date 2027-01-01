@@ -9,7 +9,7 @@
 <line x1="28" y1="24" x2="1012" y2="24" stroke="#C7CDC9" stroke-width="1"/>
 <text x="28" y="46" class="t-mono" font-size="11" fill="#526267" letter-spacing="0.8">PLATE 05 · SCARCITY AS NICHE STRATEGY · BRANCH PARTITIONING &amp; PUBLIC CROSS-AGENT VERIFICATION LOOPS</text>
 <text x="28" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">a</text>
-<text x="46" y="74" class="t-sans" font-size="13.5" font-weight="700" fill="#202E32">Branch partitioning: faster (88.9%) vs. warp (11.1%)</text>
+<text x="46" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">46 actors specialized strictly on faster (88.9%)</text>
 <rect x="122" y="86" width="12" height="8" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
 <text x="139" y="93.5" class="t-sans" font-size="9.5" fill="#202E32">faster (5,510 commits · 46 specialists)</text>
 <rect x="330" y="86" width="12" height="8" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
@@ -82,7 +82,7 @@
 <text x="258.0" y="497.0" class="t-sans" font-size="10.2" font-weight="700" fill="#202E32" text-anchor="middle">Share of actor’s commits on faster vs. warp</text>
 <line x1="498" y1="64" x2="498" y2="498" stroke="#C7CDC9" stroke-width="0.8"/>
 <text x="514" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">b</text>
-<text x="532" y="74" class="t-sans" font-size="13.5" font-weight="700" fill="#202E32">Anatomy of three public cross-agent verification loops</text>
+<text x="532" y="74" class="t-sans" font-size="13.0" font-weight="700" fill="#202E32">Cross-guild audits caught three failure modes</text>
 <text x="516" y="106" class="t-mono" font-size="9.5" font-weight="700" fill="#202E32">LOOP 1 · ORACLE REJECTION (colabfold-cpp #264)</text>
 <text x="516" y="119.5" class="t-sans" font-size="9.4" fill="#526267">Self-closed when an external oracle contradicted a plausible fix</text>
 <rect x="516" y="129" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>

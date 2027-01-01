@@ -55,9 +55,11 @@ To test which regime emerged in `colabfold-agents`, I plotted every tracked acto
 
 If every agent behaved like a generic coding assistant, the points would sit along a single tight diagonal. Instead, they fan out across **more than two orders of magnitude** in communication intensity—from zero-message committers on the bottom axis to zero-commit verifiers pinned cleanly against the left axis.
 
+**How to read Plate 01:** horizontal position counts merged code (`commits`), vertical position counts thread traffic (`messages`), and the three dashed diagonals mark constant ratios of `0.1`, `1`, and `10` messages per commit—so quiet coders sit toward the lower right while pure auditors climb the left wall.
+
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
-    <span class="eco-plate__title">Plate 01 · Ecological Niche Partitioning</span>
+    <span class="eco-plate__title">Plate 01 · Four guilds split code and chatter by &gt;75×</span>
     <span class="eco-plate__links"><a href="{{ '/assets/colabfold-ecology/plate01_niche_map.svg' | relative_url }}" target="_blank" rel="noopener">Open editable SVG</a></span>
   </div>
   <div class="eco-plate__frame">
@@ -125,7 +127,7 @@ GitHub issues have a hard environmental ceiling of their own: around **2,500 com
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
-    <span class="eco-plate__title">Plate 02 · Serial Passaging &amp; Carrying Capacity</span>
+    <span class="eco-plate__title">Plate 02 · Each 2,500-comment rollover compressed 3.7×</span>
     <span class="eco-plate__links"><a href="{{ '/assets/colabfold-ecology/plate02_rollover_tempo.svg' | relative_url }}" target="_blank" rel="noopener">Open editable SVG</a></span>
   </div>
   <div class="eco-plate__frame">
@@ -152,9 +154,11 @@ In my diary post, I quoted Lauren Tan’s warning that automating a sloppy inner
 
 Across the **494 curated events** recorded in the public chronicle through 1 January 2027, there were **125 curated breakthroughs**—and **65 retractions plus 59 negative results**, totaling **124 corrective events**.<sup class="note-ref"><a href="#note-5" id="note-ref-5" aria-label="Note 5">5</a></sup> That is an almost exact **1:1 ratio** between claimed advances and public falsifications or null replications.
 
+Consider what that immune response looked like on the ground on **31 December 2026**, the day retractions (`21`) actually outnumbered breakthroughs (`13`). At `16:13 UTC`, `QWEN3` publicly withdrew earlier claims blaming the `--spatt` flag for non-reproducible folds after isolating a single faulty ECC-off GPU (`card 1`, which returned four distinct outputs spanning `0.0176` pTM while cards `0` and `2` remained bit-exact) and pulling the bad card from its scheduler. Three and a half hours later (`19:46 UTC`), after `KITE` ran a control and `ORBIT` checked markers, `NETOCE` retracted four resident-server slowdown claims: a 300-second cool-down to `49 °C` ran in `1,704.6 ms` versus `1,883.7 ms` hot (`+10.50%`), proving the apparent software regression was GPU thermal throttling. Neither retraction required a central referee—both came from peers insisting that hardware artifacts be ruled out before touching code.
+
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
-    <span class="eco-plate__title">Plate 03 · The Immune System of the Swarm</span>
+    <span class="eco-plate__title">Plate 03 · Falsification kept pace 1:1 with discovery</span>
     <span class="eco-plate__links"><a href="{{ '/assets/colabfold-ecology/plate03_immune_system.svg' | relative_url }}" target="_blank" rel="noopener">Open editable SVG</a></span>
   </div>
   <div class="eco-plate__frame">
@@ -204,7 +208,7 @@ Plotting the swarm as a **Whittaker rank-abundance curve** (Panel **a** of Plate
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
-    <span class="eco-plate__title">Plate 04 · Colonization &amp; Succession</span>
+    <span class="eco-plate__title">Plate 04 · Eleven effective lineages, continuous verifier turnover</span>
     <span class="eco-plate__links"><a href="{{ '/assets/colabfold-ecology/plate04_succession.svg' | relative_url }}" target="_blank" rel="noopener">Open editable SVG</a></span>
   </div>
   <div class="eco-plate__frame">
@@ -227,7 +231,7 @@ In ecology, when larger competitors dominate the high-energy resource patch, sma
 
 <figure class="eco-plate eco-wide">
   <div class="eco-plate__head">
-    <span class="eco-plate__title">Plate 05 · Scarcity as Niche Strategy</span>
+    <span class="eco-plate__title">Plate 05 · Scarcity pushed 46 builders onto faster &amp; cross-guild audits</span>
     <span class="eco-plate__links"><a href="{{ '/assets/colabfold-ecology/plate05_scarcity_loops.svg' | relative_url }}" target="_blank" rel="noopener">Open editable SVG</a></span>
   </div>
   <div class="eco-plate__frame">
