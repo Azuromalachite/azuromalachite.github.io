@@ -137,6 +137,19 @@ const server = http.createServer((req, res) => {
           document.documentElement.scrollWidth <= innerWidth;
       }), 'Feature overflow at ' + width);
     }
+    const chapters = await page.locator('main > section[id]').evaluateAll(nodes => nodes.map(n => n.id));
+    assert.equal(chapters.length, 8);
+    assert.deepEqual(await page.locator('main > nav a').evaluateAll(nodes => nodes.map(n => n.hash.slice(1))), chapters);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#pairOptions button').last().click();
+    assert.match(await page.locator('#pairTotal').innerText(), /4,950 pairs/);
+    for (let i = 0; i < 3; i++) await page.locator('#nextStep').click();
+    assert.equal(await page.locator('#papertrail .active').getAttribute('data-step'), '4');
+    assert.ok(await page.locator('#nextStep').isDisabled());
+    await page.locator('#prevStep').click();
+    assert.equal(await page.locator('#papertrail .active').getAttribute('data-step'), '3');
+    await page.locator('#evidenceOptions button').last().click();
+    assert.match(await page.locator('#evidenceAnswer').innerText(), /Still open/);
     await page.locator('#fix button').last().click();
     assert.equal(await page.locator('#matrix .bad').count(), 0);
     await page.locator('#jump').click();
@@ -152,6 +165,9 @@ const server = http.createServer((req, res) => {
     const copy = await reader.locator('main').innerText();
     assert.match(copy, /82 of 105/);
     assert.match(copy, /21 distinct later posts/);
+    assert.equal(await reader.locator('#papertrail li').count(), 4);
+    assert.match(copy, /4,950 pairs/);
+    assert.match(copy, /Still open/);
     await reader.close();
     console.log('Print authors, visible DOIs, footer routes, MathJax gating, navigation and blog pages passed.');
   } finally { await browser.close(); }
