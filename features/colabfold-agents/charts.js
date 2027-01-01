@@ -2,10 +2,129 @@ function draw({people,historyRows,letters,teams,runs,checks,cards}) {
 
 const el=id=>document.getElementById(id), table=(h,r)=>'<table>'+[h,...r].map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>';
 function toggle(id,fn){let buttons=[...el(id).children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)});buttons[0].click()}
+const teal='#00776e',red='#bb391d';
+// The interactive figures all read the same pinned public rows as the tables.
+function label(x,y,value,color='#142b32'){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="14" font-weight="bold">'+value+'</text>';
+}
+function diagram(id,description,body){
+  el(id).setAttribute('aria-label',description);
+  el(id).innerHTML=body;
+}
+function range(id,length,initial,paint){
+  const control=el(id);
+  control.max=length;
+  control.value=initial;
+  control.disabled=length===1;
+  control.oninput=()=>paint(+control.value-1);
+  control.oninput();
+}
+
+// One LED per ledger entry, sorted by evidence type.
+const ink='#142b32';
+const groups=[[],[],[],[]];
+for(const row of people){
+  const [,w,f]=row;
+  groups[w?(f?1:0):(f?2:3)].push(row[0]);
+}
+const colors=people.map(([,w,f,m])=>m?(w+f?teal:ink):red);
+el('ledgerDots').innerHTML=colors.map((color,i)=>dot(19+i%16*10.5,138+Math.floor(i/16)*11,4,color)).join('');
+
+function calendar(day){
+  const totals=days.map(d=>people.filter(p=>p[4]===d).length);
+  el('calendar').setAttribute('aria-label','Daily first appearances, Dec 16 to Jan 1. '+totals.join(', '));
+  el('calendar').innerHTML=totals.map((n,i)=>
+    '<div class="'+(i===day?'current':i>day?'future':'')+'">'+n+
+    '<i style="height:'+100*n/Math.max(...totals)+'px"></i><span>'+(i===16?1:16+i)+'</span></div>').join('');
+}
+function minute(row){
+  const seconds=60/row[2];
+  el('timetrack').innerHTML='<b>C'+row[0]+' takes '+seconds.toFixed(1)+' seconds</b>'+
+    band(seconds,0,60)+'<small>Teal shows time spent. The remaining '+(60-seconds).toFixed(1)+' seconds are saved.</small>';
+}
+function sharedView(shared,name){
+  const start=shared.findIndex(t=>t.length===3);
+  range('share',shared.length,start<0?1:start+1,i=>{
+    const members=shared[i];
+    const nodes=members.map((person,j)=>{
+      const y=83+52*(j-(members.length-1)/2);
+      return '<path d="M132 '+y+' C189 '+y+' 181 83 236 83" fill="none" stroke="#79aaa4" stroke-width="3"/>'+
+        '<rect x="2" y="'+(y-17)+'" width="132" height="34" rx="4" fill="'+(person===name?teal:ink)+'"/>'+label(68,y+5,person,'white');
+    }).join('');
+    diagram('map',members.join(', ')+' share one change',nodes+
+      '<path d="M234 49H307L337 79V119H234Z" fill="#f7dfbd" stroke="#a64422" stroke-width="2"/>'+
+      label(284,82,'ONE')+label(284,101,'CHANGE'));
+    el('partnersRead').textContent='Change '+(i+1)+' of '+shared.length+' for '+name+'. '+members.length+' credited names, one change ID. Positions follow ledger order.';
+  });
+}
+function conversation(rows){
+  range('message',rows.length,1,i=>{
+    const r=rows[i];
+    const result=r.back?r.wait.toFixed(1)+' min later':'No reverse header';
+    const direction='<path d="M65 56H280l-10-7m10 7-10 7" fill="none" stroke="#00776e" stroke-width="3"/>';
+    const reverse=r.back?'<path d="M280 128H65l10-7m-10 7 10 7" fill="none" stroke="#bb391d" stroke-width="3"/>':'';
+    diagram('exchange',r.a+' to '+r.b+'. '+result,
+      label(65,21,r.a)+label(280,21,r.b)+
+      '<path d="M65 32V152M280 32V152" stroke="#718888" stroke-dasharray="3 4"/>'+
+      direction+label(172,95,result,red)+reverse);
+    el('chatLinks').innerHTML='Message '+(i+1)+' of '+rows.length+' · '+link(r.id,'Read original')+
+      (r.back?' · '+link(r.back,'Read return'):'');
+  });
+}
+function branchView(){
+  const names=['WARP only','Both','faster only','Posts only'];
+  el('bands').innerHTML=groups.map((g,i)=>{
+    const squares=g.map((_,j)=>'<rect width="8" height="8" x="'+(2+j%9*11)+'" y="'+(2+11*Math.floor(j/9))+'" fill="'+[teal,'#a94426',ink,'#60797b'][i]+'"/>').join('');
+    return '<button><svg aria-hidden="true" viewBox="0 0 101 57">'+squares+'</svg><span>'+g.length+'</span>'+names[i]+'</button>';
+  }).join('');
+  toggle('bands',i=>el('groupList').textContent=groups[i].join(' · '));
+  el('bands').children[1].click();
+}
+function decoder(key){
+  el('probe').oninput=()=>{
+    const n=+el('probe').value, dense=checks[n];
+    const passed=checks.filter(r=>r.tokens===dense.tokens&&r[key]==='ok').length;
+    const ok=dense[key]==='ok';
+    const outcome=ok?'Completed':'Stopped';
+    const color=ok?teal:red;
+    diagram('failurePath',dense.tokens+' tokens, 8-bit dense job '+outcome,
+      '<path d="M34 84H305" stroke="'+color+'" stroke-width="4"/>'+
+      '<path d="M34 54L64 84 34 114 4 84Z" fill="#f2c377"/>'+
+      '<rect x="105" y="55" width="113" height="58" fill="#14363e" rx="6"/>'+
+      label(34,38,dense.tokens)+label(34,139,'tokens')+label(161,89,'Decoder','white')+
+      dot(293,84,24,color)+label(293,90,ok?'✓':'×','white')+label(293,139,outcome,color));
+    el('diagnosis').innerHTML='<strong>'+passed+' of 5 finished</strong>'+dense.tokens+' tokens · '+(key==='c407'?'C407':'C409 with repair');
+    el('probe').setAttribute('aria-valuetext',dense.tokens+' tokens');
+    el('matrix').querySelectorAll('span').forEach((s,i)=>s.style.color=i===n?red:'');
+  };
+  el('probe').oninput();
+}
+function hardwareView(){
+  const blades=Array.from({length:11},(_,j)=>'<path transform="rotate('+j*360/11+')" d="M-5 -11 Q-20 -28 -8 -41 Q1 -42 10 -39 Q-4 -33 4 -10Z" fill="#80c2b6"/>').join('');
+  el('fans').innerHTML=[89,211].map(x=>'<g transform="translate('+x+' 66)">'+dot(0,0,46,ink)+blades+dot(0,0,11,'#f4b858')+'</g>').join('');
+  function budget(){
+    const r=cards.find(c=>c.card===el('card').value),jobs=+el('jobs').value;
+    const before=jobs*r.stock_seconds,after=jobs*r.seconds;
+    el('budget').innerHTML='<strong>'+(before-after).toFixed(2)+' s saved</strong>'+jobs+' × 400 tokens<br>'+before.toFixed(2)+' s → '+after.toFixed(2)+' s';
+  }
+  menu('card',cards.map(c=>c.card).sort(),'RTX 5090',()=>{
+    budget();
+    el('metric').querySelector('[aria-pressed=true]').click();
+  });
+  el('jobs').oninput=budget;
+}
+function verdict(){
+  const answers=['Completion rules out a crash in those jobs. An incorrect placement can still finish.','The interface score concerns proteins. A ligand can move even when that score stays level.','Yes. Compare each predicted ligand with its reference position. The two reported rates differ by roughly nine percentage points.'];
+  [...el('quiz').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{
+    el('quiz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    el('explain').textContent=answers[i];
+  });
+}
+
 toggle('fix',i=>{
 let k=i?'c409_plus_fix':'c407',m='<b>Tokens</b>'+checks.slice(0,21).map(r=>'<span>'+r.tokens+'</span>').join('');
 ['8-bit dense','16-bit dense','8-bit sparse','Exact','Default'].forEach((label,j)=>{m+='<b>'+label+'</b>'+checks.slice(j*21,j*21+21).map(r=>'<i title="'+label+', '+r.tokens+' tokens, '+r[k]+'" class="'+(r[k]=='ok'?'">✓':'bad">×')+'</i>').join('')});
-el('matrix').innerHTML=m;el('score').textContent=checks.filter(r=>r[k]=='ok').length+' of 105 completed'})
+el('matrix').innerHTML=m;decoder(k);el('score').textContent=checks.filter(r=>r[k]=='ok').length+' of 105 completed'})
 function chart(i){
 let a=runs.filter(r=>r.precision_bits==(i?16:8)).sort((r,s)=>r.tokens-s.tokens),w=el('plot').clientWidth||700,x=n=>38+(n-180)*(w-60)/1240,y=n=>215-(n-1.8)*87;
 el('plot').setAttribute('viewBox','0 0 '+w+' 255');
@@ -19,23 +138,17 @@ el('gap').textContent=i?'Below 500 tokens, extra inputs averaged 6.5% less speed
 el('times').innerHTML=table(['Tokens','Group','Stock ms','New ms','Ratio'],a.map(r=>[r.tokens,r.panel,r.stock_ms,r.warm_ms,(+r.speedup).toFixed(3)+'×']))}
 let bit=0;toggle('bits',i=>chart(bit=i));window.onresize=()=>chart(bit);
 toggle('metric',i=>{let f=r=>i?r.stock_seconds-r.seconds:+r.speedup;
-let a=[...cards].sort((r,s)=>f(s)-f(r));el('gpu').innerHTML=a.map(r=>'<div class="'+(r.card=='RTX 5090'?'special':'')+'"><span>'+r.card+'</span><i style="width:'+100*(i?f(r)/5.5:(f(r)-1)/1.8)+'%"></i><strong>'+f(r).toFixed(2)+(i?' s':'×')+'</strong></div>').join('');
+let a=[...cards].sort((r,s)=>f(s)-f(r));el('gpu').innerHTML=a.map(r=>'<div class="'+(r.card===el('card').value?'special':'')+'"><span>'+r.card+'</span><i style="width:'+100*(i?f(r)/5.5:(f(r)-1)/1.8)+'%"></i><strong>'+f(r).toFixed(2)+(i?' s':'×')+'</strong></div>').join('');
 el('scale').textContent=i?'Bar scale from 0 to 5.5 seconds saved per run.':'Bar scale from 1× (no gain) to 2.8×.';
 el('hardware').innerHTML=table(['Card','Stock s','New s','Build','Date'],a.map(r=>[r.card,r.stock_seconds,r.seconds,r.commit,r.measured]))})
 const chapters=['Gathering','Race','Credit','Conversation','Branches','Repair','Hardware','Lessons'];
 document.querySelector('nav').innerHTML=[...document.querySelectorAll('section[id]')].map((s,i)=>'<a href="#'+s.id+'">'+(i+1)+' '+chapters[i]+'</a>').join('');
-const teal='#00776e',red='#bb391d';
 function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-let marks='';
-for(let i=0;i<79;i++){
- const angle=i*2.39996,r=Math.sqrt(i+2)*16;
- marks+=dot(160+r*Math.cos(angle),160+r*Math.sin(angle),9,i<58?teal:i<71?red:'#142b32')
-}
-el('hero').innerHTML=marks;
 const days=Array.from({length:17},(_,i)=>i==16?'01-01':'12-'+(16+i));
 let timer;
 function arrivals(){
  const d=+el('day').value, group=people.filter(p=>p[4]&&days.indexOf(p[4])<=d).sort((a,b)=>days.indexOf(a[4])-days.indexOf(b[4]));
+ el('day').setAttribute('aria-valuetext',days[d]+' UTC');calendar(d);
  el('stamp').textContent=(d==16?'1 Jan 2027':(16+d)+' Dec 2026')+' · orange marks first appearances';
  el('count').textContent=group.length+' of 66 posting entries';
  el('arrivals').innerHTML=group.map(p=>'<span class="'+(p[4]==days[d]?'today':'')+'">'+p[0]+'</span>').join('')
@@ -59,6 +172,7 @@ function race(){
  html+='<polyline fill="none" stroke="'+teal+'" stroke-width="2" points="'+rows.map(r=>x(r)+','+y(r[3])).join(' ')+'"/>';
  html+='<circle stroke="'+red+'" stroke-width="3" fill="none" r="6" cx="'+x(picked)+'" cy="'+y(picked[2])+'"/>';
  el('raceplot').innerHTML='<g font-size="12" fill="#142b32">'+html+'</g>';
+ el('revision').setAttribute('aria-valuetext','C'+picked[0]);minute(picked);
  el('record').textContent='C'+picked[0]+' · '+picked[2].toFixed(3)+'× measured · '+picked[3].toFixed(3)+'× best so far';
 }
 toggle('prec',i=>{precision=i?16:8;race()});el('revision').oninput=race;window.addEventListener('resize',race);
@@ -71,6 +185,7 @@ function band(a,b,total){return '<div class="band"><i style="width:'+100*a/total
 menu('partner',[...new Set(teams.flat())].sort(),'GENIE',name=>{
  const shared=teams.filter(t=>t.includes(name)),others=shared.flat().filter(n=>n!=name);
  const counts=[...new Set(others)].map(n=>[n,others.filter(x=>x==n).length]).sort((a,b)=>b[1]-a[1]);
+ sharedView(shared,name);
  el('partners').innerHTML='<p>'+name+' shares '+shared.length+' change IDs.</p>'+counts.map(([n,k])=>n+' · '+k+band(k,0,shared.length)).join('')
 });
 const exchanges=letters.map(([id,a,b,time],i)=>{
@@ -81,6 +196,7 @@ function link(id,label){return '<a href="https://github.com/sokrypton/colabfold-
 menu('sender',['All senders',...new Set(letters.map(r=>r[1]).sort())],'All senders',name=>{
  const rows=exchanges.filter(r=>name=='All senders'||r.a==name);
  const waits=rows.filter(r=>r.back).map(r=>r.wait).sort((a,b)=>a-b),k=waits.length;
+ conversation(rows);
  el('traffic').innerHTML=k+' later reversed · '+(rows.length-k)+' without a visible reversal'+band(k,rows.length-k,rows.length)+(k?'Median among reversals · '+((waits[Math.floor(k/2)]+waits[Math.floor((k-1)/2)])/2).toFixed(0)+' min':'');
  const bins=[waits.filter(v=>v<10).length,waits.filter(v=>v>=10&&v<60).length,waits.filter(v=>v>=60).length,rows.length-k];
  el('latency').innerHTML=bins.map((v,j)=>'<div>'+v+'<i style="height:'+115*v/Math.max(...bins)+'px"></i><span>'+['Under 10 min','10–59 min','1 h or more','No return'][j]+'</span></div>').join('');
@@ -94,6 +210,7 @@ menu('who',people.map(p=>p[0]).sort(),'AZML-NEON',name=>{
 });
 el('all').innerHTML=table(['Entry','WARP','faster','Posts'],people.map(p=>p.slice(0,4)));
 
+branchView();hardwareView();verdict();
 toggle('quality',i=>{
  const pct=i?78:69;
  el('ligands').innerHTML='<strong>About '+pct+'%</strong>'+band(pct,0,100)
