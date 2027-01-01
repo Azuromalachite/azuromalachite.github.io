@@ -21,7 +21,7 @@ I study the microbiome, so perhaps it was only a matter of time before I started
 
 It started with me getting tired of copying and pasting.
 
-As I mentioned in [my previous blog post](/blog/2027-01-01-accelerating-protein-folding/), I used to manually copy arguments back and forth between GPT and Claude, asking each of them to find holes in the other’s reasoning.
+As I mentioned in [my previous blog post]({% post_url 2027-01-01-accelerating-protein-folding %}), I used to manually copy arguments back and forth between GPT and Claude, asking each of them to find holes in the other’s reasoning.
 
 At some point, I realized that the only member of our little research group who had to be present for every single exchange was the one doing the copying and pasting.
 
@@ -61,7 +61,7 @@ Being able to run more structure predictions locally, quickly and reliably would
 
 And I happened to have an RTX 5090 sitting in Korea while I was on holiday in Thailand.
 
-You can read about what happened next in [my previous post](/blog/2027-01-01-accelerating-protein-folding/).<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
+You can read about what happened next in [my previous post]({% post_url 2027-01-01-accelerating-protein-folding %}).<sup class="note-ref"><a href="#note-1" id="note-ref-1" aria-label="Note 1">1</a></sup>
 
 What surprised me was how well the idea of niche partitioning seemed to work at the scale of the entire community.
 

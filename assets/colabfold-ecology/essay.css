@@ -494,3 +494,29 @@
 @media print {
   #eco-turn { display: none; }
 }
+
+/* The field notes add long headings and data tables to the blog's narrow rail. */
+.blog-post:has(#eco-essay-root) .editorial-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.blog-copy #eco-essay-root ~ table {
+  width: 100%;
+  max-width: 66ch;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.blog-copy #eco-essay-root ~ table :is(th,td) {
+  padding: .58em .35em;
+  border-bottom: 1px solid #c7cdc9;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.blog-copy #eco-essay-root ~ table th { text-align: left; }
+@media screen and (max-width: 480px) {
+  .blog-copy #eco-essay-root ~ table :is(th,td) { padding: .5em .18em; font-size: 13px; }
+}
