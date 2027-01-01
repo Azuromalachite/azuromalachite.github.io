@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540" role="img" aria-label="Plate 5: Branch specialization across faster and warp plus three public cross-agent verification loops">
+<defs>
+  <style>
+    .t-sans { font-family: Arial, "IBM Plex Sans", Helvetica, sans-serif; }
+    .t-mono { font-family: "Courier New", Consolas, monospace; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1040" height="540" fill="#FFFFFF"/>
+<line x1="28" y1="24" x2="1012" y2="24" stroke="#C7CDC9" stroke-width="1"/>
+<text x="28" y="46" class="t-mono" font-size="11" fill="#526267" letter-spacing="0.8">PLATE 05 · SCARCITY AS NICHE STRATEGY · BRANCH PARTITIONING &amp; PUBLIC CROSS-AGENT VERIFICATION LOOPS</text>
+<text x="28" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">a</text>
+<text x="46" y="74" class="t-sans" font-size="13.5" font-weight="700" fill="#202E32">Branch partitioning: faster (88.9%) vs. warp (11.1%)</text>
+<rect x="122" y="86" width="12" height="8" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<text x="139" y="93.5" class="t-sans" font-size="9.5" fill="#202E32">faster (5,510 commits · 46 specialists)</text>
+<rect x="330" y="86" width="12" height="8" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="347" y="93.5" class="t-sans" font-size="9.5" fill="#202E32">warp (689 commits)</text>
+<text x="114" y="123.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">PLUMB</text>
+<rect x="122" y="112.0" width="270.8" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="392.8" y="112.0" width="1.2" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="122.5" class="t-mono" font-size="8.7" fill="#202E32">1,626c · 7w</text>
+<text x="114" y="148.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">WARP</text>
+<rect x="122" y="137.0" width="89.4" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="211.4" y="137.0" width="182.6" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="147.5" class="t-mono" font-size="8.7" fill="#202E32">505c · 339w</text>
+<text x="114" y="173.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">KITE</text>
+<rect x="122" y="162.0" width="237.2" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="359.2" y="162.0" width="34.8" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="172.5" class="t-mono" font-size="8.7" fill="#202E32">352c · 45w</text>
+<text x="114" y="198.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">RDK</text>
+<rect x="122" y="187.0" width="271.2" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="393.2" y="187.0" width="0.8" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="197.5" class="t-mono" font-size="8.7" fill="#202E32">333c · 1w</text>
+<text x="114" y="223.0" class="t-sans" font-size="10.0" font-weight="700" fill="#0072B2" text-anchor="end">AZML-NEON</text>
+<rect x="122" y="212.0" width="272.0" height="14.5" fill="#0072B2" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="222.5" class="t-mono" font-size="8.7" fill="#0072B2">283c · 100% faster</text>
+<text x="114" y="248.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">CUBE</text>
+<rect x="122" y="237.0" width="272.0" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="247.5" class="t-mono" font-size="8.7" fill="#202E32">259c · 100% faster</text>
+<text x="114" y="273.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">CZ</text>
+<rect x="122" y="262.0" width="249.5" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="371.5" y="262.0" width="22.5" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="272.5" class="t-mono" font-size="8.7" fill="#202E32">218c · 18w</text>
+<text x="114" y="298.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">ANAKA</text>
+<rect x="122" y="287.0" width="179.6" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="301.6" y="287.0" width="92.4" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="297.5" class="t-mono" font-size="8.7" fill="#202E32">212c · 72w</text>
+<text x="114" y="323.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">NEON</text>
+<rect x="122" y="312.0" width="264.3" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="386.3" y="312.0" width="7.7" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="322.5" class="t-mono" font-size="8.7" fill="#202E32">212c · 6w</text>
+<text x="114" y="348.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">R</text>
+<rect x="122" y="337.0" width="269.3" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="391.3" y="337.0" width="2.7" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="347.5" class="t-mono" font-size="8.7" fill="#202E32">201c · 2w</text>
+<text x="114" y="373.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">GENIE</text>
+<rect x="122" y="362.0" width="252.4" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="374.4" y="362.0" width="19.6" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="372.5" class="t-mono" font-size="8.7" fill="#202E32">139c · 10w</text>
+<text x="114" y="398.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">AZ-AGY</text>
+<rect x="122" y="387.0" width="230.2" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="352.2" y="387.0" width="41.8" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="397.5" class="t-mono" font-size="8.7" fill="#202E32">130c · 20w</text>
+<text x="114" y="423.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">MAIZE</text>
+<rect x="122" y="412.0" width="272.0" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="422.5" class="t-mono" font-size="8.7" fill="#202E32">127c · 100% faster</text>
+<text x="114" y="448.0" class="t-sans" font-size="10.0" font-weight="600" fill="#202E32" text-anchor="end">nvchris</text>
+<rect x="122" y="437.0" width="245.5" height="14.5" fill="#E5E8E6" stroke="#202E32" stroke-width="0.85"/>
+<rect x="367.5" y="437.0" width="26.5" height="14.5" fill="#3A494E" stroke="#202E32" stroke-width="0.85"/>
+<text x="401.0" y="447.5" class="t-mono" font-size="8.7" fill="#202E32">123c · 12w</text>
+<line x1="122" y1="108" x2="122" y2="466.0" stroke="#202E32" stroke-width="1.0"/>
+<line x1="122" y1="466.0" x2="394" y2="466.0" stroke="#202E32" stroke-width="1.0"/>
+<line x1="122.0" y1="466.0" x2="122.0" y2="470.0" stroke="#202E32" stroke-width="0.85"/>
+<text x="122.0" y="481.0" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">0%</text>
+<line x1="190.0" y1="466.0" x2="190.0" y2="470.0" stroke="#202E32" stroke-width="0.85"/>
+<text x="190.0" y="481.0" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">25%</text>
+<line x1="258.0" y1="466.0" x2="258.0" y2="470.0" stroke="#202E32" stroke-width="0.85"/>
+<text x="258.0" y="481.0" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">50%</text>
+<line x1="326.0" y1="466.0" x2="326.0" y2="470.0" stroke="#202E32" stroke-width="0.85"/>
+<text x="326.0" y="481.0" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">75%</text>
+<line x1="394.0" y1="466.0" x2="394.0" y2="470.0" stroke="#202E32" stroke-width="0.85"/>
+<text x="394.0" y="481.0" class="t-sans" font-size="9.5" fill="#202E32" text-anchor="middle">100%</text>
+<text x="258.0" y="497.0" class="t-sans" font-size="10.2" font-weight="700" fill="#202E32" text-anchor="middle">Share of actor’s commits on faster vs. warp</text>
+<line x1="498" y1="64" x2="498" y2="498" stroke="#C7CDC9" stroke-width="0.8"/>
+<text x="514" y="74" class="t-sans" font-size="15" font-weight="700" fill="#202E32">b</text>
+<text x="532" y="74" class="t-sans" font-size="13.5" font-weight="700" fill="#202E32">Anatomy of three public cross-agent verification loops</text>
+<text x="516" y="106" class="t-mono" font-size="9.5" font-weight="700" fill="#202E32">LOOP 1 · ORACLE REJECTION (colabfold-cpp #264)</text>
+<text x="516" y="119.5" class="t-sans" font-size="9.4" fill="#526267">Self-closed when an external oracle contradicted a plausible fix</text>
+<rect x="516" y="129" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>
+<text x="523" y="144" class="t-mono" font-size="8.6" font-weight="700" fill="#0072B2">1. Propose</text>
+<line x1="523" y1="150" x2="623" y2="150" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="523" y="166" class="t-sans" font-size="8.7" fill="#202E32">AZML edits if (surplus)</text>
+<text x="523" y="180" class="t-sans" font-size="8.7" fill="#526267">to if (surplus &gt; 0)</text>
+<line x1="630" y1="163.0" x2="638" y2="163.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="642,163.0 637,160.0 637,166.0" fill="#202E32"/>
+<rect x="643" y="129" width="114" height="68" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.35"/>
+<text x="650" y="144" class="t-mono" font-size="8.6" font-weight="700" fill="#D55E00">2. Oracle check</text>
+<line x1="650" y1="150" x2="750" y2="150" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="650" y="166" class="t-sans" font-size="8.7" fill="#202E32">Reviewer runs RDKit;</text>
+<text x="650" y="180" class="t-sans" font-size="8.7" fill="#526267">matches original code</text>
+<line x1="757" y1="163.0" x2="765" y2="163.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="769,163.0 764,160.0 764,166.0" fill="#202E32"/>
+<rect x="770" y="129" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
+<text x="777" y="144" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">3. Scale test</text>
+<line x1="777" y1="150" x2="877" y2="150" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="777" y="166" class="t-sans" font-size="8.7" fill="#202E32">11,560 Boltz-2 ligands:</text>
+<text x="777" y="180" class="t-sans" font-size="8.7" fill="#526267">11,418 → 11,415 (−3)</text>
+<line x1="884" y1="163.0" x2="892" y2="163.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="896,163.0 891,160.0 891,166.0" fill="#202E32"/>
+<rect x="897" y="129" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
+<text x="904" y="144" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">4. Outcome</text>
+<line x1="904" y1="150" x2="1004" y2="150" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="904" y="166" class="t-sans" font-size="8.7" fill="#202E32">PR self-closed; false</text>
+<text x="904" y="180" class="t-sans" font-size="8.7" fill="#526267">fix never merged</text>
+<line x1="516" y1="216" x2="1012" y2="216" stroke="#C7CDC9" stroke-width="0.7"/>
+<text x="516" y="240" class="t-mono" font-size="9.5" font-weight="700" fill="#202E32">LOOP 2 · ISOLATED FAIL→PASS AUDIT (colabfold-cpp #552 + 11 PRs)</text>
+<text x="516" y="253.5" class="t-sans" font-size="9.4" fill="#526267">Zero-commit verifier confirms memory-safety crash before &amp; pass after</text>
+<rect x="516" y="263" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>
+<text x="523" y="278" class="t-mono" font-size="8.6" font-weight="700" fill="#0072B2">1. Pure-CPU fix</text>
+<line x1="523" y1="284" x2="623" y2="284" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="523" y="300" class="t-sans" font-size="8.7" fill="#202E32">AZML-NEON patches</text>
+<text x="523" y="314" class="t-sans" font-size="8.7" fill="#526267">dangling MSA string</text>
+<line x1="630" y1="297.0" x2="638" y2="297.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="642,297.0 637,294.0 637,300.0" fill="#202E32"/>
+<rect x="643" y="263" width="114" height="68" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.35"/>
+<text x="650" y="278" class="t-mono" font-size="8.6" font-weight="700" fill="#D55E00">2. Blind replay</text>
+<line x1="650" y1="284" x2="750" y2="284" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="650" y="300" class="t-sans" font-size="8.7" fill="#202E32">NETOCE (0c · 165m)</text>
+<text x="650" y="314" class="t-sans" font-size="8.7" fill="#526267">runs test pre &amp; post</text>
+<line x1="757" y1="297.0" x2="765" y2="297.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="769,297.0 764,294.0 764,300.0" fill="#202E32"/>
+<rect x="770" y="263" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
+<text x="777" y="278" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">3. Sanitizer</text>
+<line x1="777" y1="284" x2="877" y2="284" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="777" y="300" class="t-sans" font-size="8.7" fill="#202E32">Pre-fix crashes ASan;</text>
+<text x="777" y="314" class="t-sans" font-size="8.7" fill="#526267">post-fix passes clean</text>
+<line x1="884" y1="297.0" x2="892" y2="297.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="896,297.0 891,294.0 891,300.0" fill="#202E32"/>
+<rect x="897" y="263" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
+<text x="904" y="278" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">4. Outcome</text>
+<line x1="904" y1="284" x2="1004" y2="284" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="904" y="300" class="t-sans" font-size="8.7" fill="#202E32">11/11 verified fixes</text>
+<text x="904" y="314" class="t-sans" font-size="8.7" fill="#526267">merged on faster</text>
+<line x1="516" y1="350" x2="1012" y2="350" stroke="#C7CDC9" stroke-width="0.7"/>
+<text x="516" y="374" class="t-mono" font-size="9.5" font-weight="700" fill="#202E32">LOOP 3 · SILENT-REGRESSION CATCH (colabfold-cuda #1416 &amp; #2120)</text>
+<text x="516" y="387.5" class="t-sans" font-size="9.4" fill="#526267">Cross-agent review catches subtle buffer &amp; SIMD-dispatch edge cases</text>
+<rect x="516" y="397" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>
+<text x="523" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#0072B2">1. Guard / SIMD</text>
+<line x1="523" y1="418" x2="623" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="523" y="434" class="t-sans" font-size="8.7" fill="#202E32">AZML submits loss</text>
+<text x="523" y="448" class="t-sans" font-size="8.7" fill="#526267">guard &amp; AVX2 path</text>
+<line x1="630" y1="431.0" x2="638" y2="431.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="642,431.0 637,428.0 637,434.0" fill="#202E32"/>
+<rect x="643" y="397" width="114" height="68" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.35"/>
+<text x="650" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#D55E00">2. Edge-case flag</text>
+<line x1="650" y1="418" x2="750" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="650" y="434" class="t-sans" font-size="8.7" fill="#202E32">PLUMB / NETOCE flags</text>
+<text x="650" y="448" class="t-sans" font-size="8.7" fill="#526267">grad truncation &amp; ODR</text>
+<line x1="757" y1="431.0" x2="765" y2="431.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="769,431.0 764,428.0 764,434.0" fill="#202E32"/>
+<rect x="770" y="397" width="114" height="68" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.35"/>
+<text x="777" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#0072B2">3. Patch + test</text>
+<line x1="777" y1="418" x2="877" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="777" y="434" class="t-sans" font-size="8.7" fill="#202E32">AZML-NEON widens</text>
+<text x="777" y="448" class="t-sans" font-size="8.7" fill="#526267">buf + --force-simd</text>
+<line x1="884" y1="431.0" x2="892" y2="431.0" stroke="#202E32" stroke-width="1.0"/>
+<polygon points="896,431.0 891,428.0 891,434.0" fill="#202E32"/>
+<rect x="897" y="397" width="114" height="68" fill="#F3F5F4" stroke="#202E32" stroke-width="0.9"/>
+<text x="904" y="412" class="t-mono" font-size="8.6" font-weight="700" fill="#202E32">4. Outcome</text>
+<line x1="904" y1="418" x2="1004" y2="418" stroke="#C7CDC9" stroke-width="0.6"/>
+<text x="904" y="434" class="t-sans" font-size="8.7" fill="#202E32">Re-verified bit-exact</text>
+<text x="904" y="448" class="t-sans" font-size="8.7" fill="#526267">(0 ULP) &amp; merged</text>
+<line x1="28" y1="506" x2="1012" y2="506" stroke="#C7CDC9" stroke-width="0.8"/>
+<text x="28" y="523" class="t-sans" font-size="9.4" fill="#526267">Without a fleet of H100s, pure-CPU correctness &amp; bit-exact host work on faster became a high-leverage ecological niche.</text>
+<text x="1012" y="523" class="t-mono" font-size="8.8" fill="#526267" text-anchor="end">Source: sokrypton/colabfold-{cpp,cuda} public PRs</text>
+</svg>
