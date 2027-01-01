@@ -122,6 +122,37 @@ const server = http.createServer((req, res) => {
         if ([390, 1440].includes(width)) await page.screenshot({ path: `local/layout-check/${name}-${width}.png`, fullPage: true });
       }
     }
+    // The independent feature uses a static HTML shell and a same-origin JSON download.
+    const feature = origin + '/features/colabfold-agents/';
+    await page.goto(feature);
+    await page.waitForSelector('html.ready');
+    assert.equal(await page.locator('#decoderRows tr').count(), 106);
+    assert.equal(await page.locator('#matrix .bad').count(), 23);
+    for (const width of [320, 390, 768, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.ok(await page.evaluate(() => {
+        const grid = document.querySelector('#matrix');
+        return grid.scrollWidth <= grid.clientWidth + 1 &&
+          document.documentElement.scrollWidth <= innerWidth;
+      }), 'Feature overflow at ' + width);
+    }
+    await page.locator('#fix button').last().click();
+    assert.equal(await page.locator('#matrix .bad').count(), 0);
+    await page.locator('#jump').click();
+    assert.match(await page.locator('#record').innerText(), /C344/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.ok(await page.locator('#play').isHidden());
+    await page.setViewportSize({ width: 640, height: 900 });
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.cover').evaluate(e => getComputedStyle(e).display), 'grid');
+    const reader = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+    await reader.goto(feature);
+    assert.equal(await reader.locator('nav a').count(), 8);
+    const copy = await reader.locator('main').innerText();
+    assert.match(copy, /82 of 105/);
+    assert.match(copy, /21 distinct later posts/);
+    await reader.close();
     console.log('Print authors, visible DOIs, footer routes, MathJax gating, navigation and blog pages passed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());
