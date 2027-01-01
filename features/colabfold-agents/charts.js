@@ -1,5 +1,6 @@
 function draw({people,historyRows,letters,teams,runs,checks,cards}) {
 
+document.documentElement.classList.add('ready');
 const el=id=>document.getElementById(id), table=(h,r)=>'<table>'+[h,...r].map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>';
 function toggle(id,fn){let buttons=[...el(id).children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)});buttons[0].click()}
 const teal='#00776e',red='#bb391d';
@@ -75,7 +76,7 @@ function branchView(){
   const names=['WARP only','Both','faster only','Posts only'];
   el('bands').innerHTML=groups.map((g,i)=>{
     const squares=g.map((_,j)=>'<rect width="8" height="8" x="'+(2+j%9*11)+'" y="'+(2+11*Math.floor(j/9))+'" fill="'+[teal,'#a94426',ink,'#60797b'][i]+'"/>').join('');
-    return '<button><svg aria-hidden="true" viewBox="0 0 101 57">'+squares+'</svg><span>'+g.length+'</span>'+names[i]+'</button>';
+    return '<button type="button"><svg aria-hidden="true" viewBox="0 0 101 57">'+squares+'</svg><span>'+g.length+'</span>'+names[i]+'</button>';
   }).join('');
   toggle('bands',i=>el('groupList').textContent=groups[i].join(' · '));
   el('bands').children[1].click();
@@ -95,6 +96,9 @@ function decoder(key){
       dot(293,84,24,color)+label(293,90,ok?'✓':'×','white')+label(293,139,outcome,color));
     el('diagnosis').innerHTML='<strong>'+passed+' of 5 finished</strong>'+dense.tokens+' tokens · '+(key==='c407'?'C407':'C409 with repair');
     el('probe').setAttribute('aria-valuetext',dense.tokens+' tokens');
+    const panel=el('matrix').parentElement;
+    const tick=el('matrix').querySelectorAll('span')[n];
+    panel.scrollLeft+=tick.getBoundingClientRect().left-panel.getBoundingClientRect().left-panel.clientWidth/2;
     el('matrix').querySelectorAll('span').forEach((s,i)=>s.style.color=i===n?red:'');
   };
   el('probe').oninput();
@@ -156,20 +160,30 @@ function arrivals(){
 function pause(){clearInterval(timer);timer=null;el('play').textContent='Replay arrivals'}
 el('day').oninput=()=>{pause();arrivals()};
 el('play').onclick=()=>{
- if(timer)return pause();
+ if(timer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return pause();
  el('day').value=0;arrivals();el('play').textContent='Pause';
  timer=setInterval(()=>{el('day').stepUp();arrivals();if(el('day').value==16)pause()},600)
 };arrivals();
 let precision=8;
 function race(){
  const rows=historyRows.filter(r=>r[1]==precision).sort((a,b)=>a[0]-b[0]);
- const picked=rows[+el('revision').value],w=el('raceplot').clientWidth||660,x=r=>40+(r[0]-150)*(w-58)/220,y=n=>222-(n-1.7)*96;
+ const picked=rows[+el('revision').value],w=el('raceplot').clientWidth||660,x=r=>40+(r[0]-150)*(w-58)/220,low=precision===8?2.6:1.9, high=precision===8?3.8:2.8;
+ const y=n=>186-170*(n-low)/(high-low);
  el('raceplot').setAttribute('viewBox','0 0 '+w+' 257');
  let html='';
- for(let n of [2,2.5,3,3.5])html+='<path stroke="#c3d1cf" d="M36 '+y(n)+'H'+(w-12)+'"/><text x="3" y="'+(y(n)+4)+'">'+n+'×</text>';
+ for(let n of (precision===8?[2.6,2.9,3.2,3.5,3.8]:[1.9,2.2,2.5,2.8]))html+='<path stroke="#c3d1cf" d="M36 '+y(n)+'H'+(w-12)+'"/><text x="3" y="'+(y(n)+4)+'">'+n+'×</text>';
  for(let n of [150,205,260,315,370])html+='<text x="'+x([n])+'" y="248" text-anchor="middle">C'+n+'</text>';
- html+=rows.map(r=>dot(x(r),y(r[2]),2.1,'#748890')).join('');
  html+='<polyline fill="none" stroke="'+teal+'" stroke-width="2" points="'+rows.map(r=>x(r)+','+y(r[3])).join(' ')+'"/>';
+ const wins=rows.filter(r=>r[2]===r[3]).length;
+ el('recordSummary').textContent=precision+'-bit · '+wins+' records and '+(rows.length-wins)+' other measurements, including the initial baseline among records.';
+ html+=rows.map(r=>{
+   const win=r[2]===r[3],color=win?teal:ink,top=win?198:213;
+   return dot(x(r),y(r[2]),1.9,color)+'<path stroke="'+color+'" d="M'+x(r)+' '+top+'v10"/>';
+ }).join('');
+ el('jump').onclick=()=>{
+   el('revision').value=rows.findIndex(r=>r[0]===344);
+   race();
+ };
  html+='<circle stroke="'+red+'" stroke-width="3" fill="none" r="6" cx="'+x(picked)+'" cy="'+y(picked[2])+'"/>';
  el('raceplot').innerHTML='<g font-size="12" fill="#142b32">'+html+'</g>';
  el('revision').setAttribute('aria-valuetext','C'+picked[0]);minute(picked);
@@ -199,7 +213,7 @@ menu('sender',['All senders',...new Set(letters.map(r=>r[1]).sort())],'All sende
  conversation(rows);
  el('traffic').innerHTML=k+' later reversed · '+(rows.length-k)+' without a visible reversal'+band(k,rows.length-k,rows.length)+(k?'Median among reversals · '+((waits[Math.floor(k/2)]+waits[Math.floor((k-1)/2)])/2).toFixed(0)+' min':'');
  const bins=[waits.filter(v=>v<10).length,waits.filter(v=>v>=10&&v<60).length,waits.filter(v=>v>=60).length,rows.length-k];
- el('latency').innerHTML=bins.map((v,j)=>'<div>'+v+'<i style="height:'+115*v/Math.max(...bins)+'px"></i><span>'+['Under 10 min','10–59 min','1 h or more','No return'][j]+'</span></div>').join('');
+ el('latency').innerHTML=bins.map((v,j)=>'<div>'+v+'<i style="height:'+115*v/Math.max(...bins)+'px"></i><span>'+['Under 10 min','10–59 min','1 h or more','No later reverse'][j]+'</span></div>').join('');
  el('links').innerHTML=rows.map(r=>'<div>'+link(r.id,r.a+' → '+r.b)+' &nbsp; '+(r.back?link(r.back,'↩ '+r.wait.toFixed(1)+' min'):'—')+'</div>').join('')
 });
 menu('who',people.map(p=>p[0]).sort(),'AZML-NEON',name=>{
@@ -211,11 +225,20 @@ menu('who',people.map(p=>p[0]).sort(),'AZML-NEON',name=>{
 el('all').innerHTML=table(['Entry','WARP','faster','Posts'],people.map(p=>p.slice(0,4)));
 
 branchView();hardwareView();verdict();
-toggle('quality',i=>{
- const pct=i?78:69;
- el('ligands').innerHTML='<strong>About '+pct+'%</strong>'+band(pct,0,100)
-});
 
+// Keep the full evidence available without a hover or a color distinction.
+el('decoderRows').innerHTML=table(
+  ['Tokens','Mode','C407','Patched','Control MD5','Patched MD5'],
+  checks.map(r=>[r.tokens,r.mode,r.c407,r.c409_plus_fix,r.md5_c407_orbit_dec_0,r.md5_c409_plus_fix]));
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(reduced.addEventListener) reduced.addEventListener('change',pause);
+else reduced.addListener(pause);
+function progress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  el('readProgress').style.width=(max>0?Math.min(100,100*scrollY/max):0)+'%';
+}
+window.addEventListener('scroll',progress,{passive:true});
+progress();
 }
 fetch('records.json')
   .then(response => {
@@ -224,6 +247,7 @@ fetch('records.json')
   })
   .then(draw)
   .catch(error => {
+    document.documentElement.classList.remove('ready');
     console.error(error);
     document.getElementById('status').textContent = 'Charts unavailable. Reload over HTTP or inspect the sources below.';
   });
